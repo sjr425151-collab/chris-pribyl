@@ -1,0 +1,434 @@
+[
+ {
+  "id": "M-001",
+  "title": "The complete client acquisition ecosystem",
+  "format": "story",
+  "angle": "One flyer starts a connected path: phones, website and calls, AI communications, calendar.",
+  "problem": "P2",
+  "awareness_range": [
+   1,
+   4
+  ],
+  "entry_states": [
+   "H_out_flyer",
+   "H_out_phones_field",
+   "H_out_character_center",
+   "H_out_scattered_inquiries"
+  ],
+  "opening_beat": "flyer_handed_to_customer",
+  "capabilities_depicted": [
+   "website_build",
+   "click_to_call",
+   "lead_capture_forms",
+   "form_notifications",
+   "ai_call_answering",
+   "ai_multi_conversation",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept: a flyer can lead people to the business's phone and website (website_build, click_to_call verified).",
+   "Concept only: AI handling communications and booking into a calendar is UNVERIFIED (ai_call_answering, ai_multi_conversation, automated_scheduling).",
+   "Shows some inquiries becoming appointments, not all."
+  ],
+  "duration_s": 18,
+  "beats": [
+   {
+    "id": "B1",
+    "action": "Owner's hand passes a printed flyer to a neighbour at a doorstep.",
+    "purpose": "attention"
+   },
+   {
+    "id": "B2",
+    "action": "Camera follows the flyer to several phones: some people tap to call, others open a simple website with a contact form.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B3",
+    "action": "Form submissions trigger a notification on the owner's phone; incoming calls route to the AI assistant character.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B4",
+    "action": "AI assistant character responds to several conversations; a few are placed as blocks in a calendar, others are set aside for the owner.",
+    "purpose": "value"
+   },
+   {
+    "id": "B5",
+    "action": "Pull back: flyer, phones, website, assistant and calendar shown as one linked path; owner glances at an organized day.",
+    "purpose": "value"
+   }
+  ],
+  "persuasion": {
+   "problem": "Marketing produces activity that is never connected to booked appointments (P2).",
+   "desired_outcome": "An organized pipeline from first contact to calendar.",
+   "value_proposition": "Every step from flyer to appointment is part of one designed path instead of separate pieces.",
+   "motivations": [
+    "see marketing turn into conversations",
+    "stop losing people between steps"
+   ],
+   "objections": [
+    "Too complicated to set up",
+    "I tried marketing before and it did not work"
+   ],
+   "perceived_risk": "Unknown cost and setup effort [PENDING FOUNDER: pricing and onboarding facts for AI components].",
+   "perceived_effort": "Shown as low for the owner; real setup effort not documented [PENDING FOUNDER].",
+   "intended_action": "Book a consultation (proposed, unverified)."
+  },
+  "audio": "Ambient neighbourhood sound, soft notification chimes; VO optional and composited.",
+  "type": "meat",
+  "exit_state": "M_out_system_resolved",
+  "evidence": [
+   "EV-015",
+   "EV-017",
+   "EV-014",
+   "EV-018",
+   "EV-027"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "M-002",
+  "title": "Never let opportunities go unanswered",
+  "format": "demonstration",
+  "angle": "While the owner is busy, calls and form inquiries still get a response.",
+  "problem": "P1",
+  "awareness_range": [
+   2,
+   5
+  ],
+  "entry_states": [
+   "H_out_phones_field",
+   "H_out_character_center",
+   "H_out_calendar"
+  ],
+  "opening_beat": "phone_lights_up_unattended",
+  "capabilities_depicted": [
+   "ai_call_answering",
+   "ai_multi_conversation",
+   "lead_capture_forms",
+   "form_notifications"
+  ],
+  "claims": [
+   "Concept only: AI answering calls and handling several conversations is UNVERIFIED.",
+   "Form notifications are a verified website capability.",
+   "Does not claim every inquiry is answered or converted; owner still follows up on some."
+  ],
+  "duration_s": 15,
+  "beats": [
+   {
+    "id": "B1",
+    "action": "A shop counter phone lights up with nobody nearby; owner visible through a window working outside.",
+    "purpose": "attention"
+   },
+   {
+    "id": "B2",
+    "action": "AI assistant character picks up; two more call cards and a web-form card arrive and are each acknowledged in turn.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B3",
+    "action": "Each conversation becomes a short summary card in a tray; one card is flagged for the owner to call back personally.",
+    "purpose": "value"
+   },
+   {
+    "id": "B4",
+    "action": "Owner finishes the job, picks up the phone and reviews the tidy tray.",
+    "purpose": "value"
+   }
+  ],
+  "persuasion": {
+   "problem": "Calls and inquiries go unanswered while the owner does the work (P1); slow replies send prospects elsewhere (P5).",
+   "desired_outcome": "Faster, consistent responses.",
+   "value_proposition": "Inquiries get acknowledged during the workday instead of waiting for the owner to be free.",
+   "motivations": [
+    "not losing callers",
+    "staying focused on the job"
+   ],
+   "objections": [
+    "AI will sound robotic or upset customers",
+    "I will lose control of my customer conversations"
+   ],
+   "perceived_risk": "Customer experience with an AI voice; addressed by showing a warm tone and owner review, not by claims.",
+   "perceived_effort": "Owner reviews summaries at a natural break.",
+   "intended_action": "Book a consultation (proposed, unverified)."
+  },
+  "audio": "Phone ring motif resolving to calm; no fake customer voices with claims.",
+  "type": "meat",
+  "exit_state": "M_out_system_resolved",
+  "evidence": [
+   "EV-015",
+   "EV-017",
+   "EV-014",
+   "EV-018",
+   "EV-027"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "M-003",
+  "title": "From advertising to appointments",
+  "format": "educational",
+  "angle": "Walk the path an ad takes: distribution, response, qualification, booking.",
+  "problem": "P2",
+  "awareness_range": [
+   1,
+   4
+  ],
+  "entry_states": [
+   "H_out_flyer",
+   "H_out_calendar",
+   "H_out_split_frame"
+  ],
+  "opening_beat": "ad_card_released_into_feed",
+  "capabilities_depicted": [
+   "ai_marketing_distribution",
+   "website_build",
+   "lead_capture_forms",
+   "click_to_call",
+   "ai_lead_qualification",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: AI-initiated ad distribution, AI qualification and automated booking are UNVERIFIED.",
+   "Website, forms and click-to-call are verified.",
+   "Shows a funnel that narrows: many see the ad, fewer respond, some book. No numbers."
+  ],
+  "duration_s": 20,
+  "beats": [
+   {
+    "id": "B1",
+    "action": "An illustrated ad card is released and copies drift into several phone feeds.",
+    "purpose": "attention"
+   },
+   {
+    "id": "B2",
+    "action": "Some viewers tap: a call button or a simple website contact form.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B3",
+    "action": "AI assistant character sorts responses into 'ready to talk' and 'just asking' trays.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B4",
+    "action": "Ready inquiries become calendar blocks; the rest receive information.",
+    "purpose": "value"
+   },
+   {
+    "id": "B5",
+    "action": "Owner sees a few booked appointments linked back to the original ad.",
+    "purpose": "conversion"
+   }
+  ],
+  "persuasion": {
+   "problem": "Marketing produces activity but not booked appointments (P2); unclear which marketing turns into customers (P6).",
+   "desired_outcome": "More qualified appointments.",
+   "value_proposition": "Advertising is connected to the steps that turn interest into a booked conversation.",
+   "motivations": [
+    "make ad spend count",
+    "see the path from ad to customer"
+   ],
+   "objections": [
+    "I tried marketing before and it did not work",
+    "Too expensive for a small business"
+   ],
+   "perceived_risk": "Spend without results; no performance promises are made.",
+   "perceived_effort": "Shown as handled by the system [PENDING FOUNDER: what the owner must do].",
+   "intended_action": "Book a consultation (proposed, unverified)."
+  },
+  "audio": "Light rhythmic bed matching each stage; composited captions per stage.",
+  "type": "meat",
+  "exit_state": "M_out_system_resolved",
+  "evidence": [
+   "EV-015",
+   "EV-017",
+   "EV-014",
+   "EV-018",
+   "EV-027"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "M-004",
+  "title": "Your business operates while you work",
+  "format": "story",
+  "angle": "The owner does their real job; the system handles the supported communication and scheduling tasks.",
+  "problem": "P4",
+  "awareness_range": [
+   1,
+   5
+  ],
+  "entry_states": [
+   "H_out_character_center",
+   "H_out_phones_field",
+   "H_out_split_frame",
+   "H_out_calendar"
+  ],
+  "opening_beat": "owner_mid_task_at_job",
+  "capabilities_depicted": [
+   "ai_call_answering",
+   "ai_lead_qualification",
+   "automated_scheduling",
+   "form_notifications"
+  ],
+  "claims": [
+   "Concept only: AI answering, qualification and scheduling are UNVERIFIED.",
+   "Shows the system handling supported tasks only; the owner still makes decisions and handles some follow-ups."
+  ],
+  "duration_s": 16,
+  "beats": [
+   {
+    "id": "B1",
+    "action": "Owner mid-task at a job site, hands busy, phone in pocket.",
+    "purpose": "attention"
+   },
+   {
+    "id": "B2",
+    "action": "Inset: AI assistant character answers a call and notes the request.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B3",
+    "action": "Inset: a suitable request is placed into an open calendar slot; another is marked for the owner.",
+    "purpose": "value"
+   },
+   {
+    "id": "B4",
+    "action": "Owner finishes, wipes hands, checks phone: a short organized list, one item to handle personally.",
+    "purpose": "value"
+   }
+  ],
+  "persuasion": {
+   "problem": "Too much admin time answering, sorting and scheduling (P4).",
+   "desired_outcome": "Less admin work.",
+   "value_proposition": "Stay on the job while routine inquiry handling continues in the background.",
+   "motivations": [
+    "focus on paid work",
+    "end the day without a backlog"
+   ],
+   "objections": [
+    "I will lose control of my customer conversations",
+    "AI will sound robotic or upset customers"
+   ],
+   "perceived_risk": "Losing oversight; shown as owner reviewing and deciding.",
+   "perceived_effort": "Brief review at a break.",
+   "intended_action": "Book a consultation (proposed, unverified)."
+  },
+  "audio": "Job-site ambience in foreground, soft UI chimes in insets.",
+  "type": "meat",
+  "exit_state": "M_out_system_resolved",
+  "evidence": [
+   "EV-015",
+   "EV-017",
+   "EV-014",
+   "EV-018",
+   "EV-027"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "M-005",
+  "title": "One connected growth system",
+  "format": "faceless",
+  "angle": "Fragmented channels become one connected system.",
+  "problem": "P3",
+  "awareness_range": [
+   2,
+   5
+  ],
+  "entry_states": [
+   "H_out_split_frame",
+   "H_out_scattered_inquiries",
+   "H_out_calendar",
+   "H_out_flyer"
+  ],
+  "opening_beat": "five_disconnected_channel_islands",
+  "capabilities_depicted": [
+   "website_build",
+   "lead_capture_forms",
+   "limited_integrations",
+   "unified_inbox",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: centralizing calls and web inquiries in one inbox and automated scheduling are UNVERIFIED.",
+   "Website, forms and limited integrations (0-5 by package) are verified.",
+   "No claim of perfect tracking or that every inquiry is converted."
+  ],
+  "duration_s": 14,
+  "beats": [
+   {
+    "id": "B1",
+    "action": "Top-down view: phone, voicemail, web form, flyer and paper planner as separate islands.",
+    "purpose": "attention"
+   },
+   {
+    "id": "B2",
+    "action": "Lines draw between the islands, one at a time, converging on a single inbox tray.",
+    "purpose": "comprehension"
+   },
+   {
+    "id": "B3",
+    "action": "Inbox items flow into a calendar; a few appointment blocks appear.",
+    "purpose": "value"
+   },
+   {
+    "id": "B4",
+    "action": "Final composition: one connected diagram, calm and ordered.",
+    "purpose": "value"
+   }
+  ],
+  "persuasion": {
+   "problem": "Inquiries arrive in scattered places and fall through the cracks (P3).",
+   "desired_outcome": "An organized pipeline.",
+   "value_proposition": "One connected system instead of disconnected tools.",
+   "motivations": [
+    "see everything in one place",
+    "stop missing messages"
+   ],
+   "objections": [
+    "Too complicated to set up"
+   ],
+   "perceived_risk": "Migration effort [PENDING FOUNDER: onboarding process].",
+   "perceived_effort": "Not shown as zero; setup effort undocumented.",
+   "intended_action": "Book a consultation (proposed, unverified)."
+  },
+  "audio": "Deterministic animation with soft connection tones.",
+  "type": "meat",
+  "exit_state": "M_out_system_resolved",
+  "evidence": [
+   "EV-015",
+   "EV-017",
+   "EV-014",
+   "EV-018",
+   "EV-027"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+# AUTH-001 learnings (hypotheses until promoted via the skill change rule)
+
+| ID | Date | Observation | Evidence | Status |
+|---|---|---|---|---|
+| L-001 | 2026-11-29 | GPT Image 2.6 followed character-sheet specs better than Nano Banana 2 (3/3 vs 0/3) | ledger jobs e64c…, 505d…, 84c8…, 0f86…, 1839…, 2567… | campaign finding (n=3) |
+| L-002 | 2026-11-29 | Monoline-on-dark prompts drift to stick figures unless geometric primitives and "no legs" are specified | C v1 vs C v2 | campaign finding |
+| L-003 | 2026-11-29 | Thin linework (Direction C) loses icons at 270×480 | `qa/scores_phase02.json` | campaign finding |
+| L-004 | 2026-11-29 | Scene prompts with an 18–20% bottom margin still placed key elements in the Reels UI zone | QA defects F10 | proposed skill change P-001 |
+| L-005 | 2026-11-29 | Reference-sheet conditioning held character identity across all 12 scene frames in A/B/C | visual review | campaign finding |
+| L-006 | 2026-11-29 | Generated frames are 1520×2688 (≈0.5% wider than 9:16): crop in finishing | file probe | process note |
+| L-007 | 2026-11-29 | New project skills are not discoverable until a new session starts | `evidence-of-skill/discovery-2026-11-29.md` | process note |

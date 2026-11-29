@@ -1,0 +1,36 @@
+I ran steps 0–3. The module library passes validation on the first run, and the matrix and the 12-ad plan are written. Two results need your decision before step 5: the plan costs four times the credit budget, and no combination can be published yet.
+
+**Step 0:** `validate_brief.py` still returns VALID, with the 4 expected warnings: 6 AI capabilities are unverified, the primary action is unverified, the follow-up process is unverified, and there is no approved logo.
+
+**Step 2:** the files are in `creative/spotlight-auth-001/modules/`: `hooks.json` (H-001..H-050), `meats.json` (M-001..M-005) and `ctas.json` (CTA-001..CTA-003).
+- **Meats:** each has its own `opening_beat`, a set of registered `H_out_*` entry states, and exits at `M_out_system_resolved`.
+- **Hooks:** they cover all 12 mechanisms, 10 per awareness level, problems P1–P6 and 4 formats (no testimonials). No two share the same (mechanism, awareness, problem).
+  - All six concepts you asked for are in: H-027 (empty calendar filling), H-011 (missed calls, then the AI character steps in), H-002 (one flyer becoming many opportunities), H-017 (owner works while AI handles communications), H-023 (fragmented inquiries becoming appointments) and H-013 (unmanaged vs integrated).
+  - The generator script checked every hook's meat routing as it built them: exit state, awareness range, and a beat that doesn't repeat the meat's opening.
+- **Truthfulness:** every module shows `evidence: ["hypothesis"]` and lists any unverified capability it depicts. Only H-021, H-036 and H-046 use verified capabilities alone.
+- **CTAs:** all three use the brief's only action, "Book a consultation (proposed)", with different framing. The why answers use only verified website capabilities. When, how easy and what happens next are bracketed `[PENDING FOUNDER: …]` placeholders.
+
+**Step 3 – final validate summary:**
+```
+valid: true · errors: 0 · warnings: 0
+counts: hook 50, meat 5, cta 3
+awareness: 1:10 2:10 3:10 4:10 5:10
+mechanism: AI4 BD5 CG4 ET6 OF5 OR5 PI3 PR3 SQ2 VC4 VM5 VT4
+format (all modules): demonstration 19, educational 6, faceless 16, story 17
+claim_status: verified 26, concept_only 32
+```
+- **Matrix** (`matrix.json`): 750 combinations, 213 compatible, 0 publishable. Every hook has at least one compatible combination.
+- **Plan** (`plan_batch1.json`): 12 of 12 selected. They cover all 5 awareness levels, all 12 mechanisms, all 5 meats, all 3 CTAs, 4 formats and P1–P6, and all 12 are `concept_only`.
+
+**Plan summary:**
+```
+estimated_credits: 480   within_budget: false (max_credits 120)
+```
+
+**Decisions for you:**
+1. **Budget:** 12 ads at 40 credits each is 480 credits, against a 120-credit cap. At 40 credits per ad the cap covers 3 ads. Before step 5 you'd need to either authorize more credits or pick a smaller batch from the plan.
+2. **CTA claim status:** `compat.py` counts the 3 CTAs, and the hooks that depict nothing, as "verified" because they list no capabilities. The CTAs still can't be published, since the brief's primary action and follow-up process are unverified. The script doesn't check this; the CTAs' claims text says so.
+3. **`research_source`:** 18 hooks are tagged `ad_library`, `competitor_ads` or `external_organic`. These tags only name where the type of hook comes from. I didn't look at or copy any real ad, and each of those hooks has a note saying so, to be confirmed in the step-1 research pass. I didn't use `own_ads` or `own_organic` because the campaign has no prior ads or organic posts.
+
+No images were generated, no external services were called, and nothing was committed. The generator script is at `/tmp/claude-0/-home-user-chris-pribyl/5f59884b-c936-4363-a9b8-7c6a0759e320/scratchpad/build_modules.py` if you want to regenerate the modules after edits.
+exit=0

@@ -1,0 +1,30 @@
+{
+  "campaign_id": "CLIENT-CAMPAIGN-001",
+  "client": {"name": "Client business name", "industry": "industry", "locale": "en-US", "website": ""},
+  "brand": {
+    "approved_assets": [],
+    "logo_status": "pending",
+    "palette": [],
+    "voice": "How the brand speaks, in one sentence.",
+    "restrictions": ["Do not generate logos or typography with image models."]
+  },
+  "offer": {
+    "services": ["What the client actually sells"],
+    "verified_capabilities": [],
+    "unverified_capabilities": [],
+    "verified_claims": [],
+    "primary_action": {"label": "The one action the ad asks for", "status": "unverified"},
+    "follow_up_process": {"description": "What happens after the action", "status": "unverified"}
+  },
+  "audience": {
+    "segments": ["Who the ad is for"],
+    "problems": [{"id": "P1", "text": "A problem the audience has"}],
+    "desired_outcomes": ["What they want instead"],
+    "objections": []
+  },
+  "objectives": {"primary": "business outcome", "kpis": ["cost per qualified lead"]},
+  "platforms": [{"name": "Meta", "placements": ["reels", "stories", "feed"]}],
+  "production": {"tools": ["higgsfield"], "aspect_ratios": ["9:16", "4:5"], "style_version": "SV-0", "frame_rate": 30},
+  "compliance": {"requirements": ["Only verified claims"], "prohibited": ["fabricated testimonials", "invented statistics", "guarantees", "false urgency"]},
+  "authorization": {"reference": "", "phases": ["00", "01", "02"], "max_credits": 0, "allow_motion": false, "allow_publication": false, "allow_spend_outside_budget": false}
+}

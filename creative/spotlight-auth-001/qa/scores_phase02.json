@@ -1,0 +1,421 @@
+[
+  {
+    "asset_id": "DIR-A frames A1-A4",
+    "stage": "master_frame",
+    "reviewer": "claude (AI reviewer)",
+    "verdict": "REVISE",
+    "threshold": 95,
+    "production": {
+      "score": 72.3,
+      "raw_points": 47.0,
+      "assessable_points": 65.0,
+      "partial": true,
+      "not_assessable": [
+        "animation",
+        "audio",
+        "editing",
+        "accessibility"
+      ],
+      "gaps": [
+        {
+          "criterion": "compliance",
+          "lost_points": 6.0,
+          "note": "depicts unverified AI calls/qualification/scheduling: release-blocked"
+        },
+        {
+          "criterion": "brand",
+          "lost_points": 4.0,
+          "note": "no approved Spotlight mark or palette exists to align to; placeholder only"
+        },
+        {
+          "criterion": "technical",
+          "lost_points": 4.0,
+          "note": "1520x2688 (~0.5% off 9:16); key elements in Reels bottom-35% UI zone in A1/A4"
+        },
+        {
+          "criterion": "consistency",
+          "lost_points": 2.0,
+          "note": "Scout/Relay match sheet; A2 customer heads read as hooded/empty"
+        },
+        {
+          "criterion": "continuity",
+          "lost_points": 2.0,
+          "note": "consistent screen direction and states across beats"
+        }
+      ]
+    },
+    "strategic": {
+      "score": 78.6,
+      "raw_points": 55.0,
+      "assessable_points": 70.0,
+      "partial": true,
+      "not_assessable": [
+        "hook",
+        "offer",
+        "cta"
+      ],
+      "gaps": [
+        {
+          "criterion": "persuasion",
+          "lost_points": 4.0,
+          "note": "owner outcome and objections not yet shown"
+        },
+        {
+          "criterion": "value",
+          "lost_points": 3.0,
+          "note": "flow to booked slots inferable without text"
+        },
+        {
+          "criterion": "relevance",
+          "lost_points": 2.0,
+          "note": "local-business inquiry flow recognisable"
+        },
+        {
+          "criterion": "awareness",
+          "lost_points": 2.0,
+          "note": "fits problem/solution aware"
+        },
+        {
+          "criterion": "retention",
+          "lost_points": 2.0,
+          "note": "each beat changes state; progressive disclosure intact"
+        },
+        {
+          "criterion": "evidence",
+          "lost_points": 2.0,
+          "note": "techniques are hypotheses pending evidence linkage"
+        }
+      ]
+    },
+    "critical_failures": [],
+    "defects": [
+      {
+        "code": "F01",
+        "severity": "minor",
+        "note": "A2 customer figure heads"
+      },
+      {
+        "code": "F10",
+        "severity": "major",
+        "note": "Reels safe zone"
+      },
+      {
+        "code": "F12",
+        "severity": "release_blocker",
+        "note": "unverified capabilities depicted"
+      }
+    ],
+    "disclaimer": "Internal production acceptance only; not a prediction of ad performance."
+  },
+  {
+    "asset_id": "DIR-B frames B1-B4",
+    "stage": "master_frame",
+    "reviewer": "claude (AI reviewer)",
+    "verdict": "REVISE",
+    "threshold": 95,
+    "production": {
+      "score": 67.7,
+      "raw_points": 44.0,
+      "assessable_points": 65.0,
+      "partial": true,
+      "not_assessable": [
+        "animation",
+        "audio",
+        "editing",
+        "accessibility"
+      ],
+      "gaps": [
+        {
+          "criterion": "compliance",
+          "lost_points": 6.0,
+          "note": "unverified capabilities depicted: release-blocked"
+        },
+        {
+          "criterion": "brand",
+          "lost_points": 4.0,
+          "note": "no approved brand to align to"
+        },
+        {
+          "criterion": "technical",
+          "lost_points": 4.0,
+          "note": "aspect off ~0.5%; B1/B4 key elements in Reels bottom zone"
+        },
+        {
+          "criterion": "continuity",
+          "lost_points": 4.0,
+          "note": "B2 shows Relay before its reveal beat"
+        },
+        {
+          "criterion": "clarity",
+          "lost_points": 3.0,
+          "note": "legible; flyers become specks at 270x480"
+        }
+      ]
+    },
+    "strategic": {
+      "score": 72.9,
+      "raw_points": 51.0,
+      "assessable_points": 70.0,
+      "partial": true,
+      "not_assessable": [
+        "hook",
+        "offer",
+        "cta"
+      ],
+      "gaps": [
+        {
+          "criterion": "retention",
+          "lost_points": 4.0,
+          "note": "early Relay reveal spends the scene-C payoff"
+        },
+        {
+          "criterion": "persuasion",
+          "lost_points": 4.0,
+          "note": "owner outcome absent"
+        },
+        {
+          "criterion": "value",
+          "lost_points": 3.0,
+          "note": "flow inferable"
+        },
+        {
+          "criterion": "relevance",
+          "lost_points": 2.0,
+          "note": ""
+        },
+        {
+          "criterion": "awareness",
+          "lost_points": 2.0,
+          "note": ""
+        },
+        {
+          "criterion": "narrative",
+          "lost_points": 2.0,
+          "note": "B2 ordering issue"
+        },
+        {
+          "criterion": "evidence",
+          "lost_points": 2.0,
+          "note": "hypotheses"
+        }
+      ]
+    },
+    "critical_failures": [],
+    "defects": [
+      {
+        "code": "F06",
+        "severity": "major",
+        "note": "B2 premature reveal"
+      },
+      {
+        "code": "F10",
+        "severity": "major",
+        "note": "Reels safe zone"
+      },
+      {
+        "code": "F12",
+        "severity": "release_blocker",
+        "note": "unverified capabilities depicted"
+      }
+    ],
+    "disclaimer": "Internal production acceptance only; not a prediction of ad performance."
+  },
+  {
+    "asset_id": "DIR-C frames C1-C4",
+    "stage": "master_frame",
+    "reviewer": "claude (AI reviewer)",
+    "verdict": "REVISE",
+    "threshold": 95,
+    "production": {
+      "score": 63.1,
+      "raw_points": 41.0,
+      "assessable_points": 65.0,
+      "partial": true,
+      "not_assessable": [
+        "animation",
+        "audio",
+        "editing",
+        "accessibility"
+      ],
+      "gaps": [
+        {
+          "criterion": "clarity",
+          "lost_points": 6.0,
+          "note": "thin linework fades at 270x480; C1 flyers illegible; C3 face merges with ground"
+        },
+        {
+          "criterion": "compliance",
+          "lost_points": 6.0,
+          "note": "unverified capabilities depicted: release-blocked"
+        },
+        {
+          "criterion": "brand",
+          "lost_points": 4.0,
+          "note": "no approved brand to align to"
+        },
+        {
+          "criterion": "technical",
+          "lost_points": 4.0,
+          "note": "aspect off ~0.5%; C4 tray in Reels bottom zone"
+        },
+        {
+          "criterion": "consistency",
+          "lost_points": 2.0,
+          "note": "matches v2 sheet; sheet itself missing 3/4 view"
+        },
+        {
+          "criterion": "continuity",
+          "lost_points": 2.0,
+          "note": ""
+        }
+      ]
+    },
+    "strategic": {
+      "score": 78.6,
+      "raw_points": 55.0,
+      "assessable_points": 70.0,
+      "partial": true,
+      "not_assessable": [
+        "hook",
+        "offer",
+        "cta"
+      ],
+      "gaps": [
+        {
+          "criterion": "persuasion",
+          "lost_points": 4.0,
+          "note": "owner outcome absent"
+        },
+        {
+          "criterion": "value",
+          "lost_points": 3.0,
+          "note": ""
+        },
+        {
+          "criterion": "relevance",
+          "lost_points": 2.0,
+          "note": ""
+        },
+        {
+          "criterion": "awareness",
+          "lost_points": 2.0,
+          "note": ""
+        },
+        {
+          "criterion": "retention",
+          "lost_points": 2.0,
+          "note": ""
+        },
+        {
+          "criterion": "evidence",
+          "lost_points": 2.0,
+          "note": "hypotheses"
+        }
+      ]
+    },
+    "critical_failures": [],
+    "defects": [
+      {
+        "code": "F01",
+        "severity": "major",
+        "note": "mobile line weight"
+      },
+      {
+        "code": "F10",
+        "severity": "major",
+        "note": "Reels safe zone"
+      },
+      {
+        "code": "F12",
+        "severity": "release_blocker",
+        "note": "unverified capabilities depicted"
+      }
+    ],
+    "disclaimer": "Internal production acceptance only; not a prediction of ad performance."
+  },
+  {
+    "asset_id": "DIR-A hook first frames H1-H3",
+    "stage": "master_frame",
+    "reviewer": "claude (AI reviewer)",
+    "verdict": "REVISE",
+    "threshold": 95,
+    "production": {
+      "score": 80.0,
+      "raw_points": 44.0,
+      "assessable_points": 55.0,
+      "partial": true,
+      "not_assessable": [
+        "animation",
+        "audio",
+        "editing",
+        "continuity",
+        "accessibility"
+      ],
+      "gaps": [
+        {
+          "criterion": "brand",
+          "lost_points": 4.0,
+          "note": "no approved brand"
+        },
+        {
+          "criterion": "clarity",
+          "lost_points": 3.0,
+          "note": "H1/H2 single focal point; H3 lower row too small"
+        },
+        {
+          "criterion": "technical",
+          "lost_points": 2.0,
+          "note": "composition mostly clear of Reels bottom zone"
+        },
+        {
+          "criterion": "compliance",
+          "lost_points": 2.0,
+          "note": "H1/H2 depict problems only; H3 implies unified inbox (unverified)"
+        }
+      ]
+    },
+    "strategic": {
+      "score": 80.0,
+      "raw_points": 52.0,
+      "assessable_points": 65.0,
+      "partial": true,
+      "not_assessable": [
+        "retention",
+        "narrative",
+        "offer",
+        "cta"
+      ],
+      "gaps": [
+        {
+          "criterion": "value",
+          "lost_points": 6.0,
+          "note": "value arrives in meat, by design"
+        },
+        {
+          "criterion": "hook",
+          "lost_points": 3.0,
+          "note": "strong focal pain; H3 contrast weak at mobile scale"
+        },
+        {
+          "criterion": "persuasion",
+          "lost_points": 2.0,
+          "note": "loss made visible without fear tactics"
+        },
+        {
+          "criterion": "evidence",
+          "lost_points": 2.0,
+          "note": "hypotheses"
+        }
+      ]
+    },
+    "critical_failures": [],
+    "defects": [
+      {
+        "code": "F01",
+        "severity": "major",
+        "note": "H3 lower row scale"
+      }
+    ],
+    "disclaimer": "Internal production acceptance only; not a prediction of ad performance."
+  }
+]

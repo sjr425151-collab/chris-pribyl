@@ -1,0 +1,2014 @@
+[
+ {
+  "id": "H-001",
+  "type": "hook",
+  "title": "Phone on the paint roller",
+  "format": "faceless",
+  "angle": "PI hook for awareness 1 on P1",
+  "problem": "P1",
+  "awareness": 1,
+  "mechanism": "PI",
+  "first_frame": "A painter's roller mid-stroke on a pale wall with a ringing desk phone balanced on top of the roller handle; single warm-coloured phone against a cool wall; owner's arm only partially in frame. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Odd image: why is the phone on the roller? Then: I can't answer while I'm working.",
+  "compatible_meats": [
+   "M-001",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "phone_balanced_on_tool",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-002",
+  "type": "hook",
+  "title": "One flyer becomes many opportunities",
+  "format": "story",
+  "angle": "VT hook for awareness 1 on P2",
+  "problem": "P2",
+  "awareness": 1,
+  "mechanism": "VT",
+  "first_frame": "A single paper flyer pinned to a corkboard, centred, its edges just beginning to split into small flat cards that peel outward; plain warm background. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That flyer is about to turn into something more.",
+  "compatible_meats": [
+   "M-001",
+   "M-003"
+  ],
+  "exit_state": "H_out_flyer",
+  "depicts_beat": "flyer_splitting_into_cards",
+  "research_source": "first_principles",
+  "priority": 5,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review); removed glow (style rule)"
+  ]
+ },
+ {
+  "id": "H-003",
+  "type": "hook",
+  "title": "Overflowing mail slot",
+  "format": "faceless",
+  "angle": "CG hook for awareness 1 on P3",
+  "problem": "P3",
+  "awareness": 1,
+  "mechanism": "CG",
+  "first_frame": "A front-door mail slot jammed with envelopes, sticky notes and a cassette voicemail tape; one envelope half out, about to drop to the floor. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "What's stuck in there, and who's missing it?",
+  "compatible_meats": [
+   "M-001"
+  ],
+  "exit_state": "H_out_scattered_inquiries",
+  "depicts_beat": "mail_slot_overflowing",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-008",
+   "EV-009"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-004",
+  "type": "hook",
+  "title": "Paper boat drifting from the dock",
+  "format": "faceless",
+  "angle": "VM hook for awareness 1 on P5",
+  "problem": "P5",
+  "awareness": 1,
+  "mechanism": "VM",
+  "first_frame": "A small paper boat drifting away from an empty wooden dock at dusk, calm water, one long shadow of the owner reaching the dock edge. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Something is slipping away while nobody is there.",
+  "compatible_meats": [
+   "M-001",
+   "M-004"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "paper_boat_drifting",
+  "research_source": "first_principles",
+  "priority": 2,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-015",
+   "EV-017"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-005",
+  "type": "hook",
+  "title": "Kitchen table at night",
+  "format": "story",
+  "angle": "ET hook for awareness 1 on P4",
+  "problem": "P4",
+  "awareness": 1,
+  "mechanism": "ET",
+  "first_frame": "Owner character seated at a kitchen table under one lamp, chin on hand, a short pile of sticky notes and a phone beside them; tired but not distressed expression legible at small size. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "I know that late-evening admin feeling.",
+  "compatible_meats": [
+   "M-004",
+   "M-001"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "owner_admin_at_night",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-010",
+   "EV-011",
+   "EV-014"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-006",
+  "type": "hook",
+  "title": "Calendar first, then rewind",
+  "format": "demonstration",
+  "angle": "OF hook for awareness 1 on P2",
+  "problem": "P2",
+  "awareness": 1,
+  "mechanism": "OF",
+  "first_frame": "Top-down wall calendar with several (not all) coloured appointment blocks, a coffee cup at the corner; frame then rewinds to an empty grid. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That week looks organized. How did it get there?",
+  "compatible_meats": [
+   "M-003",
+   "M-004"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "calendar_partly_booked_rewind",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-018"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-007",
+  "type": "hook",
+  "title": "Leaky garden hose",
+  "format": "faceless",
+  "angle": "VM hook for awareness 1 on P6",
+  "problem": "P6",
+  "awareness": 1,
+  "mechanism": "VM",
+  "first_frame": "A garden hose with several small leaks along its length and only a trickle reaching one flower pot at the nozzle end; single hose diagonal across frame. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Effort is going in, but where is it leaking out?",
+  "compatible_meats": [
+   "M-003",
+   "M-004"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "hose_leaking",
+  "research_source": "first_principles",
+  "priority": 2,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-015",
+   "EV-017"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-008",
+  "type": "hook",
+  "title": "Stopwatch in the phone cradle",
+  "format": "faceless",
+  "angle": "PI hook for awareness 1 on P5",
+  "problem": "P5",
+  "awareness": 1,
+  "mechanism": "PI",
+  "first_frame": "A desk phone whose handset has been replaced by a large ticking stopwatch resting in the cradle; one object, high contrast. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Wait, time is running on that call?",
+  "compatible_meats": [
+   "M-001",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "stopwatch_in_cradle",
+  "research_source": "first_principles",
+  "priority": 2,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-009",
+  "type": "hook",
+  "title": "Notes folding into calendar squares",
+  "format": "demonstration",
+  "angle": "VT hook for awareness 1 on P4",
+  "problem": "P4",
+  "awareness": 1,
+  "mechanism": "VT",
+  "first_frame": "A tall loose stack of handwritten notes on a desk, the top sheet already folding itself into a neat square block. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That messy pile is about to sort itself.",
+  "compatible_meats": [
+   "M-003",
+   "M-004"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "notes_folding_to_blocks",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-010",
+  "type": "hook",
+  "title": "Both hands on the ladder",
+  "format": "story",
+  "angle": "ET hook for awareness 1 on P1",
+  "problem": "P1",
+  "awareness": 1,
+  "mechanism": "ET",
+  "first_frame": "Owner character on a ladder holding it with both hands, a phone buzzing in their back pocket with motion lines; owner glances down with a small wince. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "I can't take that call right now, and I know that feeling.",
+  "compatible_meats": [
+   "M-004",
+   "M-001"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "owner_on_ladder_phone_buzzing",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-010",
+   "EV-011",
+   "EV-014"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-011",
+  "type": "hook",
+  "title": "Missed calls pile up, then help arrives",
+  "format": "story",
+  "angle": "PR hook for awareness 2 on P1",
+  "problem": "P1",
+  "awareness": 2,
+  "mechanism": "PR",
+  "first_frame": "A shop-counter desk phone with a growing stack of missed-call slips beside it; the slip stack is the focal point, the AI assistant character's silhouette barely visible at the frame edge. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Those are all missed calls. Who is that coming to help?",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "missed_slips_then_ai_pickup",
+  "research_source": "first_principles",
+  "priority": 5,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-042",
+   "EV-043"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-012",
+  "type": "hook",
+  "title": "The cluttered counter",
+  "format": "faceless",
+  "angle": "PR hook for awareness 2 on P3",
+  "problem": "P3",
+  "awareness": 2,
+  "mechanism": "PR",
+  "first_frame": "A service counter covered with sticky notes, a blinking answering machine, an open laptop with unread form cards and a phone, all slightly askew, no organization. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That's my counter. Things get lost there.",
+  "compatible_meats": [
+   "M-005",
+   "M-001"
+  ],
+  "exit_state": "H_out_scattered_inquiries",
+  "depicts_beat": "cluttered_counter",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-042",
+   "EV-043"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-013",
+  "type": "hook",
+  "title": "Unmanaged vs integrated",
+  "format": "demonstration",
+  "angle": "VC hook for awareness 2 on P2",
+  "problem": "P2",
+  "awareness": 2,
+  "mechanism": "VC",
+  "first_frame": "Vertical split: left half, flyers in a waste bin under a dim light; right half, the same flyers pinned beside a calendar with a few booked blocks under warm light. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Same flyers, very different result.",
+  "compatible_meats": [
+   "M-003",
+   "M-005",
+   "M-004"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "split_bin_vs_calendar",
+  "research_source": "first_principles",
+  "priority": 5,
+  "capabilities_depicted": [
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-007",
+   "EV-042"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-014",
+  "type": "hook",
+  "title": "The caller turns away",
+  "format": "story",
+  "angle": "ET hook for awareness 2 on P5",
+  "problem": "P5",
+  "awareness": 2,
+  "mechanism": "ET",
+  "first_frame": "An illustrated prospect character holding a phone to their ear, eyebrows raised, body turning toward a second storefront across the street. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "If I don't answer, they'll call someone else.",
+  "compatible_meats": [
+   "M-002"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "prospect_turning_away",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-010",
+   "EV-011",
+   "EV-014"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-015",
+  "type": "hook",
+  "title": "Van office",
+  "format": "faceless",
+  "angle": "AI hook for awareness 2 on P4",
+  "problem": "P4",
+  "awareness": 2,
+  "mechanism": "AI",
+  "first_frame": "Inside a service van cab: a clipboard on the steering wheel and a dash-mounted phone with a tall stack of unread notification cards (no text). Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That's where my admin happens, between jobs.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "van_cab_notifications",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-036",
+   "EV-037"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-016",
+  "type": "hook",
+  "title": "Which pipe is dripping?",
+  "format": "educational",
+  "angle": "CG hook for awareness 2 on P6",
+  "problem": "P6",
+  "awareness": 2,
+  "mechanism": "CG",
+  "first_frame": "Three pipes labelled only by colour feed one bucket; only one pipe drips, and it's unclear which, the joint hidden behind a board. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Which of my marketing is actually working?",
+  "compatible_meats": [
+   "M-003",
+   "M-005"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "three_pipes_one_drip",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-008",
+   "EV-009"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-017",
+  "type": "hook",
+  "title": "Owner working while AI handles communications",
+  "format": "story",
+  "angle": "OF hook for awareness 2 on P1",
+  "problem": "P1",
+  "awareness": 2,
+  "mechanism": "OF",
+  "first_frame": "Owner character focused on fixing a sink, phone face-up on the floor showing a calm amber check shape; AI assistant character small on the screen. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "They're working and the calls are taken care of?",
+  "compatible_meats": [
+   "M-004",
+   "M-002"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "owner_working_phone_green_check",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-018"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review); off-palette green replaced with amber accent"
+  ]
+ },
+ {
+  "id": "H-018",
+  "type": "hook",
+  "title": "The sieve",
+  "format": "faceless",
+  "angle": "VM hook for awareness 2 on P3",
+  "problem": "P3",
+  "awareness": 2,
+  "mechanism": "VM",
+  "first_frame": "Water poured through a kitchen sieve; only two pebbles remain caught in the mesh; one hand pouring, single focal sieve. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Most of it passes straight through.",
+  "compatible_meats": [
+   "M-005",
+   "M-001"
+  ],
+  "exit_state": "H_out_scattered_inquiries",
+  "depicts_beat": "sieve_catching_little",
+  "research_source": "first_principles",
+  "priority": 2,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-015",
+   "EV-017"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-019",
+  "type": "hook",
+  "title": "Four-armed owner",
+  "format": "faceless",
+  "angle": "PI hook for awareness 2 on P4",
+  "problem": "P4",
+  "awareness": 2,
+  "mechanism": "PI",
+  "first_frame": "Owner character with four cartoon arms juggling a phone, a laptop, a paper calendar and a wrench; centred, plain background. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That's what my day feels like.",
+  "compatible_meats": [
+   "M-004",
+   "M-002"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "four_arm_juggle",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-020",
+  "type": "hook",
+  "title": "The lead goes cold",
+  "format": "demonstration",
+  "angle": "VT hook for awareness 2 on P5",
+  "problem": "P5",
+  "awareness": 2,
+  "mechanism": "VT",
+  "first_frame": "A steaming coffee mug next to a ringing phone; frost begins forming on the mug's rim from one side. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "The longer it waits, the colder it gets.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "mug_frosting",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-021",
+  "type": "hook",
+  "title": "Form in, chime out",
+  "format": "demonstration",
+  "angle": "BD hook for awareness 3 on P5",
+  "problem": "P5",
+  "awareness": 3,
+  "mechanism": "BD",
+  "first_frame": "A phone showing a simple website contact form mid-submission (blank fields, no text); beside it the owner's phone already lighting up with a notification shape. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "When someone fills in the form, I hear about it right away.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "form_submit_notification",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "website_build",
+   "lead_capture_forms",
+   "form_notifications"
+  ],
+  "claims": [
+   "Depicts verified website capability only."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-014",
+   "EV-016"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-022",
+  "type": "hook",
+  "title": "Two calls at once",
+  "format": "demonstration",
+  "angle": "BD hook for awareness 3 on P1",
+  "problem": "P1",
+  "awareness": 3,
+  "mechanism": "BD",
+  "first_frame": "AI assistant character holding two handsets, one to each ear, with two blank speech bubbles, smiling; one character, centred. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "It can handle more than one caller?",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "ai_two_handsets",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "ai_call_answering",
+   "ai_multi_conversation"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering, ai_multi_conversation."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-014",
+   "EV-016"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-023",
+  "type": "hook",
+  "title": "Fragmented inquiries become organized appointments",
+  "format": "demonstration",
+  "angle": "VC hook for awareness 3 on P3",
+  "problem": "P3",
+  "awareness": 3,
+  "mechanism": "VC",
+  "first_frame": "Horizontal split: top half, scattered notes, voicemail icon shapes and form cards tossed at angles; bottom half, the same items aligned as calendar blocks. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Scattered on top, organized below. I want the bottom.",
+  "compatible_meats": [
+   "M-005",
+   "M-004",
+   "M-003"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "split_scatter_to_blocks",
+  "research_source": "first_principles",
+  "priority": 5,
+  "capabilities_depicted": [
+   "unified_inbox",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox, automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-007",
+   "EV-042"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-024",
+  "type": "hook",
+  "title": "Trace it back",
+  "format": "educational",
+  "angle": "OF hook for awareness 3 on P6",
+  "problem": "P6",
+  "awareness": 3,
+  "mechanism": "OF",
+  "first_frame": "An illustrated neighbourhood map: one appointment block in the corner, a dotted line leading back to a single pinned flyer location. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "So you can see which flyer led to which booking?",
+  "compatible_meats": [
+   "M-003",
+   "M-005"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "map_trace_to_flyer",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "unified_inbox",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox, automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-018"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-025",
+  "type": "hook",
+  "title": "Question beside the flyer",
+  "format": "faceless",
+  "angle": "SQ hook for awareness 3 on P2",
+  "problem": "P2",
+  "awareness": 3,
+  "mechanism": "SQ",
+  "first_frame": "One flyer pinned left of centre on a plain board; generous empty space to the right reserved for a composited question about where flyer calls go (no generated text). Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Where did my last flyer's calls actually end up?",
+  "compatible_meats": [
+   "M-003",
+   "M-001"
+  ],
+  "exit_state": "H_out_flyer",
+  "depicts_beat": "flyer_with_question_space",
+  "research_source": "first_principles",
+  "priority": 2,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-046"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-026",
+  "type": "hook",
+  "title": "Half-drawn block",
+  "format": "demonstration",
+  "angle": "CG hook for awareness 3 on P4",
+  "problem": "P4",
+  "awareness": 3,
+  "mechanism": "CG",
+  "first_frame": "Close-up on one calendar slot with a coloured block half filled in, the drawing motion clearly mid-way, no hand visible. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Who's filling that in?",
+  "compatible_meats": [
+   "M-004",
+   "M-003"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "single_block_half_drawn",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-008",
+   "EV-009"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-027",
+  "type": "hook",
+  "title": "Empty calendar filling",
+  "format": "demonstration",
+  "angle": "VT hook for awareness 3 on P2",
+  "problem": "P2",
+  "awareness": 3,
+  "mechanism": "VT",
+  "first_frame": "An empty weekly calendar grid on a clean wall, the first block just beginning to colour in at Monday morning; everything else empty. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "An empty week starting to fill.",
+  "compatible_meats": [
+   "M-003",
+   "M-004",
+   "M-005"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "empty_week_first_block",
+  "research_source": "first_principles",
+  "priority": 5,
+  "capabilities_depicted": [
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-005",
+   "EV-006"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-028",
+  "type": "hook",
+  "title": "Lighthouse keeper",
+  "format": "story",
+  "angle": "VM hook for awareness 3 on P1",
+  "problem": "P1",
+  "awareness": 3,
+  "mechanism": "VM",
+  "first_frame": "A small lighthouse at night with the AI assistant character in the lamp room; the beam sweeps over three small boats turning toward harbour. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Someone is watching for the boats so I don't have to.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "lighthouse_beam",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-015",
+   "EV-017"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-029",
+  "type": "hook",
+  "title": "Under the sink",
+  "format": "demonstration",
+  "angle": "AI hook for awareness 3 on P5",
+  "problem": "P5",
+  "awareness": 3,
+  "mechanism": "AI",
+  "first_frame": "Plumber character on their back under a sink, phone on the floor lighting up; on its screen the AI assistant character sorts two incoming cards into two trays. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That's me, and someone is sorting my inquiries.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "under_sink_ai_sorting",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "ai_call_answering",
+   "ai_lead_qualification"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering, ai_lead_qualification."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-036",
+   "EV-037"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-030",
+  "type": "hook",
+  "title": "One list, one exhale",
+  "format": "story",
+  "angle": "ET hook for awareness 3 on P3",
+  "problem": "P3",
+  "awareness": 3,
+  "mechanism": "ET",
+  "first_frame": "Owner character exhaling with visible relief while looking at a tablet showing a single tidy list of cards (no text), a pile of loose notes pushed aside. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That relief of having it all in one place.",
+  "compatible_meats": [
+   "M-004",
+   "M-001"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "owner_relief_single_list",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "unified_inbox"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-010",
+   "EV-011",
+   "EV-014"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-031",
+  "type": "hook",
+  "title": "Not a tin robot",
+  "format": "story",
+  "angle": "OR hook for awareness 4 on P1",
+  "problem": "P1",
+  "awareness": 4,
+  "mechanism": "OR",
+  "first_frame": "A clunky tin robot with a cracked speaker grille set on a shelf, while the warm AI assistant character with a headset steps into the foreground. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "So it's not the robotic voice I'm worried about?",
+  "compatible_meats": [
+   "M-002",
+   "M-004",
+   "M-001"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "tin_robot_replaced",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "hypothesis",
+   "EV-001",
+   "EV-002",
+   "EV-003"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-032",
+  "type": "hook",
+  "title": "One pull untangles it",
+  "format": "faceless",
+  "angle": "OR hook for awareness 4 on P4",
+  "problem": "P4",
+  "awareness": 4,
+  "mechanism": "OR",
+  "first_frame": "A big tangle of coloured cables centred on a desk; one hand pinches a single cable end, about to pull. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Maybe it doesn't have to be complicated.",
+  "compatible_meats": [
+   "M-005",
+   "M-004"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "cable_tangle_pull",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "unified_inbox",
+   "limited_integrations"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox."
+  ],
+  "evidence": [
+   "hypothesis",
+   "EV-001",
+   "EV-002",
+   "EV-003"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-033",
+  "type": "hook",
+  "title": "The flyer that connects",
+  "format": "story",
+  "angle": "OR hook for awareness 4 on P2",
+  "problem": "P2",
+  "awareness": 4,
+  "mechanism": "OR",
+  "first_frame": "A stack of old flyers; a single red thread runs from the top flyer to a phone and on to one calendar block; thread is the focal line. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Maybe it failed before because nothing was connected.",
+  "compatible_meats": [
+   "M-003",
+   "M-001"
+  ],
+  "exit_state": "H_out_flyer",
+  "depicts_beat": "thread_flyer_phone_calendar",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "click_to_call",
+   "website_build",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "hypothesis",
+   "EV-001",
+   "EV-002",
+   "EV-003"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-034",
+  "type": "hook",
+  "title": "Still your conversations",
+  "format": "demonstration",
+  "angle": "OR hook for awareness 4 on P3",
+  "problem": "P3",
+  "awareness": 4,
+  "mechanism": "OR",
+  "first_frame": "Owner character holding a tablet, scrolling a list of conversation summary cards prepared by the AI assistant character shown small in the corner. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "I'd still see and own every conversation.",
+  "compatible_meats": [
+   "M-004",
+   "M-002",
+   "M-001"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "owner_reviews_summaries",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "unified_inbox",
+   "ai_multi_conversation"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox, ai_multi_conversation."
+  ],
+  "evidence": [
+   "hypothesis",
+   "EV-001",
+   "EV-002",
+   "EV-003"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-035",
+  "type": "hook",
+  "title": "Three lines, one tray",
+  "format": "demonstration",
+  "angle": "BD hook for awareness 4 on P3",
+  "problem": "P3",
+  "awareness": 4,
+  "mechanism": "BD",
+  "first_frame": "A phone, a website form and a voicemail shape on the left, three lines flowing right into a single inbox tray, mid-motion. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Calls, forms and voicemails in one place.",
+  "compatible_meats": [
+   "M-005",
+   "M-001"
+  ],
+  "exit_state": "H_out_scattered_inquiries",
+  "depicts_beat": "three_lines_one_tray",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "unified_inbox",
+   "lead_capture_forms"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-014",
+   "EV-016"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-036",
+  "type": "hook",
+  "title": "Flyer to call button",
+  "format": "demonstration",
+  "angle": "BD hook for awareness 4 on P2",
+  "problem": "P2",
+  "awareness": 4,
+  "mechanism": "BD",
+  "first_frame": "A hand holding a phone over a flyer; the phone shows a simple website layout (blocks only) with a call button shape under the thumb. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "From flyer to website to calling the business in one tap.",
+  "compatible_meats": [
+   "M-002",
+   "M-004",
+   "M-001"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "flyer_to_site_tap_call",
+  "research_source": "first_principles",
+  "priority": 5,
+  "capabilities_depicted": [
+   "website_build",
+   "click_to_call"
+  ],
+  "claims": [
+   "Depicts verified website capability only."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-014",
+   "EV-016"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-037",
+  "type": "hook",
+  "title": "Tailgate tablet",
+  "format": "faceless",
+  "angle": "AI hook for awareness 4 on P2",
+  "problem": "P2",
+  "awareness": 4,
+  "mechanism": "AI",
+  "first_frame": "A landscaper's truck tailgate with a stack of flyers and a tablet showing one ad card multiplying into several small neighbourhood feed cards. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That's my truck, and my ad reaching more neighbourhoods.",
+  "compatible_meats": [
+   "M-001",
+   "M-003"
+  ],
+  "exit_state": "H_out_flyer",
+  "depicts_beat": "tailgate_ad_multiplying",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "ai_marketing_distribution"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_marketing_distribution."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-036",
+   "EV-037"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-038",
+  "type": "hook",
+  "title": "Packing up on time",
+  "format": "story",
+  "angle": "ET hook for awareness 4 on P4",
+  "problem": "P4",
+  "awareness": 4,
+  "mechanism": "ET",
+  "first_frame": "Owner character closing a toolbox at golden hour, phone face-up and quiet on the tailgate, relaxed shoulders. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Ending the day without a pile waiting.",
+  "compatible_meats": [
+   "M-004",
+   "M-002"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "owner_packing_up_calm",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-010",
+   "EV-011",
+   "EV-014"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-039",
+  "type": "hook",
+  "title": "Reply already sent",
+  "format": "demonstration",
+  "angle": "OF hook for awareness 4 on P5",
+  "problem": "P5",
+  "awareness": 4,
+  "mechanism": "OF",
+  "first_frame": "A phone screen with an incoming call shape and, already beneath it, a sent reply bubble (blank) with a small check shape. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "The reply went out before I even saw the call.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "reply_before_seen",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-018"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-040",
+  "type": "hook",
+  "title": "Planner at night vs planner closed",
+  "format": "story",
+  "angle": "VC hook for awareness 4 on P4",
+  "problem": "P4",
+  "awareness": 4,
+  "mechanism": "VC",
+  "first_frame": "Vertical split: left, owner hunched over a paper planner at night; right, same owner at the job with planner closed and a wall tablet showing calendar blocks. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Same owner, very different evening.",
+  "compatible_meats": [
+   "M-004",
+   "M-005",
+   "M-003"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "split_planner_night_vs_job",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-007",
+   "EV-042"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-041",
+  "type": "hook",
+  "title": "Empty chair, question space",
+  "format": "faceless",
+  "angle": "SQ hook for awareness 5 on P1",
+  "problem": "P1",
+  "awareness": 5,
+  "mechanism": "SQ",
+  "first_frame": "An empty work chair beside a ringing desk phone, lower third of the frame; large clean negative space above for a composited question about answering calls while working. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Yes, I'm ready to look at how my calls could be handled.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "empty_chair_ringing_phone",
+  "research_source": "first_principles",
+  "priority": 2,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-046"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-042",
+  "type": "hook",
+  "title": "Weighing the cost",
+  "format": "educational",
+  "angle": "OR hook for awareness 5 on P5",
+  "problem": "P5",
+  "awareness": 5,
+  "mechanism": "OR",
+  "first_frame": "A balance scale: one pan holds a pile of missed-call slips, the other a single blank consultation card; scale level, undecided. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "What is slow response already costing me compared with a conversation?",
+  "compatible_meats": [
+   "M-004",
+   "M-005"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "scale_missed_vs_card",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "hypothesis",
+   "EV-001",
+   "EV-002",
+   "EV-003"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-043",
+  "type": "hook",
+  "title": "Two flyers on the desk",
+  "format": "educational",
+  "angle": "AI hook for awareness 5 on P6",
+  "problem": "P6",
+  "awareness": 5,
+  "mechanism": "AI",
+  "first_frame": "Owner character at a desk holding two flyers; a thread from one runs to a single inbox tray, the other flyer's thread hangs loose. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "I want to know which one actually brings people in.",
+  "compatible_meats": [
+   "M-005",
+   "M-004"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "two_flyers_one_thread",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "unified_inbox"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-036",
+   "EV-037"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-044",
+  "type": "hook",
+  "title": "Ladder and inset calendar",
+  "format": "demonstration",
+  "angle": "BD hook for awareness 5 on P4",
+  "problem": "P4",
+  "awareness": 5,
+  "mechanism": "BD",
+  "first_frame": "Owner on a ladder on the left two-thirds; a rounded inset on the right shows the AI assistant character placing one block into a calendar. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "It books while I'm up the ladder.",
+  "compatible_meats": [
+   "M-004",
+   "M-005",
+   "M-002"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "ladder_with_inset_booking",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "ai_call_answering",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering, automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-014",
+   "EV-016"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-045",
+  "type": "hook",
+  "title": "Tidy board, then rewind",
+  "format": "demonstration",
+  "angle": "OF hook for awareness 5 on P3",
+  "problem": "P3",
+  "awareness": 5,
+  "mechanism": "OF",
+  "first_frame": "A pinboard with a neat column of appointment cards, then the frame rewinds toward a messy pile; neat board is frame 1. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "I want my board to look like that.",
+  "compatible_meats": [
+   "M-005",
+   "M-004"
+  ],
+  "exit_state": "H_out_calendar",
+  "depicts_beat": "tidy_board_rewind",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "unified_inbox",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability unified_inbox, automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-018"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "research_source records the source category this mechanism is drawn from; no specific external ad or post was reviewed or copied in this draft. Confirm in the step-1 research pass.",
+   "2026-11-29 review: research_source re-tagged first_principles: no real ad/post was studied (QA review)"
+  ]
+ },
+ {
+  "id": "H-046",
+  "type": "hook",
+  "title": "Smile after the flyer drop",
+  "format": "story",
+  "angle": "ET hook for awareness 5 on P2",
+  "problem": "P2",
+  "awareness": 5,
+  "mechanism": "ET",
+  "first_frame": "Owner character on a doorstep with a satchel of flyers, smiling at a phone lighting up with a form notification shape (no text). Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "That small win of an inquiry coming in.",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "owner_smiles_notification",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "lead_capture_forms",
+   "form_notifications"
+  ],
+  "claims": [
+   "Depicts verified website capability only."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-010",
+   "EV-011",
+   "EV-014"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-047",
+  "type": "hook",
+  "title": "Night shop phone, two ways",
+  "format": "demonstration",
+  "angle": "VC hook for awareness 5 on P5",
+  "problem": "P5",
+  "awareness": 5,
+  "mechanism": "VC",
+  "first_frame": "Vertical split: left, a phone ringing in a dark empty shop; right, the same phone with the AI assistant character answering it under a soft light. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Same call. Answered or not.",
+  "compatible_meats": [
+   "M-004",
+   "M-005"
+  ],
+  "exit_state": "H_out_split_frame",
+  "depicts_beat": "split_ringing_vs_answered",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-007",
+   "EV-042"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-048",
+  "type": "hook",
+  "title": "Hand reaching for the phone",
+  "format": "story",
+  "angle": "CG hook for awareness 5 on P1",
+  "problem": "P1",
+  "awareness": 5,
+  "mechanism": "CG",
+  "first_frame": "AI assistant character's hand reaching toward a ringing phone, the frame freezing an instant before the pickup. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Is it going to pick up?",
+  "compatible_meats": [
+   "M-002",
+   "M-004"
+  ],
+  "exit_state": "H_out_phones_field",
+  "depicts_beat": "ai_hand_reaching",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [
+   "ai_call_answering"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-008",
+   "EV-009"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-049",
+  "type": "hook",
+  "title": "Strings to nowhere",
+  "format": "faceless",
+  "angle": "PR hook for awareness 5 on P6",
+  "problem": "P6",
+  "awareness": 5,
+  "mechanism": "PR",
+  "first_frame": "A wall of pinned marketing receipts and flyers, red strings leading from each to empty pins; detective-board composition. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "I've paid for all of it and can't trace any of it.",
+  "compatible_meats": [
+   "M-005"
+  ],
+  "exit_state": "H_out_scattered_inquiries",
+  "depicts_beat": "receipts_strings_nowhere",
+  "research_source": "first_principles",
+  "priority": 3,
+  "capabilities_depicted": [],
+  "claims": [
+   "Problem/feeling depiction only; no capability or outcome claimed."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-042",
+   "EV-043"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ },
+ {
+  "id": "H-050",
+  "type": "hook",
+  "title": "Lifting the backpack",
+  "format": "story",
+  "angle": "VM hook for awareness 5 on P4",
+  "problem": "P4",
+  "awareness": 5,
+  "mechanism": "VM",
+  "first_frame": "Owner character bent under a huge backpack stuffed with notes, phones and a calendar; the AI assistant character lifting part of the weight from behind. Key subject kept in the middle band (top ~14% and bottom ~35% clear); text-free and logo-free; any copy is composited in post.",
+  "intended_response": "Some of that load could come off my shoulders.",
+  "compatible_meats": [
+   "M-004",
+   "M-002"
+  ],
+  "exit_state": "H_out_character_center",
+  "depicts_beat": "backpack_lifted",
+  "research_source": "first_principles",
+  "priority": 4,
+  "capabilities_depicted": [
+   "ai_call_answering",
+   "ai_lead_qualification",
+   "automated_scheduling"
+  ],
+  "claims": [
+   "Concept only: depicts UNVERIFIED capability ai_call_answering, ai_lead_qualification, automated_scheduling."
+  ],
+  "evidence": [
+   "EV-001",
+   "EV-002",
+   "EV-003",
+   "EV-015",
+   "EV-017"
+  ],
+  "style_version": "SV-SPOT-0.1",
+  "duration_s": 2.5,
+  "aspect_ratio": "9:16",
+  "status": "draft",
+  "revision_history": [
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+  ]
+ }
+]

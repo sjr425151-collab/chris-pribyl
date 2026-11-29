@@ -1,0 +1,189 @@
+{
+  "n_requested": 12,
+  "n_selected": 12,
+  "estimated_credits": 480.0,
+  "within_budget": false,
+  "coverage": {
+    "awareness": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "mechanism": [
+      "AI",
+      "BD",
+      "CG",
+      "ET",
+      "OF",
+      "OR",
+      "PI",
+      "PR",
+      "SQ",
+      "VC",
+      "VM",
+      "VT"
+    ],
+    "meat": [
+      "M-001",
+      "M-002",
+      "M-003",
+      "M-004",
+      "M-005"
+    ],
+    "cta": [
+      "CTA-001",
+      "CTA-002",
+      "CTA-003"
+    ],
+    "format": [
+      "demonstration",
+      "educational",
+      "faceless",
+      "story"
+    ],
+    "problem": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ]
+  },
+  "selection": [
+    {
+      "ad_id": "AD-H-002-M-001-CTA-002",
+      "hook": "H-002",
+      "meat": "M-001",
+      "cta": "CTA-002",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 7.25
+    },
+    {
+      "ad_id": "AD-H-023-M-003-CTA-001",
+      "hook": "H-023",
+      "meat": "M-003",
+      "cta": "CTA-001",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 7.25
+    },
+    {
+      "ad_id": "AD-H-015-M-002-CTA-003",
+      "hook": "H-015",
+      "meat": "M-002",
+      "cta": "CTA-003",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 6.75
+    },
+    {
+      "ad_id": "AD-H-042-M-004-CTA-001",
+      "hook": "H-042",
+      "meat": "M-004",
+      "cta": "CTA-001",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 5.75
+    },
+    {
+      "ad_id": "AD-H-016-M-005-CTA-002",
+      "hook": "H-016",
+      "meat": "M-005",
+      "cta": "CTA-002",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 3.75
+    },
+    {
+      "ad_id": "AD-H-011-M-002-CTA-002",
+      "hook": "H-011",
+      "meat": "M-002",
+      "cta": "CTA-002",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 3.25
+    },
+    {
+      "ad_id": "AD-H-036-M-001-CTA-001",
+      "hook": "H-036",
+      "meat": "M-001",
+      "cta": "CTA-001",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 3.25
+    },
+    {
+      "ad_id": "AD-H-017-M-002-CTA-002",
+      "hook": "H-017",
+      "meat": "M-002",
+      "cta": "CTA-002",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 2.0
+    },
+    {
+      "ad_id": "AD-H-050-M-002-CTA-001",
+      "hook": "H-050",
+      "meat": "M-002",
+      "cta": "CTA-001",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 2.0
+    },
+    {
+      "ad_id": "AD-H-001-M-001-CTA-002",
+      "hook": "H-001",
+      "meat": "M-001",
+      "cta": "CTA-002",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 1.75
+    },
+    {
+      "ad_id": "AD-H-005-M-001-CTA-002",
+      "hook": "H-005",
+      "meat": "M-001",
+      "cta": "CTA-002",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 1.75
+    },
+    {
+      "ad_id": "AD-H-025-M-001-CTA-001",
+      "hook": "H-025",
+      "meat": "M-001",
+      "cta": "CTA-001",
+      "compatible": true,
+      "issues": [],
+      "publishable": false,
+      "status": "concept_only",
+      "diversity_gain": 1.5
+    }
+  ]
+}

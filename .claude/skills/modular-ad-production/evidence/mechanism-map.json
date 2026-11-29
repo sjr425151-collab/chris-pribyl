@@ -1,0 +1,20 @@
+{
+  "_note": "Evidence that bears on each mechanism in general. Support for a mechanism is not validation of a specific ad; every module still needs its own test (see ad-performance-intelligence). Mechanisms with no entry stay 'hypothesis'.",
+  "hook": {
+    "_all": ["EV-001", "EV-002", "EV-003"],
+    "PI": ["EV-005", "EV-006"],
+    "OF": ["EV-003", "EV-018"],
+    "BD": ["EV-014", "EV-016"],
+    "VT": ["EV-005", "EV-006"],
+    "CG": ["EV-008", "EV-009"],
+    "PR": ["EV-042", "EV-043"],
+    "VC": ["EV-007", "EV-042"],
+    "AI": ["EV-036", "EV-037"],
+    "VM": ["EV-015", "EV-017"],
+    "OR": [],
+    "ET": ["EV-010", "EV-011", "EV-014"],
+    "SQ": ["EV-046"]
+  },
+  "meat": {"_all": ["EV-015", "EV-017", "EV-014", "EV-018", "EV-027"]},
+  "cta": {"_all": ["EV-033", "EV-034"]}
+}

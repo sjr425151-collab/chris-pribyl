@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slm-aca/campaign_brief/0.1.0",
+  "title": "Campaign brief (SLM-ACA-SKILL-001)",
+  "type": "object",
+  "required": ["campaign_id", "client", "brand", "offer", "audience", "objectives", "platforms", "production", "compliance", "authorization"],
+  "properties": {
+    "campaign_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{2,40}$"},
+    "client": {
+      "type": "object", "required": ["name", "industry"],
+      "properties": {"name": {"type": "string"}, "industry": {"type": "string"}, "locale": {"type": "string"}, "website": {"type": "string"}}
+    },
+    "brand": {
+      "type": "object", "required": ["approved_assets", "voice"],
+      "properties": {
+        "approved_assets": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "path"], "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "path": {"type": "string"}}}},
+        "logo_status": {"enum": ["approved", "placeholder_only", "pending"]},
+        "palette": {"type": "array", "items": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}},
+        "voice": {"type": "string"},
+        "restrictions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "offer": {
+      "type": "object", "required": ["services", "verified_capabilities", "unverified_capabilities", "primary_action"],
+      "properties": {
+        "services": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "verified_capabilities": {"type": "array", "items": {"type": "object", "required": ["id", "evidence"], "properties": {"id": {"type": "string"}, "evidence": {"type": "string"}}}},
+        "unverified_capabilities": {"type": "array", "items": {"type": "object", "required": ["id", "note"], "properties": {"id": {"type": "string"}, "note": {"type": "string"}}}},
+        "verified_claims": {"type": "array", "items": {"type": "string"}},
+        "primary_action": {"type": "object", "required": ["label", "status"], "properties": {"label": {"type": "string"}, "status": {"enum": ["verified", "unverified"]}}},
+        "follow_up_process": {"type": "object", "properties": {"description": {"type": "string"}, "status": {"enum": ["verified", "unverified"]}}}
+      }
+    },
+    "audience": {
+      "type": "object", "required": ["segments", "problems", "desired_outcomes"],
+      "properties": {
+        "segments": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "problems": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "text"], "properties": {"id": {"type": "string"}, "text": {"type": "string"}}}},
+        "desired_outcomes": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "objections": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "objectives": {"type": "object", "required": ["primary"], "properties": {"primary": {"type": "string"}, "kpis": {"type": "array", "items": {"type": "string"}}}},
+    "platforms": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "placements"], "properties": {"name": {"type": "string"}, "placements": {"type": "array", "items": {"type": "string"}}}}},
+    "production": {
+      "type": "object", "required": ["tools", "aspect_ratios", "style_version"],
+      "properties": {"tools": {"type": "array", "items": {"type": "string"}}, "aspect_ratios": {"type": "array", "items": {"type": "string"}}, "style_version": {"type": "string"}, "frame_rate": {"type": "number"}}
+    },
+    "compliance": {"type": "object", "required": ["requirements", "prohibited"], "properties": {"requirements": {"type": "array", "items": {"type": "string"}}, "prohibited": {"type": "array", "items": {"type": "string"}}}},
+    "authorization": {
+      "type": "object", "required": ["phases", "max_credits", "allow_motion", "allow_publication", "allow_spend_outside_budget"],
+      "properties": {
+        "reference": {"type": "string"},
+        "phases": {"type": "array", "items": {"type": "string"}},
+        "max_credits": {"type": "number", "minimum": 0},
+        "allow_motion": {"type": "boolean"},
+        "allow_publication": {"type": "boolean"},
+        "allow_spend_outside_budget": {"const": false}
+      }
+    }
+  }
+}

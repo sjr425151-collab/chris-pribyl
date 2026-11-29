@@ -1,0 +1,61 @@
+{
+  "campaign_id": "SLM-AUTH-001",
+  "client": {"name": "Spotlight Marketing LLC", "industry": "Digital marketing and website services for local businesses", "locale": "en-US", "website": ""},
+  "brand": {
+    "approved_assets": [],
+    "logo_status": "placeholder_only",
+    "palette": [],
+    "voice": "Clear, calm, competent; sells business outcomes, not AI novelty.",
+    "restrictions": [
+      "No approved logo or 'Focus' identity file was retrievable on 2026-11-29; use a typographic placeholder and block publication.",
+      "Do not generate logos or typography with image models; composite approved vectors in post.",
+      "Do not independently finalize a new corporate identity or logo."
+    ]
+  },
+  "offer": {
+    "services": [
+      "Website design and development packages: Essential, Professional, Advanced, Signature, Prestige (SLM-CPS-001 v0.2.0)",
+      "Website Care & Maintenance subscription (SLM-CPS-003)"
+    ],
+    "verified_capabilities": [
+      {"id": "website_build", "evidence": "SLM-CPS-001 v0.2.0 Owner-approved commercial reference (2026-11-25): responsive websites in five packages"},
+      {"id": "lead_capture_forms", "evidence": "SLM-CPS-001 v0.2.0: 1-5 contact forms per package; SLM-CPS-002 ESS-N017"},
+      {"id": "click_to_call", "evidence": "SLM-CPS-002 ESS-N019 (publication candidate, UNAPPROVED contract text)"},
+      {"id": "form_notifications", "evidence": "SLM-CPS-002 ESS-N019: notifications and spam protection"},
+      {"id": "limited_integrations", "evidence": "SLM-CPS-001 v0.2.0: 0-5 integrations by package"},
+      {"id": "website_maintenance", "evidence": "SLM-CPS-001 v0.2.0: $99/month Website Care & Maintenance"}
+    ],
+    "unverified_capabilities": [
+      {"id": "ai_marketing_distribution", "note": "AI-initiated marketing/ad campaign distribution: no service document found"},
+      {"id": "ai_call_answering", "note": "AI phone reception/answering: no service document found"},
+      {"id": "ai_multi_conversation", "note": "Simultaneous AI conversation handling: no service document found"},
+      {"id": "ai_lead_qualification", "note": "AI qualification of inquiries: no service document found"},
+      {"id": "automated_scheduling", "note": "Automated appointment booking into a calendar: no service document found"},
+      {"id": "unified_inbox", "note": "Centralizing calls and web inquiries in one system: no service document found"}
+    ],
+    "verified_claims": [],
+    "primary_action": {"label": "Book a consultation (proposed)", "status": "unverified"},
+    "follow_up_process": {"description": "Not documented", "status": "unverified"}
+  },
+  "audience": {
+    "segments": ["Owners and decision-makers of local service businesses who rely on inbound calls and web inquiries"],
+    "problems": [
+      {"id": "P1", "text": "Calls and inquiries go unanswered while the owner is busy doing the work"},
+      {"id": "P2", "text": "Marketing produces activity but not booked appointments"},
+      {"id": "P3", "text": "Inquiries arrive in scattered places (phone, website, voicemail) and fall through the cracks"},
+      {"id": "P4", "text": "Too much admin time spent answering, sorting and scheduling"},
+      {"id": "P5", "text": "Slow responses let prospects go elsewhere"},
+      {"id": "P6", "text": "Unclear which marketing actually turns into customers"}
+    ],
+    "desired_outcomes": ["More qualified appointments", "Faster, consistent responses", "Less admin work", "An organized pipeline"],
+    "objections": ["AI will sound robotic or upset customers", "Too complicated to set up", "I tried marketing before and it did not work", "Too expensive for a small business", "I will lose control of my customer conversations"]
+  },
+  "objectives": {"primary": "Qualified consultations booked by local business owners", "kpis": ["cost per qualified lead", "cost per qualified appointment", "appointment attendance rate"]},
+  "platforms": [{"name": "Meta", "placements": ["instagram_reels", "facebook_reels", "stories", "feed"]}],
+  "production": {"tools": ["higgsfield", "ffmpeg", "deterministic_svg_animation"], "aspect_ratios": ["9:16", "4:5", "1:1"], "style_version": "SV-SPOT-0.1", "frame_rate": 30},
+  "compliance": {
+    "requirements": ["Only verified capabilities in publishable modules", "Do not imply every inquiry becomes a qualified lead or appointment", "Meta policies: unrealistic outcomes, personal attributes"],
+    "prohibited": ["fabricated testimonials", "invented statistics", "guarantees", "false urgency or scarcity", "performance promises"]
+  },
+  "authorization": {"reference": "AUTH-001 + Supplemental Directives 01-02", "phases": ["00", "01", "02"], "max_credits": 120, "allow_motion": false, "allow_publication": false, "allow_spend_outside_budget": false}
+}

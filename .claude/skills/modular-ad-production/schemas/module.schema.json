@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "slm-aca/module/0.1.0",
+  "title": "Creative module: hook, meat or CTA",
+  "type": "object",
+  "required": ["id", "type", "title", "format", "capabilities_depicted", "claims", "evidence", "style_version", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(H-\\d{3}|M-\\d{3}|CTA-\\d{3})$"},
+    "type": {"enum": ["hook", "meat", "cta"]},
+    "title": {"type": "string", "minLength": 3},
+    "format": {"enum": ["demonstration", "testimonial", "educational", "story", "faceless"]},
+    "angle": {"type": "string"},
+    "problem": {"type": "string"},
+    "capabilities_depicted": {"type": "array", "items": {"type": "string"}},
+    "claims": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": "array", "items": {"type": "string", "pattern": "^(EV-\\d{3}|hypothesis)$"}, "minItems": 1},
+    "style_version": {"type": "string"},
+    "duration_s": {"type": "number", "minimum": 0},
+    "aspect_ratio": {"type": "string"},
+    "status": {"enum": ["draft", "frame_rendered", "frame_approved", "motion_tested", "take_approved", "qc_passed", "released", "rejected"]},
+    "audio": {"type": "string"},
+    "incompatible_with": {"type": "array", "items": {"type": "string"}},
+    "renders": {"type": "array", "items": {"type": "object", "required": ["job_id", "path"], "properties": {"job_id": {"type": "string"}, "path": {"type": "string"}, "model": {"type": "string"}}}},
+    "revision_history": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "hook"}}}, "then": {
+      "required": ["awareness", "mechanism", "first_frame", "intended_response", "compatible_meats", "exit_state", "depicts_beat"],
+      "properties": {
+        "awareness": {"type": "integer", "minimum": 1, "maximum": 5},
+        "mechanism": {"enum": ["PI", "OF", "BD", "VT", "CG", "PR", "VC", "AI", "VM", "OR", "ET", "SQ"]},
+        "first_frame": {"type": "string", "minLength": 20},
+        "intended_response": {"type": "string", "minLength": 5},
+        "compatible_meats": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^M-\\d{3}$"}},
+        "exit_state": {"type": "string"},
+        "depicts_beat": {"type": "string"},
+        "research_source": {"enum": ["own_ads", "own_organic", "competitor_ads", "external_organic", "ad_library", "first_principles"]},
+        "research_ref": {"type": "string", "minLength": 8}
+      }}},
+    {"if": {"properties": {"type": {"const": "meat"}}}, "then": {
+      "required": ["awareness_range", "entry_states", "exit_state", "opening_beat", "beats", "persuasion"],
+      "properties": {
+        "awareness_range": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 5}, "minItems": 2, "maxItems": 2},
+        "entry_states": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "exit_state": {"type": "string"},
+        "opening_beat": {"type": "string"},
+        "beats": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["id", "action", "purpose"], "properties": {"id": {"type": "string"}, "action": {"type": "string"}, "purpose": {"enum": ["attention", "comprehension", "value", "conversion"]}}}},
+        "persuasion": {"type": "object", "required": ["problem", "desired_outcome", "value_proposition", "objections", "perceived_risk", "perceived_effort", "intended_action"]}
+      }}},
+    {"if": {"properties": {"type": {"const": "cta"}}}, "then": {
+      "required": ["awareness_range", "entry_states", "action", "why", "when", "ease", "next"],
+      "properties": {
+        "awareness_range": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 5}, "minItems": 2, "maxItems": 2},
+        "entry_states": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "action": {"type": "string", "minLength": 2}, "why": {"type": "string", "minLength": 2},
+        "when": {"type": "string", "minLength": 2}, "ease": {"type": "string", "minLength": 2}, "next": {"type": "string", "minLength": 2}
+      }}}
+  ]
+}

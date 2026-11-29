@@ -1,0 +1,282 @@
+<title>AUTH-001 Founder Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a production review binder. Narrow reading column for findings; wide "light table" bands for render strips. */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141821; --muted:#5A6170; --line:#DDE1E8;
+  --accent:#C9861A; --accent-ink:#7A4E05; --accent-soft:#F7ECD8;
+  --ok:#2F7A4E; --ok-soft:#E2F1E8; --warn:#9A6A00; --warn-soft:#FBF0D6; --bad:#A8322B; --bad-soft:#F8E1DF;
+  --table:#ECEEF2;
+  --f-display:"Schibsted Grotesk","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1218; --surface:#171B23; --ink:#E8EAEF; --muted:#9AA2B1; --line:#2A303B;
+  --accent:#E3A440; --accent-ink:#F2C47A; --accent-soft:#2E2414;
+  --ok:#6FC492; --ok-soft:#16281E; --warn:#E6B84E; --warn-soft:#2C2412; --bad:#F08A80; --bad-soft:#2E1715;
+  --table:#12151B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1218; --surface:#171B23; --ink:#E8EAEF; --muted:#9AA2B1; --line:#2A303B;
+  --accent:#E3A440; --accent-ink:#F2C47A; --accent-soft:#2E2414;
+  --ok:#6FC492; --ok-soft:#16281E; --warn:#E6B84E; --warn-soft:#2C2412; --bad:#F08A80; --bad-soft:#2E1715;
+  --table:#12151B; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:13px}
+.stack{display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:18px;padding-block:44px;border-top:1px solid var(--line)}
+header.top{display:flex;flex-direction:column;gap:16px;padding-bottom:36px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-mono);padding:6px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.acc{background:var(--accent-soft);color:var(--accent-ink)}
+.decision{margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.decision > div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.decision .big{font:700 22px/1.2 var(--f-display)}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--table)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;white-space:nowrap}
+.dir{display:flex;flex-direction:column;gap:18px;padding-block:36px;border-top:1px dashed var(--line)}
+.dir-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
+.dir-head .tag{font:800 40px/1 var(--f-display);color:var(--accent)}
+.lighttable{background:var(--table);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.sheet img{width:100%;height:auto;border-radius:8px;display:block}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure img{width:100%;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;background:var(--surface)}
+figcaption{font-size:12px;color:var(--muted);line-height:1.4}
+figcaption b{color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.score{display:flex;gap:18px;flex-wrap:wrap}
+.score div{display:flex;flex-direction:column}
+.score .n{font:700 26px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.score .l{font:500 11px/1.4 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.note{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:14px 16px;font-size:14px}
+.rec{border:2px solid var(--accent);border-radius:12px;padding:20px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+pre.tree{font:13px/1.55 var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin:0}
+a{color:var(--accent-ink)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <span class="eyebrow">Spotlight Marketing · AUTH-001 · Phases 00–02 · 29 Nov 2026</span>
+  <h1>AI ad creative pilot: three visual directions for Founder review</h1>
+  <div class="meta">
+    <span class="pill warn">Awaiting Founder direction approval</span>
+    <span class="pill acc">44 of 120 credits used</span>
+    <span class="pill bad">Publication blocked: 3 dependencies</span>
+  </div>
+  <p class="col">All three directions below were rendered on Higgsfield from the Founder's reference narrative: character sheets, four scene frames each, and three engineered hook openings. They were produced and checked by the new native ad-production skills. No motion was generated, nothing was published, and nothing was purchased.</p>
+</header>
+
+<div class="decision">
+  <div>
+    <span class="eyebrow">Recommendation</span>
+    <span class="big">Direction A, “Lamplight Flat”</span>
+    <p>Clearest at phone size, highest QA scores, and it can be rebuilt as vector art, so most motion can be precise deterministic animation instead of generated video.</p>
+  </div>
+  <div>
+    <span class="eyebrow">Decisions needed from you</span>
+    <ul class="clean">
+      <li>Approve a visual direction (A, B or C)</li>
+      <li>Confirm which AI services Spotlight actually sells</li>
+      <li>Supply the approved logo / “Focus” identity files</li>
+      <li>Authorize Phase 03–04 with a credit cap</li>
+    </ul>
+  </div>
+  <div>
+    <span class="eyebrow">Why nothing can publish yet</span>
+    <ul class="clean">
+      <li>AI calls, qualification and scheduling are not in any Spotlight service document</li>
+      <li>No approved brand mark was found</li>
+      <li>CTA offer and follow-up process are undocumented</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <span class="eyebrow">Phase 00 · Production intelligence</span>
+  <h2>What exists, and what does not</h2>
+  <div class="col stack">
+    <p>The repository attached to this session is the KINFORM fitness website, not a Spotlight project, so all Spotlight facts came from the company Google Drive. The service documents there describe website packages. They do not describe the AI phone, qualification or scheduling services that the reference narrative shows.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Capability shown in the ads</th><th>Status</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Websites (5 packages, Essential–Prestige)</td><td><span class="pill ok">Documented</span></td><td>SLM-CPS-001 v0.2.0, owner-approved commercial reference</td></tr>
+      <tr><td>Lead-capture forms, click-to-call, form notifications</td><td><span class="pill ok">Documented</span></td><td>SLM-CPS-001 / CPS-002 ESS-N017, N019 (contract text still unapproved)</td></tr>
+      <tr><td>Integrations (0–5 by package), $99/mo maintenance</td><td><span class="pill ok">Documented</span></td><td>SLM-CPS-001 v0.2.0</td></tr>
+      <tr><td>AI-initiated marketing distribution</td><td><span class="pill bad">Not found</span></td><td>No service document</td></tr>
+      <tr><td>AI answering calls, several at once</td><td><span class="pill bad">Not found</span></td><td>No service document</td></tr>
+      <tr><td>AI qualification of inquiries</td><td><span class="pill bad">Not found</span></td><td>No service document</td></tr>
+      <tr><td>Automated appointment scheduling</td><td><span class="pill bad">Not found</span></td><td>No service document</td></tr>
+      <tr><td>Calls and web inquiries in one system</td><td><span class="pill bad">Not found</span></td><td>No service document</td></tr>
+      <tr><td>Approved logo / “Focus” identity</td><td><span class="pill bad">Not found</span></td><td>Referenced in the Cinematic Production Standard, file not located</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><h3>Higgsfield, verified</h3><p>Ultra plan, 1,191.5 credits at start. Image: GPT Image 2.6, Nano Banana 2, Recraft V4.1 and others. Video with start/end-frame control: Seedance 2.5, MiniMax H3, FLUX 3, MAGI-2. Audio: SFX and music models. Quoted, not spent: 5 s 9:16 video costs 10 credits (MiniMax H3), 15 (Seedance draft) or 80 (Seedance 1080p).</p></div>
+    <div class="card"><h3>Model benchmark</h3><p>Every character sheet was rendered on both GPT Image 2.6 and Nano Banana 2. GPT Image 2.6 followed the sheet spec in 3 of 3 (views, expressions, proportions, accessories). Nano Banana 2 dropped views and added legs in 3 of 3. GPT Image 2.6 is now the master-frame model. That result covers 3 prompts and gets re-tested per style.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Phase 02 · Art direction</span>
+  <h2>Three directions, same story</h2>
+  <p class="col">Each direction tells the same four beats: marketing goes out, customers respond by website or phone, an AI communication character handles the inquiries, and qualified ones become calendar appointments. Frames are deliberately text-free. Type, captions and the logo get composited later from approved files, never generated. Scores come from the QA skill's two 100-point rubrics, applied to the actual renders. Criteria that frames cannot show (audio, editing, CTA) are excluded and the score is rescaled.</p>
+
+  <div class="dir">
+    <div class="dir-head"><span class="tag">A</span><h3>Lamplight Flat: flat 2D vector, paper ground, one amber light accent</h3></div>
+    <p class="col">Swiss-modernist shapes with no outlines and one soft shadow per form. Amber appears only where value appears: the lamp, a booked slot, an answered call. Scout, the marketing AI, carries a small stage lamp; Relay, the communication AI, wears an amber ring and a waveform. The flat construction is what makes it practical: every shape can be rebuilt as SVG and animated exactly.</p>
+    <div class="lighttable">
+      <div class="sheet"><img src="img/A_CHAR_gpt.jpg" alt="Direction A character sheet: navy capsule Scout with amber lamp and slate-blue Relay with amber ring, three views and three expressions each" loading="lazy"></div>
+      <div class="strip">
+        <figure><img src="img/A1_distribution.jpg" alt="Scout tosses a flyer that multiplies toward ten phones" loading="lazy"><figcaption><b>1 Distribution.</b> One flyer becomes many, landing on phones.</figcaption></figure>
+        <figure><img src="img/A2_engagement.jpg" alt="Customers split into a website lane and a phone-call lane" loading="lazy"><figcaption><b>2 Engagement.</b> Website lane and call lane, converging.</figcaption></figure>
+        <figure><img src="img/A3_communication.jpg" alt="Relay at center receiving four calls with voice bubbles and four notification cards" loading="lazy"><figcaption><b>3 Communication.</b> Calls and web leads converge on Relay.</figcaption></figure>
+        <figure><img src="img/A4_scheduling.jpg" alt="Relay sends cards that become amber calendar blocks; two cards go to a tray" loading="lazy"><figcaption><b>4 Scheduling.</b> Some become appointments, some go to a follow-up tray.</figcaption></figure>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="score"><div><span class="n">72.3</span><span class="l">Production</span></div><div><span class="n">78.6</span><span class="l">Strategic</span></div><div><span class="n">5/5</span><span class="l">Phone clarity</span></div></div><p>Strengths: every beat reads at 270×480. Unbroken cause and effect. Characters stay on model across all frames.</p><p>Defects: hooded, empty customer heads in frame 2. Key elements in the Reels bottom UI zone in frames 1 and 4.</p></div>
+      <div class="card"><h3>Motion approach and feasibility</h3><p>Hybrid. Character performance comes from short image-to-video segments between approved frames. Flyers, phones, cards and calendar fills are vector animation, so counts, timing and the calendar grid stay exact. Flagship estimate: about 12 master frames and 4–6 generated segments, roughly 100–150 credits including retakes. Needs an After Effects/Lottie or SVG finishing step.</p></div>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="dir-head"><span class="tag">B</span><h3>Studio Clay: restrained 3D, matte clay, isometric dioramas</h3></div>
+    <p class="col">Soft-touch designer-toy characters on sage plinths, in sand, sage and terracotta. Of the three, this has the most premium finish and the strongest character lock. Its 2.5D lighting means nearly every shot must be generated video, which costs more and leaves geometry such as calendar grids and card counts less exact.</p>
+    <div class="lighttable">
+      <div class="sheet"><img src="img/B_CHAR_gpt.jpg" alt="Direction B character sheet: cream and sage pebble Scout with terracotta megaphone, sand Relay with terracotta headset" loading="lazy"></div>
+      <div class="strip">
+        <figure><img src="img/B1_distribution.jpg" alt="Clay Scout launches flyers toward floating phones" loading="lazy"><figcaption><b>1 Distribution.</b> Flyers read as specks at phone size.</figcaption></figure>
+        <figure><img src="img/B2_engagement.jpg" alt="Clay customers on two platforms, website and calls, leading to Relay" loading="lazy"><figcaption><b>2 Engagement.</b> Shows Relay one beat too early.</figcaption></figure>
+        <figure><img src="img/B3_communication.jpg" alt="Clay Relay receiving calls and notification tiles" loading="lazy"><figcaption><b>3 Communication.</b> The strongest single frame in the set.</figcaption></figure>
+        <figure><img src="img/B4_scheduling.jpg" alt="Clay Relay filling a terracotta calendar, two tiles in a tray" loading="lazy"><figcaption><b>4 Scheduling.</b> Tactile and satisfying.</figcaption></figure>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="score"><div><span class="n">67.7</span><span class="l">Production</span></div><div><span class="n">72.9</span><span class="l">Strategic</span></div><div><span class="n">4/5</span><span class="l">Phone clarity</span></div></div><p>Strengths: finish, warmth, identity consistency.</p><p>Defects: early Relay reveal spends the scene 3 payoff. Small props. Reels bottom-zone placement.</p></div>
+      <div class="card"><h3>Motion approach and feasibility</h3><p>Mostly generative image-to-video with soft camera moves. Estimate: about 8 segments × 2–3 takes. That is roughly 200–250 credits on MiniMax H3, or well over 1,000 on Seedance 1080p, before a temporal-stability benchmark has picked a model. Exact UI states would need a 3D rebuild.</p></div>
+    </div>
+  </div>
+
+  <div class="dir">
+    <div class="dir-head"><span class="tag">C</span><h3>Linework: off-white monoline on charcoal, amber light core</h3></div>
+    <p class="col">An architectural, diagrammatic look: one line weight, graphite fills, amber as the only colour. It reads like a premium tech brand film and is the easiest to animate as SVG. It is also the weakest at feed scale: thin lines fade, and the first character pass drifted into stick figures before a revision fixed it.</p>
+    <div class="lighttable">
+      <div class="sheet"><img src="img/C_CHAR_gpt_v2.jpg" alt="Direction C revised character sheet: lamp-housing Scout and capsule Relay with headset in monoline on charcoal" loading="lazy"></div>
+      <div class="strip">
+        <figure><img src="img/C1_distribution.jpg" alt="Line-art Scout beams a flyer that fans out to phones" loading="lazy"><figcaption><b>1 Distribution.</b> Flyers vanish at phone size.</figcaption></figure>
+        <figure><img src="img/C2_engagement.jpg" alt="Outlined customers in website and call lanes" loading="lazy"><figcaption><b>2 Engagement.</b> Clean diagram logic.</figcaption></figure>
+        <figure><img src="img/C3_communication.jpg" alt="Line-art Relay receiving calls and notifications" loading="lazy"><figcaption><b>3 Communication.</b> Face merges with the ground when small.</figcaption></figure>
+        <figure><img src="img/C4_scheduling.jpg" alt="Line-art Relay filling an amber calendar grid" loading="lazy"><figcaption><b>4 Scheduling.</b> Precise and orderly.</figcaption></figure>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="score"><div><span class="n">63.1</span><span class="l">Production</span></div><div><span class="n">78.6</span><span class="l">Strategic</span></div><div><span class="n">3/5</span><span class="l">Phone clarity</span></div></div><p>Strengths: clearest narrative logic, most distinctive on a dark feed.</p><p>Defects: line weight at mobile scale. The sheet rendered 2 of 3 views. The rejected v1 sheet is kept in the ledger.</p></div>
+      <div class="card"><h3>Motion approach and feasibility</h3><p>Almost fully deterministic: line drawing, path animation and morphs in SVG/Lottie. Generated video only for 2–3 character moments, roughly 60–90 credits. Line weight would have to rise by about 2× and icons get larger for feed use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Hook engineering · Direction A</span>
+  <h2>Three engineered first frames</h2>
+  <p class="col">Hooks are separate modules with their own first frame, not the first scene of the story. Each has one focal point that reads as a still in the first fraction of a second. Evidence: feed content is recalled after very short exposure (EV-001), and ad gist is grasped in brief glances (EV-003). These three come from the hook library and test whether the system turns a strategy into a frame.</p>
+  <div class="lighttable"><div class="strip three">
+    <figure><img src="img/A_H1_missed_calls.jpg" alt="A teetering tower of missed-call cards on a desk phone" loading="lazy"><figcaption><b>Problem recognition.</b> Missed calls stack up before an AI character steps in. Strongest at thumbnail size.</figcaption></figure>
+    <figure><img src="img/A_H2_empty_calendar.jpg" alt="Empty calendar with a single amber block appearing, Scout peeking in" loading="lazy"><figcaption><b>Curiosity gap.</b> An empty calendar gets its first booking. Opens a loop the meat resolves.</figcaption></figure>
+    <figure><img src="img/A_H3_chaos_vs_order.jpg" alt="Split frame: tangled inquiries above, an ordered row flowing to a calendar below" loading="lazy"><figcaption><b>Visual contrast.</b> Scattered vs organized. The lower row is too small for phones. Revise.</figcaption></figure>
+  </div></div>
+  <div class="card"><div class="score"><div><span class="n">80.0</span><span class="l">Production</span></div><div><span class="n">80.0</span><span class="l">Strategic</span></div></div><p>Strongest hook signal: relevance and awareness fit, 5 of 5 each. Loss framing is tested, not assumed. The evidence (EV-042, EV-043) shows no general advantage for loss over gain framing.</p></div>
+</section>
+
+<section>
+  <span class="eyebrow">Comparative assessment</span>
+  <h2>Why A</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criterion</th><th>A Lamplight Flat</th><th>B Studio Clay</th><th>C Linework</th></tr></thead>
+    <tbody>
+      <tr><td>Sound-off comprehension at phone size</td><td>Best</td><td>Good</td><td>Weak (line weight)</td></tr>
+      <tr><td>Premium feel</td><td>Good</td><td>Best</td><td>Very good</td></tr>
+      <tr><td>Character consistency</td><td>Very good</td><td>Best</td><td>Good after revision</td></tr>
+      <tr><td>Motion precision (exact UI, counts, calendar)</td><td>High (vector)</td><td>Low (generated)</td><td>Highest (vector)</td></tr>
+      <tr><td>Estimated flagship credits</td><td class="num">≈100–150</td><td class="num">≈200–1,000+</td><td class="num">≈60–90</td></tr>
+      <tr><td>QA production / strategic</td><td class="num">72.3 / 78.6</td><td class="num">67.7 / 72.9</td><td class="num">63.1 / 78.6</td></tr>
+      <tr><td>Main risk</td><td>Paper-and-amber look is common in AI-made design. Distinctiveness depends on the real brand palette.</td><td>Cost and temporal stability of 2.5D video</td><td>Feed legibility, darker mood</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rec">
+    <h3>Recommendation: approve Direction A for Phase 03, with two conditions</h3>
+    <p>1) Re-key A's background and neutrals to the approved Spotlight palette once the identity files arrive, so the look belongs to Spotlight and not to the generic AI default. 2) Keep B's clay finish as an optional premium variant for brand-awareness spots after the flagship proves the system.</p>
+    <p>No direction meets the 95/100 acceptance threshold yet, which is expected at concept stage. The gaps are compliance (unverified services shown), missing brand assets, and safe-zone placement. Each has a known fix.</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Production system · Directives 01–02</span>
+  <h2>Native skills that produced this review</h2>
+  <p class="col">The 50–5–3 method and the nine required capabilities now live in the repository as three native Claude Code skills. A fresh session discovers and loads them on its own; that was tested, see the evidence file. The orchestrator loads specialist guidance only at the production step that needs it, which keeps context small.</p>
+  <pre class="tree">.claude/skills/
+├─ modular-ad-production/      SKILL-001 orchestrator · hosts 002–007
+│  ├─ SKILL.md · REGISTRY.md · CHANGELOG.md
+│  ├─ references/   methodology-source (acquired) · production-extensions (Spotlight)
+│  │                cap-002 psychology · cap-003 hooks · cap-004 retention
+│  │                cap-005 visual/motion · cap-006 CTA · cap-007 platform · higgsfield-playbook
+│  ├─ evidence/     evidence.json (49 entries) · mechanism-map · Meta platform record
+│  ├─ schemas/      campaign brief · module (hook / meat / CTA)
+│  ├─ scripts/      validate_brief · compat (validate/matrix/plan) · link_evidence · ledger
+│  └─ tests/
+├─ ad-creative-qa/             SKILL-009 dual 100-point rubrics · qa_score
+└─ ad-performance-intelligence/ SKILL-008 test design · Wilson CI · Holm · power</pre>
+  <div class="grid2">
+    <div class="card"><h3>Evidence repository</h3><p>49 sourced findings, graded separately for quality and relevance. Tier A: 15, B: 19, C: 13, D: 2. Every entry records its method, limits and contradicting evidence. One popular claim is explicitly marked unverified: that diverse creative cuts CPA by 32%. Meta's own pages were blocked by this environment's network, so Meta items rely on secondary sources and are labelled that way.</p></div>
+    <div class="card"><h3>Validation</h3><p>28 unit tests pass across the three skills. The campaign brief validates and correctly flags all four publication blockers. Every one of the 22 generations is in the provenance ledger with model, prompt version, reference job and decision. Ledger spend (44 credits) matches the account balance change exactly.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>50–5–3 library, written by the skill</h3><p>A fresh Claude Code session invoked <span class="mono">modular-ad-production</span> natively and wrote 50 hooks, 5 meats and 3 CTAs against the schema. The hooks span all 12 mechanisms and 10 per awareness level, with every audience problem covered and no two hooks sharing the same mechanism, awareness level and problem. 53 of 58 modules cite general evidence for their mechanism. The 5 objection-recognition hooks stay hypotheses because no evidence covers that mechanism. General evidence for a mechanism is not proof that a specific ad works.</p><ul class="clean"><li><b class='mono'>M-001</b> The complete client acquisition ecosystem</li><li><b class='mono'>M-002</b> Never let opportunities go unanswered</li><li><b class='mono'>M-003</b> From advertising to appointments</li><li><b class='mono'>M-004</b> Your business operates while you work</li><li><b class='mono'>M-005</b> One connected growth system</li></ul></div>
+    <div class="card"><h3>Compatibility result</h3><div class="score"><div><span class="n">750</span><span class="l">Theoretical</span></div><div><span class="n">213</span><span class="l">Compatible</span></div><div><span class="n">0</span><span class="l">Publishable</span></div></div><p>All five meats show AI calls, qualification or scheduling, which are services no Spotlight document describes. So no combination can publish, even after the CTA and logo are fixed. If those services are not offered yet, add a sixth meat built on the website, lead-form and click-to-call services that are documented.</p><p>The run also found two defects in the skill: CTAs with unconfirmed actions counted as verified, and hooks were tagged with research sources nobody had studied. Both are fixed and covered by regression tests.</p></div>
+  </div>
+  <h3>Proposed first batch: 12 ads chosen for diversity, not volume</h3>
+  <p class="col">The planner picks combinations that add a new awareness level, mechanism, meat, CTA or problem with each pick, so 12 ads cover all 5 awareness levels, all 12 mechanisms and all 5 meats. At an assumed 40 credits per finished ad this batch needs about 480 credits. It is a plan and needs its own authorization.</p>
+  <div class="tablewrap"><table><thead><tr><th>Hook</th><th>Concept</th><th>Mechanism</th><th>Awareness</th><th>Meat · CTA</th></tr></thead><tbody><tr><td class='mono'>H-002</td><td>One flyer becomes many opportunities</td><td>Visual transformation</td><td>Unaware</td><td class='mono'>M-001 · CTA-002</td></tr><tr><td class='mono'>H-023</td><td>Fragmented inquiries become organized appointments</td><td>Before/after contrast</td><td>Solution aware</td><td class='mono'>M-003 · CTA-001</td></tr><tr><td class='mono'>H-015</td><td>Van office</td><td>Audience identification</td><td>Problem aware</td><td class='mono'>M-002 · CTA-003</td></tr><tr><td class='mono'>H-042</td><td>Weighing the cost</td><td>Objection recognition</td><td>Most aware</td><td class='mono'>M-004 · CTA-001</td></tr><tr><td class='mono'>H-016</td><td>Which pipe is dripping?</td><td>Curiosity gap</td><td>Problem aware</td><td class='mono'>M-005 · CTA-002</td></tr><tr><td class='mono'>H-011</td><td>Missed calls pile up, then help arrives</td><td>Problem recognition</td><td>Problem aware</td><td class='mono'>M-002 · CTA-002</td></tr><tr><td class='mono'>H-036</td><td>Flyer to call button</td><td>Benefit demo</td><td>Product aware</td><td class='mono'>M-001 · CTA-001</td></tr><tr><td class='mono'>H-017</td><td>Owner working while AI handles communications</td><td>Outcome first</td><td>Problem aware</td><td class='mono'>M-002 · CTA-002</td></tr><tr><td class='mono'>H-050</td><td>Lifting the backpack</td><td>Visual metaphor</td><td>Most aware</td><td class='mono'>M-002 · CTA-001</td></tr><tr><td class='mono'>H-001</td><td>Phone on the paint roller</td><td>Pattern interrupt</td><td>Unaware</td><td class='mono'>M-001 · CTA-002</td></tr><tr><td class='mono'>H-005</td><td>Kitchen table at night</td><td>Emotional trigger</td><td>Unaware</td><td class='mono'>M-001 · CTA-002</td></tr><tr><td class='mono'>H-025</td><td>Question beside the flyer</td><td>Specific question</td><td>Solution aware</td><td class='mono'>M-001 · CTA-001</td></tr></tbody></table></div>
+  <div class="note">Testing plan: small budgets cannot detect small differences. At a 1% click rate, 20,000 impressions per variant only detects a difference of about 30%. That is why the first tests compare whole concepts, not wording. Commercial results such as cost per qualified appointment need much more volume (EV-047).</div>
+</section>
+
+<section>
+  <span class="eyebrow">Limits and next step</span>
+  <h2>Open items</h2>
+  <ul class="clean col">
+    <li>The skills were built in this session, so here they ran through their scripts. Native invocation was proven in fresh sessions, including the one that authored the module library.</li>
+    <li>Scores come from one AI reviewer. Compliance and final release still need a human reviewer, and the 5-person sound-off comprehension test has not been run.</li>
+    <li>The source 50–5–3 video was analysed visually only. Its audio transcript is unverified, and the methodology file says so.</li>
+    <li>Platform specs (safe zones, durations) rest on secondary sources until Meta pages can be checked directly.</li>
+    <li>The 120-credit cap for Phases 00–02 is self-imposed. AUTH-001 set no number.</li>
+  </ul>
+  <div class="rec">
+    <h3>Requested authorization</h3>
+    <p>Phase 03, master references for the approved direction: character turnarounds, environment kit, about 12 canonical frames, plus a 2-segment motion benchmark on MiniMax H3 and Seedance. Proposed cap: 150 credits. That authorization is conditional on the Founder confirming which AI services Spotlight sells. If those services are not offered yet, the flagship should be re-scoped to the documented website, lead-form and click-to-call capabilities.</p>
+  </div>
+</section>
+
+</div>
