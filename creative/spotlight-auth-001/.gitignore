@@ -1,6 +1,8 @@
 renders/*.png
 renders/p03/*.png
 renders/p03/*.mp4
+renders/v5/
 motion/animatic/
 motion/cut_v002/
+motion/v5/clips/
 motion/story/boxes.json

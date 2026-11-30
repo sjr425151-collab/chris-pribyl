@@ -20,7 +20,9 @@
   "offer": {
     "services": [
       "Website design and development packages: Essential, Professional, Advanced, Signature, Prestige (SLM-CPS-001 v0.2.0)",
-      "Website Care & Maintenance subscription (SLM-CPS-003)"
+      "Website Care & Maintenance subscription (SLM-CPS-003)",
+      "Paid ad campaigns that drive traffic into the client's sales funnel / client acquisition system",
+      "AI agents that answer calls or screen and pre-qualify leads through quiz forms, then book qualified leads onto the schedule"
     ],
     "verified_capabilities": [
       {
@@ -58,13 +60,17 @@
       {
         "id": "automated_scheduling",
         "evidence": "Founder attestation in session, 2026-11-29 (service documentation pending; add to Drive before publication)"
+      },
+      {
+        "id": "agency_ad_campaigns",
+        "evidence": "Founder description in session, 2026-11-30 (service documentation still to be added to Drive before publication)"
+      },
+      {
+        "id": "quiz_form_qualification",
+        "evidence": "Founder description in session, 2026-11-30 (service documentation still to be added to Drive before publication)"
       }
     ],
     "unverified_capabilities": [
-      {
-        "id": "ai_marketing_distribution",
-        "note": "AI-initiated marketing/ad campaign distribution: no service document found"
-      },
       {
         "id": "ai_multi_conversation",
         "note": "Simultaneous AI conversation handling: no service document found"
@@ -72,6 +78,10 @@
       {
         "id": "unified_inbox",
         "note": "Centralizing calls and web inquiries in one system: no service document found"
+      },
+      {
+        "id": "ai_marketing_distribution",
+        "note": "Superseded 2026-11-30: marketing is run by the agency (agency_ad_campaigns), not by an AI character. Do not depict AI running the ads."
       }
     ],
     "verified_claims": [],

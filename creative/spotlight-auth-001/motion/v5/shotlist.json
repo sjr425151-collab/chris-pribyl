@@ -1,0 +1,80 @@
+[
+ {
+  "shot": "S01_hook_calendar",
+  "duration_s": 1.9,
+  "type": "code",
+  "clip": "motion/v5/clips/S01_hook_calendar.mp4"
+ },
+ {
+  "shot": "S02_spotlight",
+  "duration_s": 2.3,
+  "type": "ai",
+  "clip": "motion/v5/clips/S02_spotlight.mp4"
+ },
+ {
+  "shot": "S03_ad_in_feed",
+  "duration_s": 2.0,
+  "type": "code",
+  "clip": "motion/v5/clips/S03_ad_in_feed.mp4"
+ },
+ {
+  "shot": "S04_traffic_to_funnel",
+  "duration_s": 2.0,
+  "type": "code",
+  "clip": "motion/v5/clips/S04_traffic_to_funnel.mp4"
+ },
+ {
+  "shot": "S05_call_or_quiz",
+  "duration_s": 1.8,
+  "type": "code",
+  "clip": "motion/v5/clips/S05_call_or_quiz.mp4"
+ },
+ {
+  "shot": "S06_ai_answers_call",
+  "duration_s": 2.3,
+  "type": "ai",
+  "clip": "motion/v5/clips/S06_ai_answers_call.mp4"
+ },
+ {
+  "shot": "S07_quiz_screening",
+  "duration_s": 2.5,
+  "type": "code",
+  "clip": "motion/v5/clips/S07_quiz_screening.mp4"
+ },
+ {
+  "shot": "S08_ai_prequalifies",
+  "duration_s": 2.3,
+  "type": "ai",
+  "clip": "motion/v5/clips/S08_ai_prequalifies.mp4"
+ },
+ {
+  "shot": "S09_sorting",
+  "duration_s": 2.0,
+  "type": "code",
+  "clip": "motion/v5/clips/S09_sorting.mp4"
+ },
+ {
+  "shot": "S10_booking",
+  "duration_s": 2.3,
+  "type": "code",
+  "clip": "motion/v5/clips/S10_booking.mp4"
+ },
+ {
+  "shot": "S11_owner",
+  "duration_s": 2.3,
+  "type": "ai",
+  "clip": "motion/v5/clips/S11_owner.mp4"
+ },
+ {
+  "shot": "S12_system",
+  "duration_s": 2.0,
+  "type": "code",
+  "clip": "motion/v5/clips/S12_system.mp4"
+ },
+ {
+  "shot": "S13_cta",
+  "duration_s": 4.0,
+  "type": "code",
+  "clip": "motion/v5/clips/S13_cta.mp4"
+ }
+]
