@@ -27,6 +27,8 @@ Verified in this account via MCP on 2026-11-29 (plan: ultra). Re-verify with
   to a dark glowing scene; add "no dark background, no glow, no light rays" whenever light is mentioned.
 - F-005: quoted 5 s 9:16 video costs on this account: MiniMax H3 2K = 10, Seedance 2.5 480p draft = 15,
   720p = 35, 1080p = 80 credits.
+- F-006 (2026-11-30): MiniMax H3 quoted duration=4 (8 credits) but all 8 jobs failed at that
+  duration, uncharged; duration=5 works. A quote does not prove a setting runs: test one job before a batch.
 
 ## Rules
 - Estimate, then batch independent frames (≤12 per batch); wait with `jobs_wait`.

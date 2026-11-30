@@ -13,3 +13,4 @@
 | L-009 | 2026-11-30 | Multi-reference conditioning (turnaround + cast + prop kit) held 8 recurring identities across 11 frames | visual review | campaign finding |
 | L-010 | 2026-11-30 | A prompt with "lamp casts a light cone" drifted to a black background with glow (F02); naming "no dark background, no glow" fixed it on retry 1 | ledger F02 | prompt-weakness finding |
 | L-011 | 2026-11-30 | Deterministic calendar module: exact counts/timing, 0 credits, ~20 s render | `motion/calendar_fill.py` | supports hybrid motion plan |
+| L-012 | 2026-11-30 | MiniMax H3 at duration=4: 8/8 jobs failed (uncharged); duration=5 succeeds. Test one job before batching a new setting | ledger SHOT-* | playbook F-006 |
