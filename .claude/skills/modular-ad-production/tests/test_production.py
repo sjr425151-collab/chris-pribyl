@@ -140,6 +140,9 @@ class LedgerTests(unittest.TestCase):
                                   "output_path": "x", "prompt_version": "p"})
             self.assertEqual(ledger.summary(path, 10)["state"], "REVIEW: 80% of budget reached")
             self.assertEqual(ledger.summary(path, 8)["state"], "STOP: budget exhausted")
+            d = ledger.decide(path, "j1", "rejected", "artifact")
+            self.assertEqual(d["decision_history"][0]["decision"], "review")
+            self.assertEqual(ledger.summary(path, 10)["by_decision"]["rejected"], 1)
             with self.assertRaises(ValueError):
                 ledger.add(path, {"job_id": "j0", "model": "m", "asset_id": "a", "credits": 2,
                                   "output_path": "x", "prompt_version": "p"})
