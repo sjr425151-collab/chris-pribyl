@@ -231,9 +231,9 @@ SHOTS=[("S01_hook_calendar",1.9,"code",s01_hook),
        ("S03_ad_in_feed",2.0,"code",s03_ad),("S04_traffic_to_funnel",2.0,"code",s04_traffic),("S05_call_or_quiz",1.8,"code",s05_split),
        ("S06_ai_answers_call",2.3,"ai",gen_shot("G2_call",0.4,[("AI agents answer",False),("your calls",True)])),
        ("S07_quiz_screening",2.5,"code",s07_quiz),
-       ("S08_ai_prequalifies",2.3,"ai",gen_shot("G3_quiz",0.4,[("Leads get screened",False),("and pre-qualified",True)])),
+       ("S08_ai_prequalifies",2.3,"ai",gen_shot("G3_quiz",2.6,[("Leads get screened",False),("and pre-qualified",True)])),
        ("S09_sorting",2.0,"code",s09_sort),("S10_booking",2.3,"code",s10_book),
-       ("S11_owner",2.3,"ai",gen_shot("G4_owner",0.4,[("You just show up",False),("to the call",True)])),
+       ("S11_owner",2.3,"ai",gen_shot("G4_owner",2.6,[("You just show up",False),("to the call",True)])),
        ("S12_system",2.0,"code",s12_system),("S13_cta",4.0,"code",s13_cta)]
 def encode(frames,out):
     ff=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-pix_fmt","yuv420p","-crf","16",out],stdin=subprocess.PIPE)
