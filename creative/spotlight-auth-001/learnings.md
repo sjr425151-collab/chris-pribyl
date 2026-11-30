@@ -15,3 +15,4 @@
 | L-011 | 2026-11-30 | Deterministic calendar module: exact counts/timing, 0 credits, ~20 s render | `motion/calendar_fill.py` | supports hybrid motion plan |
 | L-012 | 2026-11-30 | MiniMax H3 at duration=4: 8/8 jobs failed (uncharged); duration=5 succeeds. Test one job before batching a new setting | ledger SHOT-* | playbook F-006 |
 | L-013 | 2026-11-30 | MiniMax H3 same-start/end shots: 7/7 temporally stable, but 3/7 had mid-clip flaws (glow, fading UI); trimming to clean ranges salvaged all | ledger SHOT-*-r1 | generate 5 s, plan to use ~2 s |
+| L-014 | 2026-11-30 | Founder rejected v002 story: separate idling tableaux showed no cause and effect. v003 fixes it with one continuous world, a followed object and a camera that travels with it; built deterministically from sprites cut out of approved sheets (0 credits) | Founder feedback; motion/story/ | candidate skill rule: storyboard the hand-offs before generating shots |
