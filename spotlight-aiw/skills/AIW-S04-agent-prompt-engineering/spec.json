@@ -1,6 +1,6 @@
 {
   "id": "AIW-S04",
-  "name": "Agent prompt engineering",
+  "name": "Prompt and conversational behavior engineering",
   "kind": "dev",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P0",
@@ -77,12 +77,12 @@
     "prohibited_actions": [
       "Deploy templates to tenants",
       "Embed tenant data in templates",
-      "Remove critical scenarios"
+      "Remove fixed safety text (disclosure, emergency) or critical scenarios"
     ],
     "max_tier": 1,
     "requires_human_approval_for": [
       "Any major version",
-      "Authority or tool-set changes"
+      "Changes to fixed safety text"
     ]
   },
   "dependencies": {
@@ -154,7 +154,7 @@
     "AC-S04-02: Templates compile deterministically [test: golden]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

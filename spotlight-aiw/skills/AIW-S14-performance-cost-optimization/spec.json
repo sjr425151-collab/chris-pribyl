@@ -1,6 +1,6 @@
 {
   "id": "AIW-S14",
-  "name": "Performance and cost optimization",
+  "name": "Usage and cost optimization (GHL wallet and AI usage)",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P1",
@@ -18,16 +18,16 @@
   },
   "inputs": [
     {
-      "name": "cost_ledger",
-      "type": "per-tenant usage and cost",
-      "source": "ledger",
-      "trust": "trusted"
+      "name": "ghl_usage",
+      "type": "AI Suite usage dashboard export / wallet transactions",
+      "source": "GHL",
+      "trust": "untrusted"
     },
     {
-      "name": "provider_invoices",
-      "type": "provider exports",
-      "source": "providers",
-      "trust": "untrusted"
+      "name": "cost_model",
+      "type": "tools/unit-economics.assumptions.json",
+      "source": "repo",
+      "trust": "trusted"
     }
   ],
   "outputs": [
@@ -65,17 +65,16 @@
   ],
   "authority": {
     "permitted_tools": [
-      "ledger read",
-      "claude-api skill",
-      "tools/unit-economics.mjs"
+      "tools/unit-economics.mjs",
+      "GHL usage exports (read)"
     ],
     "prohibited_actions": [
-      "Change prices or plans (Founder only)",
-      "Roll out levers without eval evidence"
+      "Change prices, plans or rebilling settings (Founder only)",
+      "Switch a tenant's LLM/TTS without an S12 comparison"
     ],
     "max_tier": 1,
     "requires_human_approval_for": [
-      "Any change affecting customer-visible behavior"
+      "Any customer-visible change"
     ]
   },
   "dependencies": {
@@ -138,7 +137,7 @@
     "AC-S14-02: Unit-economics model is deterministic and tested [test: tools/unit-economics.test.mjs]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

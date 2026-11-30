@@ -1,6 +1,6 @@
 {
   "id": "AIW-S16",
-  "name": "Product-led trial conversion",
+  "name": "Automated trial conversion",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P1",
@@ -149,7 +149,7 @@
     "AC-S16-02: Paid entitlements activate only from a verified webhook [test: webhook]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

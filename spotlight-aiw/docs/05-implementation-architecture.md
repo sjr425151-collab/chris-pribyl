@@ -1,5 +1,7 @@
 # 05 — Proposed Autonomous Implementation Architecture
 
+> **Partly superseded (2026-11-30, DIR-002 GHL-first):** where this document conflicts with [12 — GHL-First Implementation Direction](12-ghl-first-direction.md), document 12 wins. Retained for its principles (authority model, ownership rules, evaluation, isolation) and for history.
+
 **Status:** Proposed. Provider-specific choices are **Open** until P1 evidence ([06](06-provider-evaluation.md)). ADRs: [decisions](../registers/decisions.md).
 
 ## 1. Shape of the system

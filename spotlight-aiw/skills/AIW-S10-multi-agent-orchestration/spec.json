@@ -4,7 +4,7 @@
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P0",
-  "purpose": "Enforce single ownership of every contact, conversation and appointment across the five agents through leases, typed events and conflict-resolution rules, preventing duplicate or conflicting customer actions.",
+  "purpose": "Prevent conflicting or duplicate customer contact across Voice AI, Conversation AI and workflows using GHL primitives: one Conversation AI bot per channel/destination/tag (GHL-enforced), ownership tags and pipeline stages, bot sleep-on-manual/workflow message, and workflow If/Else guards; with AIW tests that prove the rules hold.",
   "activation": {
     "triggers": [
       "Any agent requests to act on a contact",
@@ -54,30 +54,34 @@
   ],
   "authority": {
     "permitted_tools": [
-      "ownership ledger",
-      "event bus"
+      "GHL API: conversation-ai agents/settings, tags, opportunities (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)",
+      "snapshot workflow conventions"
     ],
     "prohibited_actions": [
+      "Two active bots on the same channel/destination/tag",
       "Free-text agent-to-agent instructions",
-      "Parallel action on one subject"
+      "Follow-up sequences running while a live conversation is open"
     ],
-    "max_tier": 1,
+    "max_tier": 2,
     "requires_human_approval_for": [
-      "Changes to priority rules"
+      "Changes to ownership rules"
     ]
   },
   "dependencies": {
     "skills": [
-      "AIW-S13"
+      "AIW-S09",
+      "AIW-S13",
+      "AIW-S22"
     ],
     "prerequisites": [
-      "Canonical record schemas",
-      "Event schema"
+      "Ownership tag set in SNAP-001",
+      "Conversation AI deployment matrix"
     ]
   },
   "validation": [
-    "Model-checked lease state machine (property tests)",
-    "Event payloads validate against versioned schemas"
+    "Deployment matrix has no channel/destination/tag collisions",
+    "Every nurture workflow checks the 'aiw:owner:*' tag and conversation state before sending",
+    "Cross-agent conflict scenarios pass in S12"
   ],
   "security_privacy": {
     "data_classes": [
@@ -128,7 +132,7 @@
     "AC-S10-02: Live call pre-empts nurture within one scheduling tick [test: preemption]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

@@ -1,0 +1,141 @@
+{
+  "id": "AIW-S22",
+  "name": "GHL Conversation AI engineering",
+  "kind": "both",
+  "priority": "P1",
+  "purpose": "Configure GHL Conversation AI bots for the text channels (web chat first; SMS only after the tenant's A2P approval) — goals, instructions, knowledge base, booking, human handoff, message limits and sleep rules — from the profile and versioned templates, within the channel/destination/tag uniqueness rule.",
+  "activation": {
+    "triggers": [
+      "Workforce expansion",
+      "Template upgrade",
+      "Tenant A2P approval (enables SMS)"
+    ],
+    "non_triggers": [
+      "SMS before A2P approval",
+      "Promotional messaging without recorded consent"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "business_profile",
+      "type": "schemas/business-profile.schema.json",
+      "source": "approved profile",
+      "trust": "trusted"
+    },
+    {
+      "name": "template",
+      "type": "templates/<agent>/<version>",
+      "source": "repo",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "conversation_ai_ops",
+      "type": "conversation-ai API operations",
+      "source": "compiler (P2)",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Compile bot payloads (mode starts 'off' or 'suggestive' until evaluated)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Validate against the vendored conversation-ai schema",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Evaluate with S12 text scenarios",
+      "mode": "deterministic",
+      "checkpoint": "release decision"
+    },
+    {
+      "step": "Switch to auto-pilot only after release and entitlement",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "GHL API: conversation-ai agents/actions/followup-settings (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)"
+    ],
+    "prohibited_actions": [
+      "Auto-pilot on SMS before A2P approval",
+      "Two bots on the same channel/destination/tag",
+      "autoPilotMaxMessages above the template limit"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Enabling SMS for a tenant"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S03",
+      "AIW-S04",
+      "AIW-S12",
+      "AIW-S20"
+    ],
+    "prerequisites": [
+      "Tenant A2P approval for SMS"
+    ]
+  },
+  "validation": [
+    "Payloads conform to the GHL conversation-ai schema",
+    "No channel collision in the deployment matrix",
+    "SMS channel present only when A2P status is approved"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Message content",
+      "Contact PII"
+    ],
+    "controls": [
+      "Sleep on manual message (human takeover)",
+      "Handoff on frustration",
+      "Consent and DND respected via workflows"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Bot keeps messaging after a human takes over",
+      "detection": "Scenario + log check",
+      "recovery": "Enable sleepOnManualMessage; block release"
+    },
+    {
+      "mode": "SMS fails 'Number not A2P compliant'",
+      "detection": "Message status",
+      "recovery": "Disable SMS channel; alert"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0.01,
+    "human_minutes": 2,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "S12 text scenarios (P3)",
+    "metrics": [
+      {
+        "name": "critical_pass",
+        "threshold": "= 100%"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S22-01: No SMS channel is configured without A2P approval [test: channel-gate (P2)]",
+    "AC-S22-02: Payloads conform to the GHL schema [test: conversation-ai compile (P2)]"
+  ],
+  "owner": "Engineering (AI agent) under Founder approval",
+  "versioning": {
+    "version": "0.2.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

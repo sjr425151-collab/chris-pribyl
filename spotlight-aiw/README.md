@@ -22,6 +22,21 @@ Foundation package for Spotlight Marketing LLC's AI workforce provisioning and m
 | 12 | Founder decision and authorization register | [registers/founder-decisions.md](registers/founder-decisions.md) + [registers/authorizations.md](registers/authorizations.md) |
 | 13 | Prioritized execution roadmap | [docs/11-execution-roadmap.md](docs/11-execution-roadmap.md) |
 
+## DIR-002 — GHL-first direction (2026-11-30)
+
+The Founder selected GoHighLevel as the platform. **[docs/12-ghl-first-direction.md](docs/12-ghl-first-direction.md) is the current authoritative direction**, and it supersedes the conflicting parts of docs 05, 06, 10 and 11.
+
+| Immediate priority | Where |
+| --- | --- |
+| 1. Verified GHL capability and API coverage matrix | [docs/12 §1](docs/12-ghl-first-direction.md#1-verified-ghl-capability-and-api-coverage-matrix), [evidence/ghl/api/coverage.md](evidence/ghl/api/coverage.md) |
+| 2. Agency subscription and permission requirements | [docs/12 §2](docs/12-ghl-first-direction.md#2-agency-subscription-and-permission-requirements) |
+| 3. AI subscription and usage cost analysis | [docs/12 §3](docs/12-ghl-first-direction.md#3-ai-subscription-and-usage-cost-analysis), `npm run economics` |
+| 4. Snapshot portability and deployment limitations | [docs/12 §4](docs/12-ghl-first-direction.md#4-snapshot-portability-and-the-master-snapshot-system), [snapshots/](snapshots/SLM-AIW-SNAP-001/manifest.json) |
+| 5. Specialized skill library | [docs/12 §7](docs/12-ghl-first-direction.md#7-skill-library-revised-to-v020), [skills/](skills/) (22 specs) |
+| 6. Master receptionist reference architecture | [docs/12 §5](docs/12-ghl-first-direction.md#5-master-receptionist-reference-architecture-ai-front-desk), [templates/front-desk](templates/front-desk/0.1.0/template.json) |
+| 7. Autonomous provisioning feasibility | [docs/12 §6](docs/12-ghl-first-direction.md#6-autonomous-provisioning-feasibility-the-12-step-lifecycle) |
+| 8. Revised roadmap, effort, and shortest path to Spotlight's own workforce | [docs/12 §8](docs/12-ghl-first-direction.md#8-revised-roadmap-effort-and-the-shortest-path-to-spotlights-own-workforce) |
+
 ## Document map
 
 One authoritative home per topic.
@@ -44,4 +59,9 @@ cd spotlight-aiw
 npm run check        # skill-library validation + all tests
 npm run economics    # regenerate the unit-economics tables
 npm run eval:seed    # run the AIW-S12 scorer on the seed suite (exit 0 = release allowed)
+
+# GHL tooling
+node skills/AIW-S05-voice-ai-engineering/scripts/compile-receptionist.mjs <profile.json>   # profile → validated GHL plan
+node tools/ghl-api-coverage.mjs <highlevel-api-docs clone>                                 # regenerate API coverage
+NODE_USE_ENV_PROXY=1 node tools/capture-doc.mjs fetch <url> <out.md>                         # capture evidence with sha256
 ```

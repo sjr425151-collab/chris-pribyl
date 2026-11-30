@@ -1,0 +1,142 @@
+{
+  "id": "AIW-S20",
+  "name": "GHL API engineering",
+  "kind": "both",
+  "priority": "P0",
+  "purpose": "Provide the verified knowledge and tooling for GHL's API: the OpenAPI coverage matrix, vendored schemas, offline request validation, OAuth (agency → location token), rate limits (100 per 10 s, 200,000/day per app per resource), idempotent upsert patterns, and spec-drift detection.",
+  "activation": {
+    "triggers": [
+      "Any new GHL API use",
+      "Vendored spec refresh",
+      "A GHL 4xx on a documented-valid payload"
+    ],
+    "non_triggers": [
+      "UI-only GHL features (use AIW-S09/S21 runbooks)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "openapi_specs",
+      "type": "github.com/GoHighLevel/highlevel-api-docs",
+      "source": "GHL (CC0)",
+      "trust": "trusted"
+    },
+    {
+      "name": "api_responses",
+      "type": "GHL HTTP responses",
+      "source": "GHL",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "coverage_matrix",
+      "type": "evidence/ghl/api/coverage.md",
+      "source": "tools/ghl-api-coverage.mjs",
+      "trust": "trusted"
+    },
+    {
+      "name": "validation_result",
+      "type": "errors[]",
+      "source": "tools/openapi-validate.mjs",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Regenerate coverage from a pinned spec commit",
+      "mode": "deterministic",
+      "checkpoint": "SOURCE_COMMIT recorded"
+    },
+    {
+      "step": "Validate every outbound body offline before sending",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Respect rate-limit headers; back off on 429",
+      "mode": "deterministic"
+    },
+    {
+      "step": "On undocumented behavior, record a finding with request/response (redacted)",
+      "mode": "human"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "tools/ghl-api-coverage.mjs",
+      "tools/openapi-validate.mjs",
+      "vendor/ghl-openapi/"
+    ],
+    "prohibited_actions": [
+      "Calling undocumented endpoints",
+      "Using agency tokens where a location token suffices",
+      "Logging tokens"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": [
+      "Adding OAuth scopes to the Marketplace app"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "Marketplace app registration (Founder, P1)"
+    ]
+  },
+  "validation": [
+    "Requests to undocumented operations are refused by openapi-validate",
+    "Unknown body fields are reported",
+    "Vendored specs match MANIFEST.sha256"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "OAuth tokens (never stored in repo)"
+    ],
+    "controls": [
+      "Tokens in secret store; access tokens 1 day, refresh tokens 1 year (GHL docs)",
+      "Least-privilege scopes per adapter"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Spec drift",
+      "detection": "Documented-valid payload rejected",
+      "recovery": "Refresh specs; record finding"
+    },
+    {
+      "mode": "Rate limited",
+      "detection": "429 / X-RateLimit headers",
+      "recovery": "Back off; queue"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 2000,
+    "llm_usd_per_run": 0,
+    "human_minutes": 0,
+    "on_exceed": "degrade:queue"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic"
+    ],
+    "dataset": "vendor/ghl-openapi + negative fixtures",
+    "metrics": [
+      {
+        "name": "negative_fixtures_rejected",
+        "threshold": "= 100%"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S20-01: Wrong types, bad enums, undocumented fields and undocumented operations are rejected [test: compile-receptionist.test.mjs]",
+    "AC-S20-02: Coverage matrix regenerates deterministically from the pinned commit [test: manual re-run]"
+  ],
+  "owner": "Engineering (AI agent) under Founder approval",
+  "versioning": {
+    "version": "0.2.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

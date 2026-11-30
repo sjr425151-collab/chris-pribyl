@@ -1,0 +1,151 @@
+{
+  "id": "AIW-S21",
+  "name": "Snapshot development and lifecycle management",
+  "kind": "both",
+  "priority": "P0",
+  "purpose": "Build, version, verify and release the master snapshots (SLM-AIW-SNAP-001 trial-with-dormant-workforce, SNAP-002 workforce update channel, SNAP-003 industry library) and keep each tenant's assets in line with the released manifest, respecting what snapshots can and cannot carry.",
+  "activation": {
+    "triggers": [
+      "Template or workflow change requiring a snapshot refresh",
+      "New industry variant",
+      "Tenant drift detected"
+    ],
+    "non_triggers": [
+      "Business-specific values (set by API, not snapshot)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "snapshot_manifest",
+      "type": "snapshots/<id>/manifest.json",
+      "source": "repo",
+      "trust": "trusted"
+    },
+    {
+      "name": "tenant_assets",
+      "type": "API read-back of workflows, custom fields, values, KBs, agents",
+      "source": "GHL",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "snapshot_release",
+      "type": "version + manifest + release notes",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "drift_report",
+      "type": "per-tenant differences",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Change assets in the master build sub-account only",
+      "mode": "human"
+    },
+    {
+      "step": "Update the manifest (names, types, required custom value keys) in the same PR",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Refresh the snapshot in GHL; record version; review Add/Update/Remove labels",
+      "mode": "human",
+      "checkpoint": "refresh review"
+    },
+    {
+      "step": "Create a test sub-account from the snapshot via API; run read-back + S12 suite",
+      "mode": "deterministic",
+      "checkpoint": "release gate"
+    },
+    {
+      "step": "For existing tenants: push only additive/selected assets via the UI runbook; never 'proceed without conflict check'",
+      "mode": "human"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "GHL API: snapshots list/share/status (Agency); locations create with snapshotId (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)",
+      "GHL UI (human) for refresh, load and push"
+    ],
+    "prohibited_actions": [
+      "Pushing updates that remove steps from live workflows without review",
+      "Override on conflict for tenant-customized assets",
+      "Sharing snapshot links outside Spotlight's agency"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "Every snapshot release",
+      "Every push to live tenants"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S09",
+      "AIW-S12",
+      "AIW-S20"
+    ],
+    "prerequisites": [
+      "Master build sub-accounts",
+      "Founder plan"
+    ]
+  },
+  "validation": [
+    "Manifest validates against schemas/snapshot-manifest.schema.json",
+    "Read-back of a fresh test sub-account matches the manifest",
+    "Excluded asset types (phone numbers, integrations, users, contacts) are never assumed present"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Configuration only (snapshots carry no contacts or conversations)"
+    ],
+    "controls": [
+      "No customer data in master sub-accounts",
+      "Share links only one-time or sub-account restricted"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Refresh removes live wait steps",
+      "detection": "Refresh review shows Remove on workflow steps",
+      "recovery": "Stop; redesign as additive change"
+    },
+    {
+      "mode": "Asset missing after load",
+      "detection": "Read-back mismatch",
+      "recovery": "Re-load selected asset via runbook; fix dependency selection"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0,
+    "human_minutes": 20,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "snapshots/*/manifest.json + read-back fixtures",
+    "metrics": [
+      {
+        "name": "manifest_readback_mismatch",
+        "threshold": "= 0 on release"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S21-01: Every snapshot release has a manifest that validates [test: validate-snapshot-manifest]",
+    "AC-S21-02: A sub-account created from the release passes read-back and the S12 critical suite [gate: snapshot-release]"
+  ],
+  "owner": "Engineering (AI agent) under Founder approval",
+  "versioning": {
+    "version": "0.2.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

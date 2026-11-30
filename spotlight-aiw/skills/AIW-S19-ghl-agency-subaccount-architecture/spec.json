@@ -1,0 +1,117 @@
+{
+  "id": "AIW-S19",
+  "name": "GHL agency and sub-account architecture",
+  "kind": "both",
+  "priority": "P0",
+  "purpose": "Define and maintain how Spotlight's GHL agency is organized for AIW: one sub-account per tenant created from the master snapshot, a master build sub-account per snapshot, naming and tagging conventions, user roles, plan dependencies (Founder plan) and wallet configuration.",
+  "activation": {
+    "triggers": [
+      "New tenant",
+      "New snapshot line",
+      "Agency plan or permission change"
+    ],
+    "non_triggers": [
+      "Spotlight's own production location configuration (separate authorization)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "agency_facts",
+      "type": "plan, settings, wallet configuration",
+      "source": "Founder",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "agency_architecture",
+      "type": "docs/12 §3 conventions",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Record agency plan and permissions; verify Founder plan for API sub-account creation",
+      "mode": "human",
+      "checkpoint": "FD-023"
+    },
+    {
+      "step": "Apply naming: 'AIW | <Business> | <tenant_id>'; tags aiw:plan:<trial|workforce>",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Verify via locations search that conventions hold",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "GHL API: locations search/read; users read (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)"
+    ],
+    "prohibited_actions": [
+      "Changing agency plan, billing or SaaS settings",
+      "Deleting sub-accounts",
+      "Granting agency-admin roles"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Any agency-level setting change"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "Founder plan confirmation (FD-023)"
+    ]
+  },
+  "validation": [
+    "Every AIW sub-account matches the naming and tag convention",
+    "No AIW tenant lives in Spotlight's own location"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Tenant business data"
+    ],
+    "controls": [
+      "Tenant isolation = sub-account boundary",
+      "Agency token used only by the provisioning service"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Sub-account created without snapshot",
+      "detection": "Read-back finds missing AIW assets",
+      "recovery": "Quarantine; do not activate; recreate"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0,
+    "human_minutes": 5,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic"
+    ],
+    "dataset": "locations search fixtures (P1)",
+    "metrics": [
+      {
+        "name": "convention_violations",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S19-01: All AIW sub-accounts satisfy naming and tag conventions [test: convention-check (P1)]"
+  ],
+  "owner": "Engineering (AI agent) under Founder approval",
+  "versioning": {
+    "version": "0.2.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

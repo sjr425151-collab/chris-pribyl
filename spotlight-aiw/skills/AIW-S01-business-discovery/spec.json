@@ -1,6 +1,6 @@
 {
   "id": "AIW-S01",
-  "name": "Business intelligence and discovery",
+  "name": "Business intelligence extraction — discovery",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P1",
@@ -8,13 +8,11 @@
   "activation": {
     "triggers": [
       "New trial sign-up passes eligibility",
-      "Owner requests a profile refresh",
-      "Scheduled quarterly refresh for active tenants"
+      "Owner requests a profile refresh"
     ],
     "non_triggers": [
-      "Tenant not yet eligibility-screened",
-      "Private or authenticated sources (never crawled)",
-      "Competitor research for Spotlight's own marketing"
+      "Private or authenticated sources",
+      "Facts GHL's KB crawler already ingests directly (use AIW-S03 crawler path instead)"
     ]
   },
   "inputs": [
@@ -167,7 +165,7 @@
     "AC-S01-03: Crawl limits are enforced [test: crawl-limits]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

@@ -1,10 +1,10 @@
 {
   "id": "AIW-S11",
-  "name": "Autonomous client provisioning",
+  "name": "Autonomous provisioning (GHL)",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P0",
-  "purpose": "Reconcile a tenant's approved WCS and template versions into provider resources through plan, apply, verify and activate steps that are idempotent, auditable and reversible.",
+  "purpose": "Execute compiled provisioning plans against GHL: create the sub-account from the master snapshot, populate custom values, knowledge base, agents and actions, verify by reading back, and activate only after evaluation and authorized routing — idempotently, resumably and with an audit trail.",
   "activation": {
     "triggers": [
       "Approved WCS version",
@@ -82,36 +82,42 @@
   ],
   "authority": {
     "permitted_tools": [
-      "adapters (agency scope only here)",
-      "workflow engine"
+      "GHL API: locations create (Agency token, Founder plan), custom values, KB, voice-ai, conversation-ai, phone-system (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)",
+      "provisioning plan executor"
     ],
     "prohibited_actions": [
-      "Destructive operations inside apply (separate Tier 4 jobs)",
-      "Apply a plan that differs from the reviewed plan"
+      "Executing ops marked executable_by_default:false without a recorded authorization",
+      "Loading snapshots into existing sub-accounts (UI-only; human runbook)",
+      "Deleting sub-accounts"
     ],
     "max_tier": 3,
     "requires_human_approval_for": [
-      "First activation of a tenant (trial review)",
-      "Destructive operations"
+      "First activation of each tenant",
+      "Tier 3 routing ops",
+      "Any snapshot load into an existing sub-account"
     ]
   },
   "dependencies": {
     "skills": [
       "AIW-S03",
+      "AIW-S05",
       "AIW-S06",
-      "AIW-S07",
       "AIW-S12",
-      "AIW-S13"
+      "AIW-S13",
+      "AIW-S19",
+      "AIW-S20",
+      "AIW-S21"
     ],
     "prerequisites": [
-      "WCS v1 schema",
-      "Adapters with stub contract tests"
+      "Founder plan (FD-023)",
+      "Marketplace app with agency install",
+      "SLM-AIW-SNAP-001 id"
     ]
   },
   "validation": [
-    "Re-apply of an applied plan is a no-op",
-    "Every resource tagged with aiw_tenant_id and aiw_op_key",
-    "Plan hash matches the approved plan at apply time"
+    "Plan checks pass before execution",
+    "Every op result recorded with op_key; re-run skips completed ops",
+    "Read-back verification of every created asset"
   ],
   "security_privacy": {
     "data_classes": [
@@ -169,7 +175,7 @@
     "AC-S11-03: Median trial human minutes ≤ 15 on 20 synthetic trials [pilot: V4]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

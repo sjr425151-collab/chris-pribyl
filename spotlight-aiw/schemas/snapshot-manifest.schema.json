@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIW master snapshot manifest",
+  "description": "The version-controlled record of what a GHL master snapshot must contain. GHL snapshot versions have no revert (evidence/ghl/snapshots/version-management.md), so this manifest is the source of truth for review and read-back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["snapshot_id", "version", "purpose", "delivery", "assets", "api_configured", "excluded_by_ghl", "entitlement_gate"],
+  "properties": {
+    "snapshot_id": { "type": "string", "pattern": "^SLM-AIW-SNAP-[0-9]{3}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "purpose": { "type": "string" },
+    "delivery": { "enum": ["on_subaccount_create_api", "ui_selective_push", "not_a_snapshot"] },
+    "entitlement_gate": {
+      "type": "object", "additionalProperties": false, "required": ["custom_value", "trial_value", "workforce_value"],
+      "properties": { "custom_value": { "type": "string" }, "trial_value": { "type": "string" }, "workforce_value": { "type": "string" } }
+    },
+    "assets": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["type", "name", "agent", "gated"],
+        "properties": {
+          "type": { "enum": ["workflow", "pipeline", "custom_field", "custom_value", "tag", "calendar", "sms_template", "email_template", "form", "trigger_link", "dashboard"] },
+          "name": { "type": "string", "pattern": "^(AIW[- ]|aiw[:_.]|contact\\.aiw_)" },
+          "agent": { "enum": ["shared", "front-desk", "lead-response", "appointments", "follow-up", "exec-intel"] },
+          "gated": { "type": "boolean", "description": "true = dormant until the entitlement gate is set to the workforce value" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "api_configured": { "type": "array", "items": { "type": "string" } },
+    "excluded_by_ghl": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -5,7 +5,8 @@ The authoritative list of permitted work for the Spotlight AI Workforce project.
 | ID | Phase | Status | Issued | Closed |
 | --- | --- | --- | --- | --- |
 | AUTH-001 | P0 Foundation | **Active** | 2026-11-30 | — |
-| AUTH-002 | P1 Provider validation spikes | Proposed (draft) | — | — |
+| DIR-002 | Founder Architectural Direction — GHL-First | **Binding direction** (scope stays within AUTH-001 development limits) | 2026-11-30 | — |
+| AUTH-002 | P1 GHL sandbox validation (revised for DIR-002) | Proposed (draft) | — | — |
 | AUTH-003 | Repository migration | Proposed (draft) | — | — |
 | AUTH-004 | P2 Control plane core | Proposed (outline) | — | — |
 
@@ -24,13 +25,34 @@ The authoritative list of permitted work for the Spotlight AI Workforce project.
 
 ---
 
-## AUTH-002 (Proposed draft) — P1 Provider validation spikes
+## DIR-002
 
-- **Scope:** (1) capture provider pricing/terms pages directly (requires network allowlist additions for provider domains); (2) create **sandbox/test** accounts with GHL (test sub-account), Retell, and optionally Vapi/Telnyx; (3) buy **one** Spotlight-owned test phone number per runtime; (4) run ≤ 150 synthetic calls between Spotlight-owned numbers using a fictional business; (5) measure latency, scenario pass rates and cost; (6) tear down.
-- **Budget cap (proposed):** $150 total across all providers; stop at 80%.
-- **Credentials:** entered by the Founder through the environment's secure mechanism; test/sandbox only.
-- **Exclusions:** real customer data; calls or messages to anyone except Spotlight-owned test numbers; A2P submissions; changes to Spotlight's production GHL location; live Stripe.
-- **Stop conditions:** any unexpected charge; any provider requiring a contract or minimum above the cap; any sign that a production asset was touched.
+- **Source:** Founder Architectural Direction — GHL-First Implementation, 2026-11-30.
+- **Binding content:** GHL-first; custom development only where necessary; native GHL capabilities prioritized; master snapshot system SLM-AIW-SNAP-001/002/003; 12-step autonomous lifecycle; 20 priority skills; proportionate effort; eight immediate priorities. Commercial targets remain subject to validation.
+- **Limits restated by the directive:** no subscription purchases, production changes, live routing or live financial transactions without explicit authorization.
+- **Response:** [docs/12](../docs/12-ghl-first-direction.md); [ADR-011](decisions.md#adr-011).
+- **Environment change made under this directive:** added `help.gohighlevel.com`, `marketplace.gohighlevel.com`, `www.gohighlevel.com` and `highlevel.stoplight.io` to the personal `chris-pribyl` cloud environment's network allowlist. This was documentation access only, approved by the Founder through the environment approval prompt.
+
+## AUTH-002 (Proposed draft, revised for DIR-002) — P1 GHL sandbox validation
+
+- **Scope:**
+  1. Founder confirms the agency plan (FD-023) and creates a Marketplace app or Private Integration Token with the scopes in [docs/12 §2](../docs/12-ghl-first-direction.md#2-agency-subscription-and-permission-requirements).
+  2. Create the master build sub-account and a test tenant sub-account (no production data).
+  3. Build SNAP-001 from its manifest.
+  4. Run the provisioning executor against test sub-accounts only.
+  5. Run Voice AI Web Call tests and S12 scoring.
+  6. Verify the SaaS Configurator questions (docs/12 §6.1) **without** creating live prices.
+  7. Ask GHL Support in writing about the Voice AI concurrency limit (OPEN-015). This is an external communication and is listed here for approval.
+- **Budget cap (proposed):** ≤ $50 GHL usage (wallet); stop at 80%. **No plan upgrade** inside this authorization.
+- **Credentials:** entered by the Founder through the environment's secure mechanism (network secret for `services.leadconnectorhq.com`); never in chat or the repository.
+- **Exclusions:**
+  - Spotlight's production location and its numbers, workflows, widget and A2P campaign
+  - number purchases (FD-024, Tier 3)
+  - real customer data
+  - calls or messages to anyone except Spotlight-owned phones
+  - A2P submissions
+  - live Stripe and live SaaS plans
+- **Stop conditions:** unexpected charge; any write that touches a non-test sub-account; GHL rejecting a documented-valid payload (record a finding first).
 
 ## AUTH-003 (Proposed draft) — Dedicated repository migration
 

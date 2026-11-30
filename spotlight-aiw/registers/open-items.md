@@ -14,7 +14,15 @@ Owner: `F` Founder, `E` engineering, `C` counsel. **Blocking** names the gate it
 | OPEN-008 | Spotlight's own A2P capacity (6,000 segments/day) is Founder-reported, not verified; irrelevant to tenant traffic but relevant to any owner-notification SMS | F | P4 | Open |
 | OPEN-009 | marketing-web `CLAUDE.md` §0 calls `chris-pribyl` a read-only historical source for that project; this session was assigned a branch here | F | G0 | Open (FD-022) |
 | OPEN-010 | `spotlight-client-portal` is a **public** repository with detailed security design docs (also flagged by marketing-web as out of its scope) | F | — | Open (informational; not AIW scope) |
-| OPEN-011 | WCS schema is a draft; it needs P2 contract-WP review | E | G2 | Open |
-| OPEN-012 | Workflow engine choice | E | G2 | Open (ADR-006) |
+| OPEN-011 | WCS schema is a draft; it needs P2 contract-WP review | E | G2 | **Superseded** by `schemas/business-profile.schema.json` (ADR-011) |
+| OPEN-012 | Workflow engine choice | E | G2 | **Resolved** by ADR-011 (GHL workflows; simple job queue for provisioning) |
 | OPEN-013 | Owner-notification channel during the trial (email/app vs SMS) depends on counsel and A2P | F/C | P4 | Open (CDR-006) |
 | OPEN-014 | Real per-tenant call-minute distribution unknown; the allowance is set from assumptions | E | P6 | Open (V5) |
+| OPEN-015 | Voice AI phone concurrency: GHL publishes no ceiling ("not a guarantee of unlimited") | E/F | Launch SLA | Open: written question to GHL (AUTH-002 item 7) or load test |
+| OPEN-016 | SaaS Configurator: no-card trial, $495 setup + $499 recurring, explicit authorization, overage | E | FD-026 | Open (P1, docs/12 §6.1) |
+| OPEN-017 | Vendored GHL OpenAPI commit is dated 2026-06-19; help pages are newer | E | — | Open: re-pull before P1; sandbox results win |
+| OPEN-018 | GHL pages conflict on the 5% pass-through markup trigger and on A2P monthly fees ($10 vs $10.50) | E | Cost model accuracy | Open (check against a wallet transaction in P1) |
+| OPEN-019 | Snapshot handling of users/team members and published-vs-draft state of workflows not documented | E | SNAP-001 runbook | Open (P1 test) |
+| OPEN-020 | No GHL webhook event for Voice AI call completion | E | Monitoring design | Mitigated: `callEndWorkflowIds` workflow → webhook, plus call-log polling |
+
+Status changes: **OPEN-003** resolved for GHL (V-grade captures), still open for Stripe pricing. **OPEN-004** resolved (Voice AI facts captured; voice selection *is* API-settable via `voiceId`, contrary to the earlier snippet). **OPEN-005** moved to FD-023.

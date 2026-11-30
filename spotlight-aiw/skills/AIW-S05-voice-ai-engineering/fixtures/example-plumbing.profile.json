@@ -1,0 +1,37 @@
+{
+  "profile_version": "1.0.0",
+  "business": {
+    "name": "Example Plumbing Co",
+    "timezone": "America/Detroit",
+    "industry": "home-services",
+    "city": "Grand Rapids",
+    "state": "MI",
+    "website": "https://example.com",
+    "service_area": "Grand Rapids and Kent County",
+    "short_description": "Residential plumbing repairs, drain cleaning and water heaters."
+  },
+  "phones": { "business_line": "+16165550100", "owner_mobile": "+16165550101", "transfer_line": "+16165550102" },
+  "hours": {
+    "weekly": [
+      { "day": "MONDAY", "open": "08:00", "close": "17:00" },
+      { "day": "TUESDAY", "open": "08:00", "close": "17:00" },
+      { "day": "WEDNESDAY", "open": "08:00", "close": "17:00" },
+      { "day": "THURSDAY", "open": "08:00", "close": "17:00" },
+      { "day": "FRIDAY", "open": "08:00", "close": "16:00" }
+    ],
+    "agent_answers": "always"
+  },
+  "services": [
+    { "name": "Drain cleaning", "approved_price_statement": "Drain cleaning starts at $149 for a standard household drain" },
+    { "name": "Water heater replacement", "approved_price_statement": null },
+    { "name": "Leak repair", "approved_price_statement": null }
+  ],
+  "faqs": [
+    { "question": "Do you offer emergency service?", "answer": "Yes. For urgent leaks outside business hours we take your details and the on-call plumber calls you back.", "source": "owner intake 2026-11-30" },
+    { "question": "Are you licensed and insured?", "answer": "Yes, Example Plumbing Co is licensed and insured in Michigan.", "source": "owner intake 2026-11-30" }
+  ],
+  "escalation": { "urgent_transfer": true, "notify_emails": ["owner@example.com"], "emergency_guidance": "call_911_or_utility" },
+  "booking": { "enabled": false },
+  "policies": { "recording": "off", "max_call_seconds": 600 },
+  "approvals": [{ "by": "fixture (synthetic)", "at": "2026-11-30" }]
+}

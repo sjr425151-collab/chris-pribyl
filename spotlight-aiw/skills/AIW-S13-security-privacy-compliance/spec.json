@@ -1,6 +1,6 @@
 {
   "id": "AIW-S13",
-  "name": "Security, privacy and compliance",
+  "name": "Security and compliance verification",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P0",
@@ -140,7 +140,7 @@
     "AC-S13-02: Gateway denies messaging without valid consent in all fixtures [test: consent]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

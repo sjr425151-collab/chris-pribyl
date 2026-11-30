@@ -46,7 +46,7 @@ export function validateSchema(schema, value, root = schema, at = "$") {
 export function crossChecks(specs) {
   const errors = [];
   const ids = new Set(specs.map((s) => s.spec.id));
-  for (let n = 1; n <= 18; n++) {
+  for (let n = 1; n <= 22; n++) {
     const id = `AIW-S${String(n).padStart(2, "0")}`;
     if (!ids.has(id)) errors.push(`library: ${id} is missing`);
   }

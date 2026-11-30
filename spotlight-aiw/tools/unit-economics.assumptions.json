@@ -1,5 +1,5 @@
 {
-  "_status": "Assumptions for modeling only. Grades: S = provider-domain search excerpt, U = unverified, E = estimate, A = internal assumption. Nothing here is Verified (see docs/06 §4). Re-run after P1 verification.",
+  "_status": "GHL-first revision (DIR-002). Grades: V = captured on a GHL-owned page (evidence/ghl/pricing/*), E = estimate built from V components, A = internal assumption, U = unverified. Re-run after AUTH-002 sandbox measurement.",
   "_as_of": "2026-11-30",
   "price": {
     "monthly_fee_usd": { "value": 499, "grade": "A", "note": "Proposed commercial baseline" },
@@ -13,47 +13,47 @@
     "loaded_rate_usd_per_hour": { "value": 40, "grade": "A", "note": "Founder to confirm (FD-014)" }
   },
   "stacks": {
-    "ghl_payg": {
-      "label": "GHL Voice AI pay-per-use + LC Phone",
-      "voice_usd_per_min": { "value": 0.10, "grade": "E", "note": "midpoint of $0.08–0.115 estimate" },
-      "fixed_monthly_usd": { "value": 0, "grade": "S" }
+    "ghl_payg_mini": {
+      "label": "GHL Voice AI pay-per-use, mini-class LLM",
+      "voice_usd_per_min": { "value": 0.086, "grade": "E", "note": "engine $0.045 (V) + OpenAI/Cartesia TTS $0.015 (V) + LC inbound $0.01165 (V) + LLM ≈$0.005 (E: ~18k tokens/min at $0.25/M, GPT-5 Mini, V price) = $0.0767, + 12% for whole-minute rounding (E)" },
+      "fixed_monthly_usd": { "value": 0, "grade": "V" }
+    },
+    "ghl_payg_premium": {
+      "label": "GHL Voice AI pay-per-use, GPT-5-class LLM",
+      "voice_usd_per_min": { "value": 0.106, "grade": "E", "note": "as above with LLM ≈$0.0225/min (18k tokens at $1.25/M, V price)" },
+      "fixed_monthly_usd": { "value": 0, "grade": "V" }
     },
     "ghl_unlimited": {
-      "label": "GHL AI Employee Unlimited + LC Phone",
-      "voice_usd_per_min": { "value": 0.017, "grade": "S", "note": "LC Phone inbound only; AI covered by fixed fee" },
-      "fixed_monthly_usd": { "value": 97, "grade": "S" }
-    },
-    "retell_telnyx": {
-      "label": "Retell + Telnyx + small LLM",
-      "voice_usd_per_min": { "value": 0.085, "grade": "E", "note": "midpoint of $0.07–0.10 estimate" },
-      "fixed_monthly_usd": { "value": 0, "grade": "U" }
+      "label": "GHL AI Employee Unlimited ($97) + LC Phone",
+      "voice_usd_per_min": { "value": 0.013, "grade": "E", "note": "LC inbound $0.01165 (V) + rounding; AI covered by plan (fair use, V)" },
+      "fixed_monthly_usd": { "value": 97, "grade": "V" }
     }
   },
   "per_tenant_monthly": {
-    "phone_number_usd": { "value": 1.15, "grade": "S" },
-    "a2p_campaign_usd": { "value": 10, "grade": "U", "note": "standard campaign upper bound; $1.50–10 range" },
-    "sms_usd_per_segment": { "value": 0.0125, "grade": "U", "note": "~$0.0075 + carrier fees" },
+    "phone_number_usd": { "value": 1.15, "grade": "V" },
+    "a2p_campaign_usd": { "value": 10, "grade": "V", "note": "Standard campaign; Low Volume Mixed $1.50 (V)" },
+    "sms_usd_per_segment": { "value": 0.012, "grade": "E", "note": "$0.00747 (V) + carrier fee ~$0.0045 average (V table)" },
     "sms_segments": { "value": 600, "grade": "A" },
-    "llm_text_agents_usd": { "value": 3.0, "grade": "E", "note": "LR/AM/FN text turns + EI weekly reports on Haiku/Sonnet-class models" },
-    "platform_share_usd": { "value": 2.0, "grade": "E", "note": "Supabase/Vercel/observability base amortized over ≥ 50 tenants" },
-    "probe_minutes": { "value": 30, "grade": "A", "note": "synthetic monitoring calls" },
-    "support_minutes": { "value": 20, "grade": "A", "note": "Spotlight ops time per tenant-month" }
+    "llm_text_agents_usd": { "value": 2.0, "grade": "E", "note": "Conversation AI on Claude Haiku 5.5 via GHL $0.11/$0.55 per MTok (V) plus weekly reports" },
+    "platform_share_usd": { "value": 12.0, "grade": "A", "note": "Founder plan $497/mo (V) amortized over ~50 tenants ≈ $9.94, plus ≈ $2 for AIW services. At 20 tenants ≈ $27; at 100 ≈ $7" },
+    "probe_minutes": { "value": 15, "grade": "A", "note": "Synthetic monitoring calls" },
+    "support_minutes": { "value": 20, "grade": "A" }
   },
   "trial": {
-    "voice_minutes_cap": { "value": 250, "grade": "A", "note": "Proposed cap (FD-005)" },
+    "voice_minutes_cap": { "value": 250, "grade": "A", "note": "Proposed cap (FD-005); GHL pauses AI usage at allowance by default (V) — AIW enforces its own cap" },
     "expected_minutes": { "value": 150, "grade": "A" },
-    "phone_number_usd": { "value": 1.15, "grade": "S" },
-    "a2p_one_time_usd": { "value": 0, "grade": "A", "note": "Recommended: no SMS in trial unless the tenant already has A2P (FD-004). Set to ~25 to model SMS-in-trial." },
-    "discovery_llm_usd": { "value": 1.0, "grade": "E" },
-    "simulation_usd": { "value": 3.0, "grade": "E", "note": "≈ 30 simulated min at text-mode cost" },
-    "human_minutes": { "value": 15, "grade": "A", "note": "target ceiling" },
-    "platform_share_usd": { "value": 2.0, "grade": "E" }
+    "phone_number_usd": { "value": 1.15, "grade": "V" },
+    "a2p_one_time_usd": { "value": 0, "grade": "A", "note": "Voice-first trial (CDR-006). A2P one-time is $22.50 (V) if SMS is required in trial." },
+    "discovery_llm_usd": { "value": 0.5, "grade": "E" },
+    "simulation_usd": { "value": 2.0, "grade": "E", "note": "Mostly free Web Call tests; ≈ 20 phone-test minutes at the stack rate" },
+    "human_minutes": { "value": 15, "grade": "A" },
+    "platform_share_usd": { "value": 5.0, "grade": "A", "note": "Trial tenants share the Founder plan cost" }
   },
   "implementation": {
-    "a2p_one_time_usd": { "value": 25, "grade": "U", "note": "brand + vetting + first campaign month, conflicting sources" },
-    "llm_compile_eval_usd": { "value": 10, "grade": "E" },
-    "simulation_minutes": { "value": 150, "grade": "A", "note": "voice-mode simulation of the five-agent suite" },
-    "human_minutes": { "value": 60, "grade": "A", "note": "target ceiling" },
+    "a2p_one_time_usd": { "value": 22.5, "grade": "V", "note": "Brand + campaign + $3 Fast Track, Low Volume Standard" },
+    "llm_compile_eval_usd": { "value": 5, "grade": "E" },
+    "simulation_minutes": { "value": 100, "grade": "A" },
+    "human_minutes": { "value": 60, "grade": "A" },
     "extra_numbers": { "value": 0, "grade": "A" }
   },
   "targets": {
@@ -62,5 +62,5 @@
     "monthly_direct_cost_max_usd": 99.8,
     "contribution_margin_min": 0.8
   },
-  "monthly_minute_scenarios": [150, 300, 500, 800, 1200, 2000]
+  "monthly_minute_scenarios": [150, 300, 500, 700, 1000, 1500]
 }

@@ -1,22 +1,25 @@
-# STATUS — Spotlight AI Workforce
+# STATUS: Spotlight AI Workforce
 
-- **Phase:** P0 Foundation. **Authorization:** AUTH-001 (Active).
-- **Branch:** `claude/spotlight-ai-workforce-foundation-b73lk3` (repo `chris-pribyl`, directory `spotlight-aiw/` only).
-- **Last commit:** see `git log -1`. The handoff names the commit pushed at the end of the session.
-- **Gate:** G0 awaiting Founder review. The P-A decisions are in [registers/founder-decisions.md](registers/founder-decisions.md).
+- **Phase:** P0 Foundation, revised for **DIR-002 (GHL-first)**. **Authorization:** AUTH-001 (Active); DIR-002 binding.
+- **Branch:** `claude/spotlight-ai-workforce-foundation-b73lk3` (repo `chris-pribyl`, `spotlight-aiw/` only).
+- **Gate:** G0 awaiting Founder review. P-A decisions: FD-001, FD-002, FD-018, FD-020, FD-022, **FD-023 (GHL plan)**, **FD-027**, plus activation of the revised AUTH-002.
 
-## Done (AUTH-001)
-- All 13 deliverables drafted (see the [README](README.md#auth-001-deliverables)).
-- 18 skill specs validated by `tools/validate-skills.mjs` (schema plus cross-checks: completeness, dependency cycles, tier rules).
-- AIW-S12 pilot: deterministic scorer, release rule, 6 seed scenarios (5 critical) with known-good and known-bad fixtures.
-- Unit-economics model with tests.
-- Verification: `npm run check` passes (20 tests); `npm run eval:seed` releases on the good fixtures and blocks on the bad ones.
+## Done
+- AUTH-001: 13 deliverables (docs 00–11) and registers.
+- DIR-002 response: [docs/12](docs/12-ghl-first-direction.md), covering all 8 immediate priorities.
+  - Evidence: GHL OpenAPI coverage (576 operations, commit `0af86a4`) and 122 help-center captures, each with sha256.
+- Built and tested (offline, synthetic data only):
+  - Front Desk compiler with offline validation against vendored GHL schemas
+  - GHL call-log adapter for S12
+  - SNAP-001 manifest with its validator
+  - revised unit-economics model using V-grade GHL prices
+  - 22 skill specs (v0.2.0)
+- Verification: `npm run check` → 22 specs valid, manifests valid, 39 tests pass.
 
 ## Not done / limits
-- No provider evidence at grade V (OPEN-003): provider domains were blocked by the network policy.
-- No CI (OPEN-007). The WCS schema is a draft (OPEN-011).
-- No runtime code, deployments, accounts, purchases or communications, all by design under AUTH-001.
+- No GHL account access. Nothing has been sent to GHL, so payload acceptance is unproven until AUTH-002.
+- No CI (OPEN-007). The executor (S11) and the Conversation AI compiler (S22) are not yet built.
 
 ## Next actions
-1. Founder: answer FD-001, FD-002, FD-015, FD-018, FD-020, FD-021 and FD-022; activate AUTH-002 and AUTH-003.
-2. Engineering, after activation: WP-P0-M (repository migration and CI), then WP-P1-01 to P1-04 ([roadmap](docs/11-execution-roadmap.md)).
+1. Founder: FD-023 (plan), then activate AUTH-002 (GHL sandbox, ≤ $50) and supply GHL credentials through the secure mechanism.
+2. Engineering: docs/12 §8.1 steps 0–4 (Spotlight as tenant #0).

@@ -40,3 +40,19 @@ Decisions only the Founder can make. Each has a recommendation with evidence. **
 | A2P brand/campaign submission per tenant | 4 | P6 |
 | Production data access and deployments | 3 | P5+ |
 | Publishing any public trial page or marketing claims | 3 | P6 |
+
+## Added for DIR-002 (GHL-first), 2026-11-30
+
+| ID | Decision | Recommendation | Blocks | Priority | Status |
+| --- | --- | --- | --- | --- | --- |
+| FD-023 | Confirm the current GHL agency plan. API sub-account creation, SaaS mode and AI rebilling need the **Founder plan ($497/mo)** (V) | Confirm. If Spotlight is on $297 Unlimited, authorize the upgrade only when P1 is ready to run | Autonomous provisioning | P-A | Open |
+| FD-024 | Tier 3: buy one LC number for the Spotlight tenant #0 test (≈ $1.15/mo + minutes) | Approve with a $20 usage cap | P1 step 4 | P-B | Open |
+| FD-025 | How Spotlight's own line goes live (docs/12 §8.1 step 5) | Option A (forward on no-answer to t0) for one week, then Option B (backup agent in the production location) under a production authorization | P2 | P-B | Open |
+| FD-026 | Billing path for trial → paid | Decide after the SaaS Configurator check (docs/12 §6.1); keep custom Stripe only for gaps | P4 | P-B | Open |
+| FD-027 | Accept prompt-and-configuration guardrails (no runtime gateway) under GHL-first (ADR-011) | Accept, conditional on S12 critical suites being release-blocking | P1 | P-A | Open |
+
+Updates to earlier items:
+- **FD-009** is partly answered: plan requirements are now verified (FD-023), and a test sub-account is part of AUTH-002.
+- **FD-015** is superseded by the revised AUTH-002 (GHL sandbox, ≤ $50).
+- **FD-011** still stands if custom billing is chosen (FD-026).
+- **FD-021** is satisfied for GHL: V-grade evidence has been captured.

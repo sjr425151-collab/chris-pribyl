@@ -1,10 +1,10 @@
 {
   "id": "AIW-S17",
-  "name": "Continuous monitoring and recovery",
+  "name": "Continuous operational monitoring",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P1",
-  "purpose": "Detect degraded or failed tenant workforces quickly through synthetic probes, SLOs and drift alarms, and recover automatically where safe (failover, rollback) or escalate.",
+  "purpose": "Detect failed or degraded tenant workforces from GHL call logs, Conversation AI logs, wallet balance and probe calls, alert quickly, and run the documented recovery (backup routing, voicemail plus missed-call text-back, rollback of agent config) — because GHL documents no automatic Voice AI failover.",
   "activation": {
     "triggers": [
       "Schedule (probes)",
@@ -65,8 +65,8 @@
   ],
   "authority": {
     "permitted_tools": [
+      "GHL API: voice-ai call logs read, conversation-ai generations read, phone numbers read (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)",
       "probe runner",
-      "S11 (rollback ops only)",
       "Sentry"
     ],
     "prohibited_actions": [
@@ -142,7 +142,7 @@
     "AC-S17-02: Failover never yields dead air in drills [drill: failover]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

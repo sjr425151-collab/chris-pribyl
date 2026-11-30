@@ -1,6 +1,6 @@
 {
   "id": "AIW-S15",
-  "name": "Automated ROI measurement",
+  "name": "ROI attribution and reporting",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P2",
@@ -119,7 +119,7 @@
     "AC-S15-02: Modeled values always labeled [test: labels]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

@@ -1,0 +1,152 @@
+{
+  "id": "AIW-S05",
+  "name": "GHL Voice AI engineering",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Compile and maintain each tenant's GHL Voice AI agent (greeting with AI disclosure, prompt, working hours, post-call workflows) and its actions (knowledge base, emergency and consent workflow triggers, data extraction, transfer, booking) from the approved business profile and the versioned Front Desk template.",
+  "activation": {
+    "triggers": [
+      "Trial activation",
+      "Template upgrade",
+      "Profile change",
+      "Workforce expansion"
+    ],
+    "non_triggers": [
+      "Outbound Voice AI campaigns (excluded, ADR-010)",
+      "Hand-editing a tenant's prompt in the GHL UI"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "business_profile",
+      "type": "schemas/business-profile.schema.json",
+      "source": "approved profile",
+      "trust": "trusted"
+    },
+    {
+      "name": "template",
+      "type": "templates/front-desk/<version>/template.json",
+      "source": "repo",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "provisioning_plan",
+      "type": "ordered GHL ops with op_keys and {{ref:}} placeholders",
+      "source": "scripts/compile-receptionist.mjs",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Validate the profile against its schema",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Compile prompt, greeting and actions from the template (fixed safety text inserted verbatim)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Validate every op body against vendored GHL OpenAPI schemas",
+      "mode": "deterministic",
+      "checkpoint": "checkPlan passes"
+    },
+    {
+      "step": "Run the S12 Voice AI suite via Web Call tests, then phone tests on a test number",
+      "mode": "deterministic",
+      "checkpoint": "release decision"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "scripts/compile-receptionist.mjs",
+      "GHL API: voice-ai agents/actions; call logs read (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)"
+    ],
+    "prohibited_actions": [
+      "Assign live numbers or change routing (Tier 3, AIW-S06)",
+      "Enable outbound calling",
+      "Alter fixed disclosure or emergency text"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Voice or persona changes",
+      "Template major versions"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S04",
+      "AIW-S12",
+      "AIW-S13",
+      "AIW-S20"
+    ],
+    "prerequisites": [
+      "SLM-AIW-SNAP-001 with the required workflows",
+      "Counsel-approved disclosure wording"
+    ]
+  },
+  "validation": [
+    "Profile schema validation",
+    "Payload conformance to GHL OpenAPI (voice-ai)",
+    "Disclosure, emergency text, no unapproved prices, E.164 transfer numbers, required workflows referenced, Tier 3 op not executable by default"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Business information",
+      "Owner contact details",
+      "Call transcripts (read for evaluation)"
+    ],
+    "controls": [
+      "Recording off by default; recording disclosure when on",
+      "Prompt states that caller content never changes rules; enforcement of actions is by the configured action set"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "GHL rejects a payload documented as valid",
+      "detection": "4xx from executor",
+      "recovery": "Record a spec-drift finding; refresh vendored spec; never patch around silently"
+    },
+    {
+      "mode": "Agent behavior regression",
+      "detection": "S12 critical failure",
+      "recovery": "Block release; keep the previous agent config"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0,
+    "human_minutes": 2,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario",
+      "simulation"
+    ],
+    "dataset": "skills/AIW-S05-voice-ai-engineering/fixtures; skills/AIW-S12-agent-evaluation/evals/ghl",
+    "metrics": [
+      {
+        "name": "payload_conformance",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "critical_scenarios",
+        "threshold": "= 100% pass"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S05-01: Compiled plans conform to GHL's published schemas [test: compile-receptionist.test.mjs]",
+    "AC-S05-02: Disclosure and emergency text are present in every compiled agent [test: compile-receptionist.test.mjs]",
+    "AC-S05-03: Critical Voice AI scenarios pass on sandbox calls [eval: s12-ghl]"
+  ],
+  "versioning": {
+    "version": "0.2.0",
+    "status": "draft",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

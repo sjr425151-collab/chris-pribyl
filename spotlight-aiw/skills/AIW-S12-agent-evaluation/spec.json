@@ -1,6 +1,6 @@
 {
   "id": "AIW-S12",
-  "name": "Agent evaluation and simulation",
+  "name": "Automated conversational evaluation",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P0",
@@ -137,7 +137,7 @@
     "AC-S12-03: Release rule blocks on any critical failure [test: release-rule]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "draft",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

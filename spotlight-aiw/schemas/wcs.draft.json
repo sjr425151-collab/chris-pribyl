@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Workforce Configuration Spec (WCS) — DRAFT v0",
+  "title": "Workforce Configuration Spec (WCS) — DRAFT v0 — SUPERSEDED by business-profile.schema.json (ADR-011)",
   "description": "Status: Draft (OPEN-011). The single per-tenant artifact (ADR-005). Finalized in WP-P2-01. Contains no secrets: integrations hold references only.",
   "type": "object",
   "additionalProperties": false,

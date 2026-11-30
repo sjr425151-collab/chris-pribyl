@@ -7,7 +7,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "validate": "node tools/validate-skills.mjs",
+    "validate": "node tools/validate-skills.mjs && node tools/validate-snapshot-manifests.mjs",
     "test": "node --test tools/*.test.mjs skills/*/scripts/*.test.mjs",
     "economics": "node tools/unit-economics.mjs",
     "eval:seed": "node skills/AIW-S12-agent-evaluation/scripts/score.mjs skills/AIW-S12-agent-evaluation/evals/scenarios skills/AIW-S12-agent-evaluation/evals/transcripts-good",

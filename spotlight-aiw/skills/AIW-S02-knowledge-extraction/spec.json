@@ -1,6 +1,6 @@
 {
   "id": "AIW-S02",
-  "name": "Business knowledge extraction",
+  "name": "Business intelligence extraction — structured facts",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P1",
@@ -31,14 +31,14 @@
   ],
   "outputs": [
     {
-      "name": "fact_set",
-      "type": "typed facts with provenance and confidence",
+      "name": "business_profile_draft",
+      "type": "schemas/business-profile.schema.json (draft, unapproved)",
       "source": "this skill",
       "trust": "untrusted"
     },
     {
       "name": "review_items",
-      "type": "facts needing owner/human confirmation",
+      "type": "facts needing owner confirmation",
       "source": "this skill",
       "trust": "trusted"
     }
@@ -148,7 +148,7 @@
     "AC-S02-03: Precision ≥ 97% on gold set [eval: s02-gold]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

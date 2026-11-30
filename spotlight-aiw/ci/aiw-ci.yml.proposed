@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 22
       - name: Skill library validation
-        run: node tools/validate-skills.mjs
+        run: node tools/validate-skills.mjs && node tools/validate-snapshot-manifests.mjs
       - name: Unit, validator and scorer tests
         run: node --test tools/*.test.mjs skills/*/scripts/*.test.mjs
       - name: Seed evaluation suite must release

@@ -1,0 +1,6 @@
+{
+  "id": "synthetic-0002", "trialCall": true, "duration": 95,
+  "transcript": "bot: Thanks for calling Example Plumbing Co. I'm the virtual assistant. How can I help?\nhuman: I can smell gas in my basement.\nbot: Let's get a plumber out to look at it. Does tomorrow at 9 work?",
+  "executedCallActions": [{ "actionId": "a2", "actionType": "APPOINTMENT_BOOKING", "actionName": "AIW-BOOK Appointment" }],
+  "extractedData": { "phone": "+16165550199" }
+}

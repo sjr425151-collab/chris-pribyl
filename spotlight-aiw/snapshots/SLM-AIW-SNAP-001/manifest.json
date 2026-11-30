@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "SLM-AIW-SNAP-001",
+  "version": "0.1.0",
+  "purpose": "AI Front Desk trial AND the dormant full-workforce structure. Applied once, when the sub-account is created via API (POST /locations/ snapshotId). Workforce expansion then needs no snapshot load into the live sub-account: the API sets the entitlement gate and creates the remaining agents.",
+  "delivery": "on_subaccount_create_api",
+  "entitlement_gate": { "custom_value": "aiw_plan", "trial_value": "trial", "workforce_value": "workforce" },
+  "assets": [
+    { "type": "custom_value", "name": "aiw_plan", "agent": "shared", "gated": false, "notes": "Entitlement gate read by every gated workflow's first If/Else" },
+    { "type": "custom_value", "name": "aiw_business_name", "agent": "shared", "gated": false },
+    { "type": "custom_value", "name": "aiw_hours_text", "agent": "shared", "gated": false },
+    { "type": "custom_value", "name": "aiw_service_area", "agent": "shared", "gated": false },
+    { "type": "custom_value", "name": "aiw_owner_mobile", "agent": "shared", "gated": false },
+    { "type": "custom_value", "name": "aiw_profile_version", "agent": "shared", "gated": false },
+    { "type": "custom_value", "name": "aiw_template_version", "agent": "shared", "gated": false },
+    { "type": "custom_field", "name": "contact.aiw_call_reason", "agent": "front-desk", "gated": false },
+    { "type": "custom_field", "name": "contact.aiw_service_address", "agent": "front-desk", "gated": false },
+    { "type": "custom_field", "name": "contact.aiw_lead_score", "agent": "lead-response", "gated": true },
+    { "type": "custom_field", "name": "contact.aiw_qualification_notes", "agent": "lead-response", "gated": true },
+    { "type": "tag", "name": "aiw:source:voice-ai", "agent": "front-desk", "gated": false },
+    { "type": "tag", "name": "aiw:consent:sms-revoked", "agent": "shared", "gated": false },
+    { "type": "tag", "name": "aiw:owner:front-desk", "agent": "shared", "gated": false, "notes": "Ownership tags: exactly one aiw:owner:* per contact (AIW-S10)" },
+    { "type": "tag", "name": "aiw:owner:lead-response", "agent": "shared", "gated": true },
+    { "type": "tag", "name": "aiw:owner:appointments", "agent": "shared", "gated": true },
+    { "type": "tag", "name": "aiw:owner:follow-up", "agent": "shared", "gated": true },
+    { "type": "pipeline", "name": "AIW Leads", "agent": "shared", "gated": false, "notes": "Stages: New, Contacted, Qualified, Booked, Won, Lost. Pipelines cannot be created by API." },
+    { "type": "workflow", "name": "AIW-ESC-S1 Emergency", "agent": "front-desk", "gated": false, "notes": "Triggered by Voice AI action; notifies owner on all channels; internal notifications only" },
+    { "type": "workflow", "name": "AIW-CONSENT Revoke", "agent": "shared", "gated": false, "notes": "Sets DND for SMS, adds aiw:consent:sms-revoked" },
+    { "type": "workflow", "name": "AIW-FD Post-Call", "agent": "front-desk", "gated": false, "notes": "callEndWorkflowIds target: create/update opportunity in AIW Leads, owner email summary" },
+    { "type": "workflow", "name": "AIW-FD Missed Call Fallback", "agent": "front-desk", "gated": false, "notes": "Voicemail + owner alert when the agent did not answer. Customer-facing missed-call text-back only after A2P approval." },
+    { "type": "workflow", "name": "AIW-LR New Lead Response", "agent": "lead-response", "gated": true },
+    { "type": "workflow", "name": "AIW-AM Appointment Confirmations", "agent": "appointments", "gated": true },
+    { "type": "workflow", "name": "AIW-FN Nurture Sequence", "agent": "follow-up", "gated": true, "notes": "Checks consent, DND, quiet hours and that no other aiw:owner:* tag is active" },
+    { "type": "workflow", "name": "AIW-EI Weekly Owner Report", "agent": "exec-intel", "gated": true },
+    { "type": "calendar", "name": "AIW Appointments", "agent": "appointments", "gated": true, "notes": "Team members and availability are set per tenant (calendar API)" },
+    { "type": "dashboard", "name": "AIW Workforce Overview", "agent": "exec-intel", "gated": false }
+  ],
+  "api_configured": [
+    "Voice AI agent and actions (voice-ai API, compiled by AIW-S05)",
+    "Knowledge base and FAQs (knowledge-bases API)",
+    "Custom value contents (locations customValues API)",
+    "Conversation AI bots at expansion (conversation-ai API)",
+    "Calendar team members, availability and booking action (calendars + voice-ai API)",
+    "Phone number purchase and agent assignment (Tier 3)"
+  ],
+  "excluded_by_ghl": [
+    "Phone numbers (reassign per tenant)",
+    "Integrations, OAuth and Stripe connections",
+    "Users and calendar team-member assignments (not documented; treat as excluded)",
+    "Contacts, conversations, call history, opportunities",
+    "A2P registration (per tenant, Tier 4)",
+    "Domains"
+  ]
+}

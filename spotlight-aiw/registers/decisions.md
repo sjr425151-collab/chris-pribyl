@@ -14,6 +14,9 @@ Format: context, decision, alternatives, consequences, status. Records are never
 | ADR-008 | Single action gateway enforces policy outside the model | Proposed | 2026-11-30 |
 | ADR-009 | Voice runtime selection | **Open** (P1) | 2026-11-30 |
 | ADR-010 | v1 voice is inbound-only | Proposed | 2026-11-30 |
+| ADR-011 | GHL-first platform (DIR-002); supersedes parts of ADR-002/003/004/006/008/009 | **Approved** (Founder direction) | 2026-11-30 |
+| ADR-012 | Dormant-workforce snapshot + entitlement gate instead of loading an expansion snapshot into live tenants | Proposed | 2026-11-30 |
+| ADR-013 | Offline validation of every GHL payload against vendored OpenAPI specs | Proposed | 2026-11-30 |
 
 ---
 
@@ -46,3 +49,43 @@ Format: context, decision, alternatives, consequences, status. Records are never
 
 ## ADR-010
 **Inbound-only voice in v1.** No outbound AI voice calls (FCC treats AI-generated voices as "artificial" under the TCPA, which raises consent requirements — counsel to confirm). Follow-up uses consented SMS/email. Revisit only with counsel sign-off.
+
+## ADR-011
+**GHL-first platform.**
+- *Source:* Founder direction DIR-002.
+- *Decision:* GoHighLevel is the primary runtime. That covers sub-accounts (tenant boundary), snapshots, Voice AI, Conversation AI, the Knowledge Base, LC Phone, CRM/pipelines, calendars, workflows, native reporting and, pending verification, SaaS mode. AIW custom code is limited to what GHL lacks:
+  - intake and extraction
+  - the compiler and offline payload validation
+  - the provisioning executor
+  - evaluation (S12)
+  - monitoring and cost reporting
+  - conversion logic GHL cannot meet
+- *Effect on earlier decisions:*
+
+  | ADR | Change |
+  | --- | --- |
+  | ADR-009 | Resolved: GHL Voice AI. Retell/Vapi spikes dropped |
+  | ADR-002 | Portability no longer a design driver; keep only the profile/template separation, which is cheap |
+  | ADR-003 | No separate AIW CRM database. A small AIW store holds only provisioning state, authorization records, eval results and cost data |
+  | ADR-004 | GHL is the system of record for CRM data. AIW holds authorization and evaluation evidence |
+  | ADR-006 | GHL workflows run customer automation. AIW needs only a simple job queue for provisioning |
+  | ADR-008 | No runtime gateway. Safety moves to compiled configuration (fixed text, limited action sets), GHL controls (DND, bot limits, sleep rules) and pre-release checks plus S12 |
+
+  ADR-007 and ADR-010 stand unchanged.
+- *Accepted risks:*
+  - Prompt-level guardrails are weaker than an external gateway, so S12 critical suites carry more weight.
+  - Dependence on GHL pricing and API changes (RISK-011) increases.
+  - No documented Voice AI failover (RISK-008).
+
+## ADR-012
+**Dormant workforce in SNAP-001.**
+- *Context:* the API can apply a snapshot only at sub-account creation. Loading into an existing account is UI-only, with per-conflict Override/Skip, no undo and no version revert (evidence/ghl/snapshots).
+- *Decision:* SNAP-001 carries all workforce workflows and structure, gated on the custom value `aiw_plan`. Expansion = API: set the gate, create Conversation AI bots and booking, evaluate, enable.
+- *Roles of the other snapshots:* SNAP-002 is only an additive update channel. SNAP-003 starts as API-applied profile/KB packs.
+- *Consequences:* trial tenants contain dormant assets the owner can see, so naming and descriptions must make this clear. Every gated workflow must start with the gate (enforced by the manifest validator).
+
+## ADR-013
+**Offline payload validation.**
+- Every request body the compiler emits is validated against GHL's own OpenAPI schemas, vendored from `GoHighLevel/highlevel-api-docs` (CC0) at a pinned commit, before anything is sent.
+- Unknown fields and undocumented operations are rejected.
+- This proves conformance to the published contract, not runtime acceptance; AUTH-002 sandbox tests cover that.

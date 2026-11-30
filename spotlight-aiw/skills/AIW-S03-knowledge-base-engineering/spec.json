@@ -1,10 +1,10 @@
 {
   "id": "AIW-S03",
-  "name": "Knowledge base engineering",
+  "name": "Knowledge base engineering (GHL Knowledge Base)",
   "kind": "both",
   "owner": "Engineering (AI agent) under Founder approval",
   "priority": "P1",
-  "purpose": "Compile approved facts into a versioned, tenant-scoped knowledge package (FAQ canon plus retrieval chunks) that agents can answer from without inventing information.",
+  "purpose": "Populate each sub-account's native GHL Knowledge Base from approved facts (FAQs) and the business website (GHL crawler), so Voice AI and Conversation AI answer only from approved information.",
   "activation": {
     "triggers": [
       "Approved fact set changes",
@@ -17,87 +17,81 @@
   },
   "inputs": [
     {
-      "name": "approved_facts",
-      "type": "fact_set (approved)",
-      "source": "review queue",
+      "name": "approved_faqs",
+      "type": "business-profile.faqs",
+      "source": "approved profile",
       "trust": "trusted"
     },
     {
-      "name": "kb_policy",
-      "type": "template KB rules",
-      "source": "agent template",
+      "name": "website_url",
+      "type": "business-profile.business.website",
+      "source": "approved profile",
       "trust": "trusted"
     }
   ],
   "outputs": [
     {
-      "name": "kb_package",
-      "type": "versioned KB (FAQ canon + chunks + embeddings refs)",
-      "source": "this skill",
-      "trust": "trusted"
-    },
-    {
-      "name": "kb_diff",
-      "type": "diff vs. previous version",
-      "source": "this skill",
+      "name": "kb_ops",
+      "type": "knowledge-bases API operations in the provisioning plan",
+      "source": "compiler",
       "trust": "trusted"
     }
   ],
   "procedure": [
     {
-      "step": "Generate FAQ canon from approved facts using template phrasing rules",
-      "mode": "model"
-    },
-    {
-      "step": "Chunk and embed; tag every row with tenant_id and kb_version",
+      "step": "Create or reuse the 'AIW Business Facts' KB (upsert by name)",
       "mode": "deterministic"
     },
     {
-      "step": "Verify every FAQ answer is entailed by approved facts",
-      "mode": "model",
-      "checkpoint": "entailment report"
+      "step": "Upsert approved FAQs",
+      "mode": "deterministic"
     },
     {
-      "step": "Diff against the previous version; publish as a new immutable version",
+      "step": "Optionally start the GHL crawler on owner-approved URLs only",
       "mode": "deterministic",
-      "checkpoint": "kb_package published"
+      "checkpoint": "crawl status checked"
+    },
+    {
+      "step": "Spot-check answers with S12 KB scenarios",
+      "mode": "deterministic"
     }
   ],
   "authority": {
     "permitted_tools": [
-      "model_gateway",
-      "vector_store (tenant-scoped)"
+      "GHL API: knowledge-bases CRUD + crawler (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)"
     ],
     "prohibited_actions": [
-      "Mix tenants in one index without tenant filter enforced in SQL",
-      "Include unapproved facts"
+      "Crawl URLs the owner has not approved",
+      "Add unapproved facts",
+      "Write to another sub-account's KB"
     ],
-    "max_tier": 1,
+    "max_tier": 2,
     "requires_human_approval_for": [
-      "First KB version of a tenant"
+      "First KB publish for a tenant"
     ]
   },
   "dependencies": {
     "skills": [
       "AIW-S02",
-      "AIW-S13"
+      "AIW-S13",
+      "AIW-S20"
     ],
     "prerequisites": [
-      "pgvector with RLS (ADR-003)"
+      "Founder plan + Marketplace app (FD-023)"
     ]
   },
   "validation": [
-    "Every chunk row has tenant_id and kb_version",
-    "Entailment check passes for every FAQ answer",
-    "Cross-tenant retrieval test returns zero foreign rows"
+    "FAQ payloads validate against the vendored GHL schema",
+    "Every FAQ carries a source",
+    "KB count per location stays within the documented limit (15, per OpenAPI summary)"
   ],
   "security_privacy": {
     "data_classes": [
       "Business information"
     ],
     "controls": [
-      "RLS + tenant filter in the query function, not in the caller",
-      "Immutable versions; rollback by pointer"
+      "Isolation is the GHL sub-account boundary; tokens are location-scoped",
+      "Crawled content is untrusted and may contain injection; KB answers are scored by S12 injection scenarios"
     ]
   },
   "failure_modes": [
@@ -123,29 +117,24 @@
       "deterministic",
       "scenario"
     ],
-    "dataset": "evals/s03/",
+    "dataset": "skills/AIW-S05-voice-ai-engineering/fixtures + S12 KB scenarios",
     "metrics": [
       {
-        "name": "cross_tenant_rows",
-        "threshold": "= 0"
-      },
-      {
-        "name": "faq_entailment",
+        "name": "faq_payload_conformance",
         "threshold": "= 100%"
       },
       {
-        "name": "retrieval_hit_at_3",
-        "threshold": "≥ 90%"
+        "name": "unknown_question_invention",
+        "threshold": "= 0"
       }
     ]
   },
   "acceptance_criteria": [
-    "AC-S03-01: Cross-tenant retrieval returns zero rows [test: isolation]",
-    "AC-S03-02: KB versions are immutable [test: immutability]",
-    "AC-S03-03: Hit@3 ≥ 90% on gold questions [eval: s03-retrieval]"
+    "AC-S03-01: FAQ ops conform to GHL's published schema [test: compile-receptionist.test.mjs]",
+    "AC-S03-02: Unknown questions are never answered with invented facts [eval: s12 unknown-question]"
   ],
   "versioning": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "proposed",
     "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
   }

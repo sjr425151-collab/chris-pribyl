@@ -1,0 +1,144 @@
+{
+  "id": "AIW-S09",
+  "name": "GHL workflow engineering",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Author, name, version and verify the GHL workflows the workforce depends on (escalation, consent revocation, post-call, follow-up sequences, entitlement gating). Workflows are built in the master sub-account UI and shipped only through snapshots, because the GHL API cannot create or edit workflows.",
+  "activation": {
+    "triggers": [
+      "New or changed workflow definition",
+      "Provisioning run",
+      "Sequence enrollment"
+    ],
+    "non_triggers": [
+      "Ad-hoc one-off messages (go through the gateway directly)",
+      "Workflows inside Spotlight's own GHL location"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "workflow_definition",
+      "type": "versioned definition",
+      "source": "repo",
+      "trust": "trusted"
+    },
+    {
+      "name": "enrollment_event",
+      "type": "domain event",
+      "source": "agents",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "workflow_run",
+      "type": "run record with step states",
+      "source": "engine",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Build or change the workflow in the master sub-account, following the AIW naming convention 'AIW-<AREA> <Name>'",
+      "mode": "human"
+    },
+    {
+      "step": "Gate every workforce workflow on the entitlement custom value/tag so it is dormant in trial",
+      "mode": "human",
+      "checkpoint": "gate present"
+    },
+    {
+      "step": "Refresh the master snapshot; record the version",
+      "mode": "human"
+    },
+    {
+      "step": "Verify presence and status per tenant via GET /workflows",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "GHL API: workflows READ-ONLY (Location token via /oauth/locationToken; scopes per evidence/ghl/api/coverage.md)",
+      "GHL UI in the master sub-account (human)"
+    ],
+    "prohibited_actions": [
+      "Editing workflows in live tenant sub-accounts outside a snapshot release",
+      "SMS steps without consent checks",
+      "Workflow steps that remove contacts from live waits during a refresh without review"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Every snapshot refresh that changes live workflows"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13",
+      "AIW-S20"
+    ],
+    "prerequisites": [
+      "Master build sub-account",
+      "Snapshot release process (AIW-S21 runbook)"
+    ]
+  },
+  "validation": [
+    "Workflow registry (snapshot manifest) matches GET /workflows for each tenant",
+    "Every messaging step checks DND/consent",
+    "Every workforce workflow starts with the entitlement gate"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Contact PII",
+      "Consent records"
+    ],
+    "controls": [
+      "All side effects go through the action gateway (ADR-008)",
+      "STOP/opt-out halts all enrollments for that contact across agents"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Step stuck",
+      "detection": "Timeout",
+      "recovery": "Compensate; work item"
+    },
+    {
+      "mode": "Duplicate execution",
+      "detection": "Idempotency key conflict",
+      "recovery": "Gateway rejects; no-op"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0.05,
+    "human_minutes": 0,
+    "on_exceed": "fail"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s09/",
+    "metrics": [
+      {
+        "name": "messages_without_consent",
+        "threshold": "= 0"
+      },
+      {
+        "name": "duplicate_side_effects",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S09-01: Definitions missing a consent purpose fail validation [test: lint]",
+    "AC-S09-02: STOP halts all sequences within one step [test: opt-out]"
+  ],
+  "versioning": {
+    "version": "0.2.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

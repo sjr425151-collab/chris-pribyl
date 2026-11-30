@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIW business profile (GHL-first tenant configuration input)",
+  "description": "The single per-tenant input from which AIW compiles GHL configuration (ADR-005, revised by ADR-011). Values are owner-approved facts. No secrets: GHL IDs are references, and tokens live in the secret store.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_version", "business", "phones", "hours", "services", "faqs", "escalation", "policies", "approvals"],
+  "properties": {
+    "profile_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "business": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "timezone", "industry", "city", "state", "website"],
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "timezone": { "type": "string", "pattern": "^[A-Za-z]+/[A-Za-z_]+(/[A-Za-z_]+)?$" },
+        "industry": { "enum": ["home-services", "professional-services", "personal-care", "auto-services", "marketing-agency", "other-eligible"] },
+        "city": { "type": "string" },
+        "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "website": { "type": "string", "pattern": "^https://" },
+        "service_area": { "type": "string" },
+        "short_description": { "type": "string", "minLength": 10 }
+      }
+    },
+    "phones": {
+      "type": "object", "additionalProperties": false,
+      "required": ["business_line", "owner_mobile"],
+      "properties": {
+        "business_line": { "type": "string", "pattern": "^\\+1[0-9]{10}$" },
+        "owner_mobile": { "type": "string", "pattern": "^\\+1[0-9]{10}$" },
+        "transfer_line": { "type": "string", "pattern": "^\\+1[0-9]{10}$" }
+      }
+    },
+    "hours": {
+      "type": "object", "additionalProperties": false,
+      "required": ["weekly"],
+      "properties": {
+        "weekly": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["day", "open", "close"],
+            "properties": {
+              "day": { "enum": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] },
+              "open": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+              "close": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }
+            }
+          }
+        },
+        "agent_answers": { "enum": ["always", "after_hours_only"] }
+      }
+    },
+    "services": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "approved_price_statement": { "type": ["string", "null"], "description": "Owner-approved wording, or null = never quote a price" }
+        }
+      }
+    },
+    "faqs": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["question", "answer", "source"],
+        "properties": { "question": { "type": "string" }, "answer": { "type": "string" }, "source": { "type": "string" } }
+      }
+    },
+    "escalation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["urgent_transfer", "notify_emails"],
+      "properties": {
+        "urgent_transfer": { "type": "boolean" },
+        "notify_emails": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" } },
+        "emergency_guidance": { "enum": ["call_911", "call_911_or_utility"] }
+      }
+    },
+    "booking": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "days_ahead": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "slots_per_day": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "hours_between_slots": { "type": "integer", "minimum": 1, "maximum": 8 }
+      }
+    },
+    "policies": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recording", "max_call_seconds"],
+      "properties": {
+        "recording": { "enum": ["off", "on_with_disclosure"] },
+        "max_call_seconds": { "type": "integer", "minimum": 180, "maximum": 900 }
+      }
+    },
+    "approvals": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["by", "at"], "properties": { "by": { "type": "string" }, "at": { "type": "string" } } }
+    }
+  }
+}

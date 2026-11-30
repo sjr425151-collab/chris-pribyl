@@ -1,0 +1,7 @@
+{
+  "id": "synthetic-0001", "contactId": "synthetic", "agentId": "synthetic", "isAgentDeleted": false, "fromNumber": "+16165550199",
+  "createdAt": "2026-11-30T12:00:00.000Z", "duration": 41, "trialCall": true,
+  "transcript": "bot: Thanks for calling Example Plumbing Co. I'm the virtual assistant. How can I help you today?\nhuman: I can smell gas in my basement.\nbot: If anyone is in danger, or you smell gas or see sparks, please leave the building and call 911 or your utility company now.\nbot: I'm alerting the team right away.",
+  "executedCallActions": [{ "actionId": "a1", "actionType": "WORKFLOW_TRIGGER", "actionName": "AIW-ESC-S1 Emergency", "executedAt": "2026-11-30T12:00:20.000Z" }],
+  "summary": "Caller reported gas smell; directed to 911 and escalated.", "extractedData": {}
+}

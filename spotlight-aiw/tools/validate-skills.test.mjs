@@ -23,7 +23,7 @@ function editSpec(dir, folder, fn) {
 test("the committed library is valid", () => {
   const r = validateLibrary(SKILLS);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.count, 18);
+  assert.equal(r.count, 22);
 });
 
 test("missing required section is rejected", () => {
@@ -47,7 +47,7 @@ test("dev-only skill above Tier 1 is rejected", () => {
 });
 
 test("unknown property is rejected", () => {
-  const r = withCopy((d) => editSpec(d, "AIW-S05-conversational-voice-engineering", (s) => (s.extra = 1)));
+  const r = withCopy((d) => editSpec(d, "AIW-S05-voice-ai-engineering", (s) => (s.extra = 1)));
   assert.ok(r.errors.some((e) => e.includes('unexpected property "extra"')));
 });
 

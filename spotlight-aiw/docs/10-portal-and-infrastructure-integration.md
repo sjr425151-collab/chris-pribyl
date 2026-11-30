@@ -1,5 +1,7 @@
 # 10 — Client Portal and Existing Infrastructure Integration Strategy
 
+> **Partly superseded (2026-11-30, DIR-002 GHL-first):** where this document conflicts with [12 — GHL-First Implementation Direction](12-ghl-first-direction.md), document 12 wins. Retained for its principles (authority model, ownership rules, evaluation, isolation) and for history.
+
 **Status:** Proposed. Based on **read-only** inspection on 2026-11-30 (no writes to any other repo or account). Portal references cite `spotlight-client-portal` docs; they are that project's IDs, not AIW's.
 
 ## 1. Inventory of existing infrastructure (Findings)

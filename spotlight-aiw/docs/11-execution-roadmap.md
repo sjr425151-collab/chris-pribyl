@@ -1,5 +1,7 @@
 # 11 — Prioritized Execution Roadmap
 
+> **Partly superseded (2026-11-30, DIR-002 GHL-first):** where this document conflicts with [12 — GHL-First Implementation Direction](12-ghl-first-direction.md), document 12 wins. Retained for its principles (authority model, ownership rules, evaluation, isolation) and for history.
+
 **Status:** Proposed. Durations are planning estimates (E) for AI-agent-led engineering with Founder review, not commitments. Every step needs its authorization ([02 §5](02-lifecycle-and-phase-gates.md#5-phase-specific-authorization-needs-summary)).
 
 ## Now (G0 exit) — Founder actions, no engineering spend

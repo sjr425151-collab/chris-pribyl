@@ -1,5 +1,7 @@
 # 06 — Provider Research and Evaluation Methodology
 
+> **Partly superseded (2026-11-30, DIR-002 GHL-first):** where this document conflicts with [12 — GHL-First Implementation Direction](12-ghl-first-direction.md), document 12 wins. Retained for its principles (authority model, ownership rules, evaluation, isolation) and for history.
+
 **Status:** Methodology Proposed. Preliminary evidence collected 2026-11-30 is **not Verified** (see §4). No provider is selected. Raw research notes: [evidence/2026-11-30-provider-research.md](../evidence/2026-11-30-provider-research.md).
 
 ## 1. Principles

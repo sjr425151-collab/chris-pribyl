@@ -1,5 +1,7 @@
 # 07 — Preliminary Unit Economics and Cost-Validation Framework
 
+> **Figures superseded (2026-11-30, DIR-002):** §2 shows the pre-GHL model. The current figures use V-grade GHL prices and are in [12 §3](12-ghl-first-direction.md#3-ai-subscription-and-usage-cost-analysis); regenerate with `npm run economics`. The framework in §1 and §4 still applies.
+
 **Status:** Preliminary model, **Estimates (E) from unverified inputs (S/U)**. Nothing here is demonstrated performance. Model: `tools/unit-economics.mjs` + `tools/unit-economics.assumptions.json` (re-run: `node tools/unit-economics.mjs`; tests: `node --test tools/*.test.mjs`).
 
 ## 1. Cost model structure
