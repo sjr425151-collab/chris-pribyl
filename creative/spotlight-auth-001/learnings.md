@@ -14,3 +14,4 @@
 | L-010 | 2026-11-30 | A prompt with "lamp casts a light cone" drifted to a black background with glow (F02); naming "no dark background, no glow" fixed it on retry 1 | ledger F02 | prompt-weakness finding |
 | L-011 | 2026-11-30 | Deterministic calendar module: exact counts/timing, 0 credits, ~20 s render | `motion/calendar_fill.py` | supports hybrid motion plan |
 | L-012 | 2026-11-30 | MiniMax H3 at duration=4: 8/8 jobs failed (uncharged); duration=5 succeeds. Test one job before batching a new setting | ledger SHOT-* | playbook F-006 |
+| L-013 | 2026-11-30 | MiniMax H3 same-start/end shots: 7/7 temporally stable, but 3/7 had mid-clip flaws (glow, fading UI); trimming to clean ranges salvaged all | ledger SHOT-*-r1 | generate 5 s, plan to use ~2 s |

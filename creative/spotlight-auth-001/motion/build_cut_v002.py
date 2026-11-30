@@ -15,9 +15,9 @@ def conform(src,out,start,dur,speed=1.0):
     vf=(f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
         f"colorchannelmixer=rr={g[0]:.4f}:gg={g[1]:.4f}:bb={g[2]:.4f},setpts=PTS/{speed},fps={FPS}")
     run(["-ss",str(start),"-t",str(dur*speed),"-i",src,"-an","-vf",vf,"-c:v","libx264","-pix_fmt","yuv420p","-crf","17",out])
-PLAN=[("SHOT_F01",0.3,1.7,1),("BENCH_S1_seedance_2_5",0.35,3.7,1),("SHOT_F04",0.4,1.7,1),("SHOT_F05",0.3,2.1,1),
+PLAN=[("SHOT_F01",3.5,1.5,1),("BENCH_S1_seedance_2_5",0.35,3.7,1),("SHOT_F04",0.4,1.7,1),("SHOT_F05",0.3,2.1,1),
       ("SHOT_F06",0.4,1.8,1),("BENCH_S2_minimax_h3",0.5,2.3,1),("SHOT_F08",0.4,1.8,1),("SHOT_F09",0.4,1.6,1),
-      ("../../motion/calendar_fill",0.15,3.1,1.25),("SHOT_F10",0.3,2.4,1),("SHOT_F11",0.2,3.6,1)]
+      ("../../motion/calendar_fill",0.15,3.1,1.25),("SHOT_F10",0.3,2.3,1),("SHOT_F11b",0.0,3.6,1)]
 skip=set(sys.argv[1:])   # shot names to fall back to a held still
 parts=[]
 for i,(n,st,du,sp) in enumerate(PLAN):
