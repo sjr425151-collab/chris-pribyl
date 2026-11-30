@@ -84,7 +84,7 @@
    "EV-018",
    "EV-027"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
@@ -167,7 +167,7 @@
    "EV-018",
    "EV-027"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
@@ -257,7 +257,7 @@
    "EV-018",
    "EV-027"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
@@ -340,7 +340,7 @@
    "EV-018",
    "EV-027"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
@@ -424,7 +424,7 @@
    "EV-018",
    "EV-027"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [

@@ -1,6 +1,11 @@
 {
   "campaign_id": "SLM-AUTH-001",
-  "client": {"name": "Spotlight Marketing LLC", "industry": "Digital marketing and website services for local businesses", "locale": "en-US", "website": ""},
+  "client": {
+    "name": "Spotlight Marketing LLC",
+    "industry": "Digital marketing and website services for local businesses",
+    "locale": "en-US",
+    "website": ""
+  },
   "brand": {
     "approved_assets": [],
     "logo_status": "placeholder_only",
@@ -18,44 +23,180 @@
       "Website Care & Maintenance subscription (SLM-CPS-003)"
     ],
     "verified_capabilities": [
-      {"id": "website_build", "evidence": "SLM-CPS-001 v0.2.0 Owner-approved commercial reference (2026-11-25): responsive websites in five packages"},
-      {"id": "lead_capture_forms", "evidence": "SLM-CPS-001 v0.2.0: 1-5 contact forms per package; SLM-CPS-002 ESS-N017"},
-      {"id": "click_to_call", "evidence": "SLM-CPS-002 ESS-N019 (publication candidate, UNAPPROVED contract text)"},
-      {"id": "form_notifications", "evidence": "SLM-CPS-002 ESS-N019: notifications and spam protection"},
-      {"id": "limited_integrations", "evidence": "SLM-CPS-001 v0.2.0: 0-5 integrations by package"},
-      {"id": "website_maintenance", "evidence": "SLM-CPS-001 v0.2.0: $99/month Website Care & Maintenance"}
+      {
+        "id": "website_build",
+        "evidence": "SLM-CPS-001 v0.2.0 Owner-approved commercial reference (2026-11-25): responsive websites in five packages"
+      },
+      {
+        "id": "lead_capture_forms",
+        "evidence": "SLM-CPS-001 v0.2.0: 1-5 contact forms per package; SLM-CPS-002 ESS-N017"
+      },
+      {
+        "id": "click_to_call",
+        "evidence": "SLM-CPS-002 ESS-N019 (publication candidate, UNAPPROVED contract text)"
+      },
+      {
+        "id": "form_notifications",
+        "evidence": "SLM-CPS-002 ESS-N019: notifications and spam protection"
+      },
+      {
+        "id": "limited_integrations",
+        "evidence": "SLM-CPS-001 v0.2.0: 0-5 integrations by package"
+      },
+      {
+        "id": "website_maintenance",
+        "evidence": "SLM-CPS-001 v0.2.0: $99/month Website Care & Maintenance"
+      },
+      {
+        "id": "ai_call_answering",
+        "evidence": "Founder attestation in session, 2026-11-29 (service documentation pending; add to Drive before publication)"
+      },
+      {
+        "id": "ai_lead_qualification",
+        "evidence": "Founder attestation in session, 2026-11-29 (service documentation pending; add to Drive before publication)"
+      },
+      {
+        "id": "automated_scheduling",
+        "evidence": "Founder attestation in session, 2026-11-29 (service documentation pending; add to Drive before publication)"
+      }
     ],
     "unverified_capabilities": [
-      {"id": "ai_marketing_distribution", "note": "AI-initiated marketing/ad campaign distribution: no service document found"},
-      {"id": "ai_call_answering", "note": "AI phone reception/answering: no service document found"},
-      {"id": "ai_multi_conversation", "note": "Simultaneous AI conversation handling: no service document found"},
-      {"id": "ai_lead_qualification", "note": "AI qualification of inquiries: no service document found"},
-      {"id": "automated_scheduling", "note": "Automated appointment booking into a calendar: no service document found"},
-      {"id": "unified_inbox", "note": "Centralizing calls and web inquiries in one system: no service document found"}
+      {
+        "id": "ai_marketing_distribution",
+        "note": "AI-initiated marketing/ad campaign distribution: no service document found"
+      },
+      {
+        "id": "ai_multi_conversation",
+        "note": "Simultaneous AI conversation handling: no service document found"
+      },
+      {
+        "id": "unified_inbox",
+        "note": "Centralizing calls and web inquiries in one system: no service document found"
+      }
     ],
     "verified_claims": [],
-    "primary_action": {"label": "Book a consultation (proposed)", "status": "unverified"},
-    "follow_up_process": {"description": "Not documented", "status": "unverified"}
+    "primary_action": {
+      "label": "Submit your info and schedule a call",
+      "status": "verified"
+    },
+    "follow_up_process": {
+      "description": "Prospect submits contact info, then schedules a call with Spotlight (Founder instruction, 2026-11-29). Booking tool and call content not yet specified.",
+      "status": "verified"
+    }
   },
   "audience": {
-    "segments": ["Owners and decision-makers of local service businesses who rely on inbound calls and web inquiries"],
-    "problems": [
-      {"id": "P1", "text": "Calls and inquiries go unanswered while the owner is busy doing the work"},
-      {"id": "P2", "text": "Marketing produces activity but not booked appointments"},
-      {"id": "P3", "text": "Inquiries arrive in scattered places (phone, website, voicemail) and fall through the cracks"},
-      {"id": "P4", "text": "Too much admin time spent answering, sorting and scheduling"},
-      {"id": "P5", "text": "Slow responses let prospects go elsewhere"},
-      {"id": "P6", "text": "Unclear which marketing actually turns into customers"}
+    "segments": [
+      "Owners and decision-makers of local service businesses who rely on inbound calls and web inquiries"
     ],
-    "desired_outcomes": ["More qualified appointments", "Faster, consistent responses", "Less admin work", "An organized pipeline"],
-    "objections": ["AI will sound robotic or upset customers", "Too complicated to set up", "I tried marketing before and it did not work", "Too expensive for a small business", "I will lose control of my customer conversations"]
+    "problems": [
+      {
+        "id": "P1",
+        "text": "Calls and inquiries go unanswered while the owner is busy doing the work"
+      },
+      {
+        "id": "P2",
+        "text": "Marketing produces activity but not booked appointments"
+      },
+      {
+        "id": "P3",
+        "text": "Inquiries arrive in scattered places (phone, website, voicemail) and fall through the cracks"
+      },
+      {
+        "id": "P4",
+        "text": "Too much admin time spent answering, sorting and scheduling"
+      },
+      {
+        "id": "P5",
+        "text": "Slow responses let prospects go elsewhere"
+      },
+      {
+        "id": "P6",
+        "text": "Unclear which marketing actually turns into customers"
+      }
+    ],
+    "desired_outcomes": [
+      "More qualified appointments",
+      "Faster, consistent responses",
+      "Less admin work",
+      "An organized pipeline"
+    ],
+    "objections": [
+      "AI will sound robotic or upset customers",
+      "Too complicated to set up",
+      "I tried marketing before and it did not work",
+      "Too expensive for a small business",
+      "I will lose control of my customer conversations"
+    ]
   },
-  "objectives": {"primary": "Qualified consultations booked by local business owners", "kpis": ["cost per qualified lead", "cost per qualified appointment", "appointment attendance rate"]},
-  "platforms": [{"name": "Meta", "placements": ["instagram_reels", "facebook_reels", "stories", "feed"]}],
-  "production": {"tools": ["higgsfield", "ffmpeg", "deterministic_svg_animation"], "aspect_ratios": ["9:16", "4:5", "1:1"], "style_version": "SV-SPOT-0.1", "frame_rate": 30},
+  "objectives": {
+    "primary": "Qualified consultations booked by local business owners",
+    "kpis": [
+      "cost per qualified lead",
+      "cost per qualified appointment",
+      "appointment attendance rate"
+    ]
+  },
+  "platforms": [
+    {
+      "name": "Meta",
+      "placements": [
+        "instagram_reels",
+        "facebook_reels",
+        "stories",
+        "feed"
+      ]
+    }
+  ],
+  "production": {
+    "tools": [
+      "higgsfield",
+      "ffmpeg",
+      "deterministic_svg_animation"
+    ],
+    "aspect_ratios": [
+      "9:16",
+      "4:5",
+      "1:1"
+    ],
+    "style_version": "SV-SPOT-A-0.2",
+    "frame_rate": 30,
+    "selected_direction": "A Flat 2D (Founder approval 2026-11-29)"
+  },
   "compliance": {
-    "requirements": ["Only verified capabilities in publishable modules", "Do not imply every inquiry becomes a qualified lead or appointment", "Meta policies: unrealistic outcomes, personal attributes"],
-    "prohibited": ["fabricated testimonials", "invented statistics", "guarantees", "false urgency or scarcity", "performance promises"]
+    "requirements": [
+      "Only verified capabilities in publishable modules",
+      "Do not imply every inquiry becomes a qualified lead or appointment",
+      "Meta policies: unrealistic outcomes, personal attributes"
+    ],
+    "prohibited": [
+      "fabricated testimonials",
+      "invented statistics",
+      "guarantees",
+      "false urgency or scarcity",
+      "performance promises"
+    ]
   },
-  "authorization": {"reference": "AUTH-001 + Supplemental Directives 01-02", "phases": ["00", "01", "02"], "max_credits": 120, "allow_motion": false, "allow_publication": false, "allow_spend_outside_budget": false}
+  "authorization": {
+    "reference": "AUTH-001 + Directives 01-02; Founder approval of Phase 03, 2026-11-29",
+    "phases": [
+      "00",
+      "01",
+      "02",
+      "03"
+    ],
+    "max_credits": 294,
+    "allow_motion": true,
+    "allow_publication": false,
+    "allow_spend_outside_budget": false,
+    "phase_caps": {
+      "00-02": {
+        "cap": 120,
+        "spent": 44
+      },
+      "03": {
+        "cap": 250,
+        "spent": 0
+      }
+    }
+  }
 }

@@ -9,3 +9,7 @@
 | L-005 | 2026-11-29 | Reference-sheet conditioning held character identity across all 12 scene frames in A/B/C | visual review | campaign finding |
 | L-006 | 2026-11-29 | Generated frames are 1520×2688 (≈0.5% wider than 9:16): crop in finishing | file probe | process note |
 | L-007 | 2026-11-29 | New project skills are not discoverable until a new session starts | `evidence-of-skill/discovery-2026-11-29.md` | process note |
+| L-008 | 2026-11-30 | Explicit "all elements between 14% and 62% of height; bottom 38% plain" kept 10/11 frames Reels-safe (Phase 02: 8/12 with an 18-20% margin) | `qa/scores_phase03.json` | supports proposed P-001 |
+| L-009 | 2026-11-30 | Multi-reference conditioning (turnaround + cast + prop kit) held 8 recurring identities across 11 frames | visual review | campaign finding |
+| L-010 | 2026-11-30 | A prompt with "lamp casts a light cone" drifted to a black background with glow (F02); naming "no dark background, no glow" fixed it on retry 1 | ledger F02 | prompt-weakness finding |
+| L-011 | 2026-11-30 | Deterministic calendar module: exact counts/timing, 0 credits, ~20 s render | `motion/calendar_fill.py` | supports hybrid motion plan |

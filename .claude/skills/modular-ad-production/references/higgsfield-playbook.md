@@ -23,6 +23,11 @@ Verified in this account via MCP on 2026-11-29 (plan: ultra). Re-verify with
   "no legs", and a product-like silhouette.
 - F-003: prompts must say "no text, letters, numbers, logos"; composite all type in post.
 
+- F-004 (2026-11-30): light/lamp wording ("casts a light cone") can flip a flat light-paper style
+  to a dark glowing scene; add "no dark background, no glow, no light rays" whenever light is mentioned.
+- F-005: quoted 5 s 9:16 video costs on this account: MiniMax H3 2K = 10, Seedance 2.5 480p draft = 15,
+  720p = 35, 1080p = 80 credits.
+
 ## Rules
 - Estimate, then batch independent frames (≤12 per batch); wait with `jobs_wait`.
 - Pass the canonical sheet job id as `image_references` for every scene frame.

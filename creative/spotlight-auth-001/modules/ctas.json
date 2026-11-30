@@ -1,17 +1,17 @@
 [
  {
   "id": "CTA-001",
-  "title": "Book a consultation (direct)",
+  "title": "Submit info & schedule a call (direct)",
   "format": "demonstration",
   "awareness_range": [
    3,
    5
   ],
-  "action": "Book a consultation. [PENDING FOUNDER: confirm primary action; brief lists 'Book a consultation (proposed)' as unverified]",
+  "action": "Submit your info and schedule a call.",
   "why": "Talk through a responsive website with contact forms, click-to-call and form notifications for your business (verified website capabilities).",
-  "when": "[PENDING FOUNDER: no documented deadline or capacity limit; no urgency stated]",
-  "ease": "[PENDING FOUNDER: number of steps/fields in the booking flow]",
-  "next": "[PENDING FOUNDER: follow-up process]",
+  "when": "Whenever suits you: pick a call time in the scheduler. (No deadline or limited availability is claimed.)",
+  "ease": "Fill in a short contact form, then choose a call time. [PENDING: confirm field count against the live form]",
+  "next": "You speak with Spotlight at the time you scheduled.",
   "angle": "For viewers who already understand the system; tap on button shape, consultation card appears.",
   "type": "cta",
   "entry_states": [
@@ -19,34 +19,35 @@
   ],
   "capabilities_depicted": [],
   "claims": [
-   "Primary action and follow-up process are unverified in the brief: CTA is concept_only and must not be published until the Founder confirms the bracketed fields.",
+   "Action and follow-up confirmed by Founder 2026-11-29.",
    "No urgency, guarantee or outcome is stated."
   ],
   "evidence": [
    "EV-033",
    "EV-034"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "duration_s": 3.5,
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
-   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "2026-11-29: action/when/next filled from Founder instruction ('Prospect should submit their info and schedule call')."
   ]
  },
  {
   "id": "CTA-002",
-  "title": "Book a consultation (start with where inquiries go)",
+  "title": "Submit info & schedule a call (start with where inquiries go)",
   "format": "educational",
   "awareness_range": [
    1,
    3
   ],
-  "action": "Book a consultation to look at where your calls and inquiries go today. [PENDING FOUNDER: confirm primary action; brief lists 'Book a consultation (proposed)' as unverified]",
+  "action": "Submit your info and schedule a call.",
   "why": "Understand how a website with lead-capture forms and form notifications could connect your marketing to your inbox (verified capabilities); AI components to be discussed as proposals only.",
-  "when": "[PENDING FOUNDER: no documented deadline or capacity limit; no urgency stated]",
-  "ease": "[PENDING FOUNDER: number of steps/fields in the booking flow]",
-  "next": "[PENDING FOUNDER: follow-up process]",
+  "when": "Whenever suits you: pick a call time in the scheduler. (No deadline or limited availability is claimed.)",
+  "ease": "Fill in a short contact form, then choose a call time. [PENDING: confirm field count against the live form]",
+  "next": "You speak with Spotlight at the time you scheduled.",
   "angle": "Low-pressure framing for earlier awareness; visual of a single question card becoming a consultation card.",
   "type": "cta",
   "entry_states": [
@@ -54,34 +55,35 @@
   ],
   "capabilities_depicted": [],
   "claims": [
-   "Primary action and follow-up process are unverified in the brief: CTA is concept_only and must not be published until the Founder confirms the bracketed fields.",
+   "Action and follow-up confirmed by Founder 2026-11-29.",
    "No urgency, guarantee or outcome is stated."
   ],
   "evidence": [
    "EV-033",
    "EV-034"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "duration_s": 3.5,
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
-   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "2026-11-29: action/when/next filled from Founder instruction ('Prospect should submit their info and schedule call')."
   ]
  },
  {
   "id": "CTA-003",
-  "title": "Book a consultation (answer your concerns)",
+  "title": "Submit info & schedule a call (answer your concerns)",
   "format": "faceless",
   "awareness_range": [
    2,
    5
   ],
-  "action": "Book a consultation and bring your questions about setup, cost and control. [PENDING FOUNDER: confirm primary action; brief lists 'Book a consultation (proposed)' as unverified]",
+  "action": "Submit your info and schedule a call.",
   "why": "Get your objections answered about how a website, forms and limited integrations (verified) would fit your business.",
-  "when": "[PENDING FOUNDER: no documented deadline or capacity limit; no urgency stated]",
-  "ease": "[PENDING FOUNDER: number of steps/fields in the booking flow]",
-  "next": "[PENDING FOUNDER: follow-up process] [PENDING FOUNDER: whether the consultation is free or non-binding; do not state until confirmed]",
+  "when": "Whenever suits you: pick a call time in the scheduler. (No deadline or limited availability is claimed.)",
+  "ease": "Fill in a short contact form, then choose a call time. [PENDING: confirm field count against the live form]",
+  "next": "You speak with Spotlight at the time you scheduled.",
   "angle": "Objection-aware close; visual of a tangled thread straightening into a single consultation card.",
   "type": "cta",
   "entry_states": [
@@ -89,19 +91,20 @@
   ],
   "capabilities_depicted": [],
   "claims": [
-   "Primary action and follow-up process are unverified in the brief: CTA is concept_only and must not be published until the Founder confirms the bracketed fields.",
+   "Action and follow-up confirmed by Founder 2026-11-29.",
    "No urgency, guarantee or outcome is stated."
   ],
   "evidence": [
    "EV-033",
    "EV-034"
   ],
-  "style_version": "SV-SPOT-0.1",
+  "style_version": "SV-SPOT-A-0.2",
   "duration_s": 3.5,
   "aspect_ratio": "9:16",
   "status": "draft",
   "revision_history": [
-   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository."
+   "2026-11-29: draft authored (step 2); evidence pending link to evidence repository.",
+   "2026-11-29: action/when/next filled from Founder instruction ('Prospect should submit their info and schedule call')."
   ]
  }
 ]

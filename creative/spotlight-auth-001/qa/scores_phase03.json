@@ -1,0 +1,192 @@
+[
+  {
+    "asset_id": "P03 flagship master frames F01-F11",
+    "stage": "master_frame",
+    "reviewer": "claude (AI reviewer)",
+    "verdict": "REVISE",
+    "threshold": 95,
+    "production": {
+      "score": 81.5,
+      "raw_points": 53.0,
+      "assessable_points": 65.0,
+      "partial": true,
+      "not_assessable": [
+        "animation",
+        "audio",
+        "editing",
+        "accessibility"
+      ],
+      "gaps": [
+        {
+          "criterion": "brand",
+          "lost_points": 4.0,
+          "note": "provisional palette; no approved Spotlight mark or palette yet"
+        },
+        {
+          "criterion": "compliance",
+          "lost_points": 4.0,
+          "note": "F02/F03 imply AI-run marketing; F07 shows 3 simultaneous AI conversations: both unconfirmed"
+        },
+        {
+          "criterion": "technical",
+          "lost_points": 2.0,
+          "note": "Reels-safe band respected in 10/11; minor edge crossings F05/F10/F11; aspect ~0.5% off 9:16 (crop in finishing)"
+        },
+        {
+          "criterion": "continuity",
+          "lost_points": 2.0,
+          "note": "screen direction consistent F05->F08 and F06->F07; F02 v2 lamp stalk passes through flyer"
+        }
+      ]
+    },
+    "strategic": {
+      "score": 83.0,
+      "raw_points": 83.0,
+      "assessable_points": 100.0,
+      "partial": false,
+      "not_assessable": [],
+      "gaps": [
+        {
+          "criterion": "cta",
+          "lost_points": 4.0,
+          "note": "structure correct; composited copy and logo not yet applied"
+        },
+        {
+          "criterion": "hook",
+          "lost_points": 3.0,
+          "note": "F01 single focal flyer; split-into-copies reads at small size, curiosity moderate"
+        },
+        {
+          "criterion": "relevance",
+          "lost_points": 2.0,
+          "note": "local service business, real prospects, owner at work"
+        },
+        {
+          "criterion": "awareness",
+          "lost_points": 2.0,
+          "note": "fits unaware-to-solution-aware flagship"
+        },
+        {
+          "criterion": "retention",
+          "lost_points": 2.0,
+          "note": "each beat changes state; F10 is dense"
+        },
+        {
+          "criterion": "persuasion",
+          "lost_points": 2.0,
+          "note": "owner relief and honest follow-up tray; no fabricated proof"
+        },
+        {
+          "criterion": "offer",
+          "lost_points": 1.0,
+          "note": "F11 shows form + time picker = submit info & schedule a call"
+        },
+        {
+          "criterion": "evidence",
+          "lost_points": 1.0,
+          "note": "mechanisms linked to evidence; not yet tested in market"
+        }
+      ]
+    },
+    "critical_failures": [],
+    "defects": [
+      {
+        "code": "F02",
+        "severity": "minor",
+        "note": "F02 v2 lamp/flyer overlap"
+      },
+      {
+        "code": "F01",
+        "severity": "minor",
+        "note": "safe-line touches F05/F10/F11"
+      },
+      {
+        "code": "F12",
+        "severity": "release_blocker",
+        "note": "ai_marketing_distribution, ai_multi_conversation unconfirmed"
+      },
+      {
+        "code": "F08",
+        "severity": "release_blocker",
+        "note": "no approved logo"
+      }
+    ],
+    "disclaimer": "Internal production acceptance only; not a prediction of ad performance."
+  },
+  {
+    "asset_id": "MOTION calendar_fill.mp4 (deterministic)",
+    "stage": "motion_module",
+    "reviewer": "claude (AI reviewer)",
+    "verdict": "REVISE",
+    "threshold": 95,
+    "production": {
+      "score": 88.8,
+      "raw_points": 71.0,
+      "assessable_points": 80.0,
+      "partial": true,
+      "not_assessable": [
+        "audio",
+        "editing",
+        "accessibility"
+      ],
+      "gaps": [
+        {
+          "criterion": "brand",
+          "lost_points": 4.0,
+          "note": "provisional palette"
+        },
+        {
+          "criterion": "animation",
+          "lost_points": 3.0,
+          "note": "smooth eased arcs, <=5% overshoot on landing; card turns amber via a quick colour switch near the slot (could be a scale-morph)"
+        },
+        {
+          "criterion": "continuity",
+          "lost_points": 2.0,
+          "note": "entry point assumes Relay at lower left (matches F09); not yet cut against a generated segment"
+        }
+      ]
+    },
+    "strategic": {
+      "score": 80.0,
+      "raw_points": 24.0,
+      "assessable_points": 30.0,
+      "partial": true,
+      "not_assessable": [
+        "relevance",
+        "hook",
+        "awareness",
+        "retention",
+        "persuasion",
+        "offer",
+        "cta"
+      ],
+      "gaps": [
+        {
+          "criterion": "value",
+          "lost_points": 3.0,
+          "note": "organized, filling week is legible as value"
+        },
+        {
+          "criterion": "narrative",
+          "lost_points": 2.0,
+          "note": "clear cause-effect within the beat"
+        },
+        {
+          "criterion": "evidence",
+          "lost_points": 1.0,
+          "note": "processing fluency (EV-015): simple, predictable motion"
+        }
+      ]
+    },
+    "critical_failures": [],
+    "defects": [
+      {
+        "code": "F02",
+        "severity": "minor",
+        "note": "colour-switch transform"
+      }
+    ],
+    "disclaimer": "Internal production acceptance only; not a prediction of ad performance."
+  }
+]
