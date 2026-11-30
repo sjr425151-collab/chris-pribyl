@@ -17,8 +17,9 @@ Format: context, decision, alternatives, consequences, status. Records are never
 | ADR-011 | GHL-first platform (DIR-002); supersedes parts of ADR-002/003/004/006/008/009 | **Approved** (DIR-002, confirmed DIR-003) | 2026-11-30 |
 | ADR-012 | Dormant-workforce snapshot + entitlement gate instead of loading an expansion snapshot into live tenants | **Approved in principle** (DIR-003); must be demonstrated live | 2026-11-30 |
 | ADR-013 | Offline validation of every GHL payload against vendored OpenAPI specs | **Approved** (DIR-003) | 2026-11-30 |
-| ADR-014 | Billing via GHL Payments + AIW authorization record, not native SaaS mode | Proposed (FD-032) | 2026-11-30 |
-| ADR-015 | EverStaff Ops Monitor: the one lightweight external control component | Proposed (FD-033) | 2026-11-30 |
+| ADR-014 | Billing via GHL Payments + AIW authorization record, not native SaaS mode | **Approved, subject to live verification** (DIR-004) | 2026-11-30 |
+| ADR-015 | EverStaff Ops Monitor: the one lightweight external control component | **Approved with nine requirements** (DIR-004) | 2026-11-30 |
+| ADR-017 | Commercial events: the webhook is an untrusted hint; truth comes from an API re-read; fail closed on undocumented semantics | Proposed | 2026-11-30 |
 | ADR-016 | Dual-value entitlement gate, re-checked before every send step | Proposed (live test T-ENT-04) | 2026-11-30 |
 
 ---
@@ -115,3 +116,16 @@ Format: context, decision, alternatives, consequences, status. Records are never
 - Two exact, case-sensitive custom values: `aiw_plan=workforce` and `aiw_entitlement` matching `EVS-AUTH-…`.
 - Checked at the start of every gated workflow **and** before every send step, so revocation stops contacts that are already mid-sequence.
 - The executable specification is `gateOpen()` in compile-expansion.mjs. Live test T-ENT-04 checks that GHL's condition operators match it.
+
+## ADR-017
+**Commercial event processing.**
+- A GHL Payment Received workflow sends an unsigned webhook hint to AIW.
+- AIW claims the transaction ID atomically. A **rejected hint releases the claim**, so a spoof cannot burn a real payment.
+- AIW then re-reads the transaction via `GET /payments/transactions/{id}` and checks:
+  - location, mode (test or live) and status
+  - currency, refunds and exact amount
+  - payer contact → tenant link
+  - that the explicit election came before the payment
+- Only then does it write a deterministic `EVS-AUTH-…` record.
+- It fails closed while the amount unit is unverified (T-PAY-L1).
+- Verified failure, refund or cancellation revokes immediately.

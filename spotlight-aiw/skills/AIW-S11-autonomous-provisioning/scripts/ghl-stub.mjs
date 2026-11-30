@@ -4,8 +4,8 @@
 import http from "node:http";
 import { randomUUID } from "node:crypto";
 
-export function startStub({ failures = {}, snapshotWorkflows = [], customFields = [], latencyMs = 0 } = {}) {
-  const db = { locations: new Map(), calls: [], counts: new Map() };
+export function startStub({ failures = {}, snapshotWorkflows = [], customFields = [], latencyMs = 0, transactions = {}, contacts = {} } = {}) {
+  const db = { locations: new Map(), calls: [], counts: new Map(), transactions, contacts };
   const loc = (id) => {
     if (!db.locations.has(id)) db.locations.set(id, { customValues: [], kbs: [], faqs: [], agents: [], bots: [], workflows: snapshotWorkflows.map((name) => ({ id: randomUUID(), name, status: "published" })), customFields: customFields.map((fieldKey) => ({ id: randomUUID(), fieldKey })), calendars: [], contacts: [{ id: "c-existing", name: "Existing Customer" }] });
     return db.locations.get(id);
@@ -55,6 +55,9 @@ export function startStub({ failures = {}, snapshotWorkflows = [], customFields 
     if (p === "/conversation-ai/agents/search" && req.method === "GET") return send(200, { agents: loc(q.get("locationId")).bots });
     if (p === "/conversation-ai/agents" && req.method === "POST") { const locationId = req.headers["x-location-id"]; const b = { id: randomUUID(), ...body }; loc(locationId).bots.push(b); return send(201, b); }
     if ((m = p.match(/^\/conversation-ai\/agents\/([^/]+)$/)) && req.method === "PUT") { for (const L of db.locations.values()) { const b = L.bots.find((x) => x.id === m[1]); if (b) { Object.assign(b, body); return send(200, b); } } return send(404, {}); }
+    // Payments (shape per vendored spec; status/amount semantics are ASSUMPTIONS until T-PAY-L1)
+    if ((m = p.match(/^\/payments\/transactions\/([^/]+)$/)) && req.method === "GET") return db.transactions[m[1]] ? send(200, db.transactions[m[1]]) : send(404, {});
+    if ((m = p.match(/^\/contacts\/([^/]+)$/)) && req.method === "GET") return db.contacts[m[1]] ? send(200, { contact: db.contacts[m[1]] }) : send(404, {});
     // Workflows (read-only, as in GHL)
     if (p === "/workflows/" && req.method === "GET") return send(200, { workflows: loc(q.get("locationId")).workflows });
     send(404, { message: `stub: no route ${req.method} ${p}` });

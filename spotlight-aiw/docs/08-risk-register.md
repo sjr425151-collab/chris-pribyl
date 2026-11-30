@@ -32,8 +32,11 @@
 | RISK-024 | **Wallet auto-recharge cannot be disabled**, so top-ups charge Spotlight's card | 3 | 2 | 6 | Minimum recharge amount; meter + Founder readings | F | AUTH-002 |
 | RISK-025 | Validator gaps let invalid records pass (`const` was ignored; found and fixed 2026-11-30) | 2 | 5 | 10 | Negative tests for every schema keyword used; regression test added | E | every release |
 | RISK-026 | GHL workflow condition semantics (case, whitespace) differ from the gate specification | 3 | 4 | 12 | Live test T-ENT-04 before any expansion | E | P1 |
-| RISK-027 | Margin below 80% until ≈ 25 tenants on the Founder plan (CDR-007) | 4 | 3 | 12 | Upgrade only at the gate; t0 measurements; pilot pricing | F | G6 |
+| RISK-027 | **Operating** margin (not contribution margin) below 80% until ≈ 15–25 tenants because of ≈ $445/month of incremental shared fixed cost (CDR-007, corrected) | 4 | 3 | 12 | Upgrade only at the gate; t0 measurements; pilot pricing | F | G6 |
 | RISK-028 | Suspension relies on undocumented behavior (`inboundNumber: null`) | 3 | 4 | 12 | Live test T-SUSP-L1; fallback: unassign in the UI (runbook) | E | before go-live |
+| RISK-029 | GHL connects Stripe via Connect OAuth; Stripe says Connect platforms cannot connect to sandboxes, so an isolated Stripe sandbox may be unusable with GHL | 4 | 3 | 12 | docs/15 §A: try Option A, never connect the live account; Option B needs FD-034 | F | S7 |
+| RISK-030 | GHL transaction `status`/`amount` semantics are ambiguous in the spec | 3 | 5 | 15 | Processor fails closed until T-PAY-L1 pins units and status | E | S7 |
+| RISK-031 | Ops Monitor outage goes unnoticed | 2 | 4 | 8 | Heartbeat + independent watchdog (T-MON-09); calls are unaffected (not in the call path) | E | before go-live |
 
 ## 2. Threat model (STRIDE summary)
 

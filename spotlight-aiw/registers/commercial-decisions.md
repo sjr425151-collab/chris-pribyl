@@ -40,7 +40,7 @@ Starting at activation (first live answer) avoids penalizing customers for setup
 SMS requires the tenant's own A2P registration (fees ≈ $25 one-time, U; approval takes days to weeks). Recommendation: the trial covers voice answering + owner notifications (email, and SMS to the **owner** only, from Spotlight's transactional channel if counsel and the registration allow — otherwise email/app). Customer-facing SMS starts after paid conversion and A2P approval.
 
 ## CDR-007
-**Scale dependency of the 80% margin** (docs/14).
+**Scale dependency of the 80% margin** (docs/14). **Corrected by DIR-004 (superseded wording below).** Contribution margin is ≈ 85% at 300 minutes at any volume. Operating margin, after ≈ $445/month of incremental shared fixed cost, reaches 80% at ≈ 15–25 tenants depending on usage. Original, incorrect wording:
 - On the Founder plan, the 80% target is reached at ≈ 25+ paying tenants with typical usage.
 - It is not reachable at 10 tenants even with zero minutes.
 - Implication: plan the upgrade timing (docs/13 §9) and the pilot pricing together. Status: Finding, for Founder awareness.

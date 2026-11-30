@@ -29,4 +29,8 @@ Owner: `F` Founder, `E` engineering, `C` counsel. **Blocking** names the gate it
 | OPEN-022 | Conversation AI create: how the location is passed (the stub assumes a header) | E | T-EXP-L1 | Open |
 | OPEN-023 | Stripe retry and dunning behavior in GHL Payments not documented | E | P4 | Open |
 
+| OPEN-024 | Knowledge-base OAuth scope names are undocumented (neither the spec nor Scopes.md names them) | E/F | docs/15 step 6 | Open: the Founder reports the UI labels |
+| OPEN-025 | `GET /payments/transactions/{id}`: `status` typed object, example string; `amount` units unstated | E | FD-032 verification | Open: T-PAY-L1 |
+| OPEN-026 | Whether GHL's "Connect with Stripe" can select a Stripe sandbox | E/F | S7 | Open: docs/15 §A Option A attempt |
+
 Status changes: **OPEN-003** resolved for GHL (V-grade captures), still open for Stripe pricing. **OPEN-004** resolved (Voice AI facts captured; voice selection *is* API-settable via `voiceId`, contrary to the earlier snippet). **OPEN-005** moved to FD-023.

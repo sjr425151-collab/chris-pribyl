@@ -1,24 +1,24 @@
 # STATUS: EverStaff (SLM-AIW-001)
 
-- **Phase:** P0 Foundation complete for review. P1 sandbox **prepared, not active**. **Directions:** DIR-002 (GHL-first), DIR-003 (review and sandbox), FD-023 (Starter plan, no upgrade).
+- **Phase:** P0 complete; P1 sandbox **prepared**, held at the credential/Founder boundary (AUTH-002).
+- **Directions:** DIR-002, DIR-003, DIR-004. Starter plan; no upgrade.
 - **Branch:** `claude/spotlight-ai-workforce-foundation-b73lk3` (`spotlight-aiw/` only).
 
-## Done (all offline; nothing has been sent to GHL)
-- docs/13: Starter-plan analysis, authorizations, revised FD-027, sandbox plan, test matrix, internal path, upgrade gate.
-- docs/14: generated itemized economics.
-- Built:
-  - executor (idempotent, resumable, locked, gated; Starter pre-created-sub-account mode)
-  - expansion and revocation compilers with authorization checks
-  - entitlement gate specification
-  - drift detection and suspension
-  - sandbox spend meter
-  - ops-event schema
-  - local GHL stub for integration tests
-- `npm run check` → 22 specs valid, manifests valid, **66 tests pass**.
-- A bug found by the tests is fixed: the validator now enforces `const`.
+## Done (all offline; nothing has been sent to GHL or Stripe)
+- **Founder setup procedure:** screen-by-screen, in [docs/15](docs/15-founder-setup-procedure.md).
+- **FD-033 requirements:** mapped and implemented in the Ops Monitor:
+  - deterministic ticks and a tenant-scoped, read-only API
+  - hash-chained incident log
+  - bounded retries, escalation, and UNKNOWN for stale telemetry
+  - heartbeat and watchdog
+- **Independent suspension CLI.**
+- **FD-032 commercial processor:** hint → API re-read → authorization; fails closed; immediate revocation.
+- **Economics v2:** contribution margin, operating margin and net profitability kept distinct; trial, conversion, CAC, payback and cash simulation; earlier "10 tenants" claim corrected.
+- `npm run check` → 22 specs valid, manifests valid, **84 tests pass**.
 
-## Blocked on Founder
-FD-028 (sub-account slots), FD-033 (revised FD-027), FD-029 (Stripe sandbox), FD-032 (billing design), and the AUTH-002 activation conditions (sub-accounts + Private Integration Token + wallet setting).
+## Waiting on Founder
+- docs/15 steps 1–9 (sub-account inventory, Voice AI/Snapshot checks, master + t0, Private Integration Token via the secure form, wallet)
+- FD-034, FD-035, FD-036
 
-## Next (after activation)
-Sandbox S0–S8 (docs/13 §4) → internal EverStaff on the t0 test number → measured economics → upgrade gate.
+## Next
+After the step 9 confirmation: AUTH-002 S3–S6 and S8 on t0 only.

@@ -7,7 +7,8 @@ The authoritative list of permitted work for the Spotlight AI Workforce project.
 | AUTH-001 | P0 Foundation | **Active** | 2026-11-30 | — |
 | DIR-002 | Founder Architectural Direction — GHL-First | **Binding direction** (scope stays within AUTH-001 development limits) | 2026-11-30 | — |
 | DIR-003 | Founder architectural review & sandbox direction; FD-023 answered (Starter) | **Binding direction** | 2026-11-30 | — |
-| AUTH-002 | P1 GHL sandbox on the Starter plan (revised for DIR-003) | **Prepared — awaiting activation conditions** | — | — |
+| DIR-004 | Founder review: FD-033, FD-029, FD-032 approved with conditions; Starter retained | **Binding direction** | 2026-11-30 | — |
+| AUTH-002 | P1 GHL sandbox on the Starter plan (revised for DIR-003) | **Prepared — at the credential/Founder-prerequisite boundary** (procedure: docs/15) | — | — |
 | AUTH-003 | Repository migration | Proposed (draft) | — | — |
 | AUTH-004 | P2 Control plane core | Proposed (outline) | — | — |
 
@@ -44,6 +45,15 @@ The authoritative list of permitted work for the Spotlight AI Workforce project.
 - **FD-023:** Spotlight is on the **$97 Starter plan**; no upgrade is authorized. No additional recurring commitment without separate approval.
 - **Excluded:** subscription upgrades, additional purchases, production routing changes, modifications to the existing CRM, live customer communications, live financial transactions, and any change to the official business number.
 - **Response:** [docs/13](../docs/13-sandbox-safety-and-upgrade-gate.md), [docs/14](../docs/14-economic-reconciliation.generated.md).
+
+## DIR-004
+
+- **Source:** EverStaff Founder Review & Controlled Sandbox Preparation, 2026-11-30. Commit `e1f695b` is accepted as the baseline.
+- **FD-033 approved:** the lightweight Ops Monitor, with nine requirements (mapped in [docs/13 §2.1](../docs/13-sandbox-safety-and-upgrade-gate.md#21-fd-033-approved-how-the-ops-monitor-meets-each-requirement)). Grokbot is not a launch dependency.
+- **FD-029 approved:** an isolated, non-production EverStaff Stripe test environment, preferably a separate sandbox in Spotlight's existing organization, fully isolated from the portal. No live transactions, new production merchant accounts or recurring commitments.
+- **FD-032 approved:** GHL Payments as the working billing architecture, subject to live sandbox verification, preserving the nine listed commercial properties.
+- **Unchanged:** Starter plan, no upgrade; AUTH-002 held at the credential/Founder boundary. Credentials only through the secure mechanism. No production or official-number changes.
+- **Response:** [docs/15](../docs/15-founder-setup-procedure.md) (setup procedure); docs/13 updates; [docs/14 v2](../docs/14-economic-reconciliation.generated.md); Ops Monitor, payment processor and suspension CLI (offline-verified).
 
 ## AUTH-002 (Prepared, revised for DIR-003): GHL sandbox on the Starter plan
 

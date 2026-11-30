@@ -49,7 +49,7 @@ Decisions only the Founder can make. Each has a recommendation with evidence. **
 | FD-024 | Tier 3: buy one LC number for the Spotlight tenant #0 test (≈ $1.15/mo + minutes) | Approve with a $20 usage cap | P1 step 4 | P-B | Open |
 | FD-025 | How Spotlight's own line goes live (docs/12 §8.1 step 5) | Option A (forward on no-answer to t0) for one week, then Option B (backup agent in the production location) under a production authorization | P2 | P-B | Open |
 | FD-026 | Billing path for trial → paid | Decide after the SaaS Configurator check (docs/12 §6.1); keep custom Stripe only for gaps | P4 | P-B | Open |
-| FD-027 | ~~Accept prompt-and-configuration guardrails~~ **Not approved (DIR-003). Revised:** GHL-native controls + lightweight EverStaff Ops Monitor + release-blocking S12 (docs/13 §2) | Approve the revision | Any live go-live | P-A | **Revised — awaiting approval** |
+| FD-027 | (superseded by FD-033) ~~Accept prompt-and-configuration guardrails~~ **Not approved (DIR-003). Revised:** GHL-native controls + lightweight EverStaff Ops Monitor + release-blocking S12 (docs/13 §2) | Approve the revision | Any live go-live | P-A | **Revised — awaiting approval** |
 
 Updates to earlier items:
 - **FD-009** is partly answered: plan requirements are now verified (FD-023), and a test sub-account is part of AUTH-002.
@@ -62,8 +62,16 @@ Updates to earlier items:
 | ID | Decision | Recommendation | Blocks | Priority | Status |
 | --- | --- | --- | --- | --- | --- |
 | FD-028 | How many of the Starter plan's 3 sub-accounts are in use today? Can two be dedicated to EverStaff (master + t0)? | Yes, if only the production location exists | AUTH-002 | P-A | Open |
-| FD-029 | Create a separate EverStaff Stripe sandbox and connect it to t0 for billing tests | Approve (free; isolates the portal's sandbox) | Billing tests (S7) | P-B | Open |
+| FD-029 | Create a separate EverStaff Stripe sandbox and connect it to t0 for billing tests | Approve (free; isolates the portal's sandbox) | Billing tests (S7) | P-B | **Approved (DIR-004)**; technical feasibility with GHL uncertain (RISK-029, docs/15 §A) |
 | FD-030 | Use the Unlimited plan ($297) as a bridge for hand-provisioned pilots before self-service | Only if ≥ 2 external pilots are wanted before self-service is ready; otherwise go Starter → Founder at the gate | Early pilots | P-C | Open |
 | FD-031 | At sandbox end: release the test number, or keep it as Spotlight's internal EverStaff line | Keep if the internal deployment proceeds (≈ $1.15/mo recurring) | S8 | P-C | Open |
-| FD-032 | Billing design: GHL Payments (setup fee + recurring) + AIW authorization record, instead of native SaaS | Approve (docs/13 §6) | P4 | P-B | Open |
-| FD-033 | Approve the revised FD-027 safety architecture | Approve | Live go-live | P-A | Open |
+| FD-032 | Billing design: GHL Payments (setup fee + recurring) + AIW authorization record, instead of native SaaS | Approve (docs/13 §6) | P4 | P-B | **Approved (DIR-004)**, subject to live verification |
+| FD-033 | Approve the revised FD-027 safety architecture | Approve | Live go-live | P-A | **Approved with requirements (DIR-004)**; mapping in docs/13 §2.1 |
+
+## Added for DIR-004, 2026-11-30
+
+| ID | Decision | Recommendation | Blocks | Priority | Status |
+| --- | --- | --- | --- | --- | --- |
+| FD-034 | If GHL cannot connect a Stripe sandbox (RISK-029): may a new Stripe account in Spotlight's organization be used **test-mode only and never activated** (docs/15 §A, Option B)? | Yes: it is isolated and not a production merchant account while unactivated. The alternative is to defer billing tests | S7 billing tests | P-B | Open |
+| FD-035 | When is the $499 recurring charge first collected: with the $495 at election, or at go-live? GHL products support a setup fee plus a trial period on the recurring price (V: billing/order-forms-products), so "at go-live" is implementable | At go-live (FD-007): the order form uses setup fee $495 + recurring $499 with a deferral period that is customer-elected, not a free-trial conversion | Order form build | P-B | Open |
+| FD-036 | Independent watchdog host for monitoring the monitor (e.g. a Sentry cron monitor) | Approve when the Ops Monitor is first deployed (Tier 2 setup, ≈ $0 within existing plans; to be confirmed) | Live go-live | P-C | Open |

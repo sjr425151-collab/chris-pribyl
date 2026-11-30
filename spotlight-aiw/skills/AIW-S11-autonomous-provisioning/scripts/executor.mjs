@@ -29,6 +29,7 @@ export async function execute(plan, ctx) {
   const emit = (type, data = {}) => appendFileSync(path.join(dir, "events.jsonl"), JSON.stringify({ event_id: `evt_${randomUUID()}`, type, at: new Date().toISOString(), product_id: "SLM-AIW-001", tenant_id: ctx.tenantId, run_id: runId, plan_kind: plan.kind ?? "trial", plan_fingerprint: plan.fingerprint, ...data }) + "\n");
   const api = makeApi(ctx);
   if (ctx.locationId) ledger.refs["location.id"] = ctx.locationId;
+  Object.assign(ledger.refs, ctx.refsSeed ?? {}); // known IDs (e.g. emergency suspension with no prior ledger)
   emit("run.started", { op_count: plan.ops.length });
   let n = 0;
   try {

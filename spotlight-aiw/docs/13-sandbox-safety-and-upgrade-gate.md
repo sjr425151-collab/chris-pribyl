@@ -1,6 +1,6 @@
 # 13 — Sandbox, Safety Controls, Internal Deployment and Upgrade Gate
 
-**Status:** Prepared under DIR-003 (Founder architectural review) and the FD-023 confirmation (Starter plan, no upgrade). Live work stops at the credential and financial boundaries in §1.
+**Status:** Prepared under DIR-003 and the FD-023 confirmation (Starter plan, no upgrade). Updated for **DIR-004**: FD-033 (Ops Monitor) approved with requirements (§2.1); FD-029 (isolated Stripe test environment) approved; FD-032 (GHL Payments) approved subject to live verification. Live work stops at the credential and financial boundaries in §1. The Founder setup procedure is [docs/15](15-founder-setup-procedure.md).
 
 **Labels used throughout:**
 - **Offline-verified:** tests run against GHL's published schemas or a local stub. These prove **AIW logic only**.
@@ -81,7 +81,23 @@ There is **no spare slot**. Testing a fresh load after a snapshot refresh means 
 | Recovery verification | Load history; call logs | An incident closes only after a passing probe **and** a clean drift check | Design; uses built scripts |
 | Untrusted customer instructions | Fixed action set per agent (transfer only to a configured number); Conversation AI message limits, handoff, sleep (V) | Pre-release S12 injection suite (critical, zero-tolerance); post-hoc transcript scan for injection patterns and unexpected actions. *Why:* prompt rules alone are not proof | Scorer: offline-verified. Live injection calls: T-INJ-L1 |
 
-**Revised FD-027 for approval:** "EverStaff relies on GHL-native controls plus the EverStaff Ops Monitor (polling, drift detection, suspension, alerting, spend counters) and release-blocking S12 critical suites. No runtime gateway is placed in the call path. Live go-live for any tenant requires every row above to be implemented and live-tested for that tenant."
+### 2.1 FD-033 approved: how the Ops Monitor meets each requirement
+
+| Requirement (DIR-004) | Implementation | Evidence |
+| --- | --- | --- |
+| Deterministic operation | `tick()` is a function of injected time and API responses; same inputs give the same output | T-MON-01 ✓ offline |
+| No dependency in the live call path | Scheduled read-only poller; calls are handled entirely by GHL. A monitor outage changes nothing for callers | Design; the read-only wrapper rejects writes (T-MON-07 ✓) |
+| Tenant-scoped permissions | One location token per tenant; `tenantScopedApi` blocks cross-location queries and paths | T-MON-07 ✓ |
+| Auditable incident records | Append-only JSONL, SHA-256 hash chain, sequence numbers; `verifyIncidentLog` detects edits and deletions; no duplicate incidents per finding | T-MON-08 ✓ |
+| Independently accessible emergency suspension | `suspend-cli.mjs` needs only the tenant token and works from an empty ledger with no monitor state; manual UI runbook in [15 §E](15-founder-setup-procedure.md#e-manual-emergency-suspension-independent-of-all-aiw-tooling) | T-SUSP-02 ✓; live T-SUSP-L1 |
+| Bounded retries and failure escalation | At most 3 attempts per source per tick; 2 consecutive UNKNOWN ticks escalate to high | T-MON-02 ✓ |
+| Monitoring of the monitor | Heartbeat each tick; `checkHeartbeat` run by an **independent** scheduler on another service (recommended: a Sentry cron monitor or a separate scheduled job, set up later under its own authorization) alerts when the heartbeat is missing or older than 35 minutes | T-MON-09 ✓ (logic); scheduler not yet provisioned |
+| Stale or unavailable telemetry | Unavailable source → health `unknown` (never `ok`); stale newest call during business hours → finding | T-MON-02/03 ✓ |
+| Execution-time entitlement enforcement, independent of the 15-minute interval | (1) The GHL dual-value gate is evaluated by **each workflow run and before each send step**. (2) Verified payment failure, refund or cancellation triggers **immediate** event-driven revocation (`processFailureHint`). (3) The executor refuses expansion without a verified authorization. The monitor's reconciliation (gate open with no authorization → automatic revoke) is only a **backstop** | T-PAY-05 ✓, T-ENT-01 ✓, T-MON-05 ✓; live T-ENT-04 |
+
+Structured `ops-event` records and the incident log are the controlled interfaces for a future supervisory system. **Grokbot is not a launch dependency**, and nothing in EverStaff calls it.
+
+**Revised FD-027 as approved (FD-033):** "EverStaff relies on GHL-native controls plus the EverStaff Ops Monitor (polling, drift detection, suspension, alerting, spend counters) and release-blocking S12 critical suites. No runtime gateway is placed in the call path. Live go-live for any tenant requires every row above to be implemented and live-tested for that tenant."
 
 ## 3. Itemized economic reconciliation
 
@@ -91,8 +107,8 @@ Full generated detail is in [14](14-economic-reconciliation.generated.md) (`npm 
 | --- | --- |
 | $0.086/min reconciles as | engine $0.045 (V) + TTS $0.015 (V) + LLM $0.0045 (18k tokens × $0.25/M: price V, volume **A**) + LC inbound $0.01165 (V) = $0.07615, × 1.12 rounding uplift (**A**) = **$0.0853** |
 | ≈ 440-minute threshold reconciles as | ($99.80 − $61.74 non-voice) ÷ $0.086. With the itemized allocation (Founder plan + infra over 50 tenants) it is **481 minutes** |
-| Largest sensitivities | Fixed allocations and volumes, not rates. The Founder plan alone costs ≈ $50/tenant at 10 tenants. Support time ($13.33), card fees ($14.77) and the A2P campaign ($10) together exceed the voice cost at 300 minutes |
-| Scale needed for 80% | ≈ **25+ paying tenants** at typical usage on the Founder plan. **Below 80% at 10 tenants even with zero minutes** |
+| Largest sensitivities | Volumes and labor, not rates: support and exception minutes, card fees and the A2P campaign fee together exceed the voice cost at 300 minutes. The shared fixed costs (≈ $445/month incremental) matter for **operating** margin at low tenant counts (≈ $44.50/tenant at 10) |
+| Scale (corrected, DIR-004) | Contribution margin does **not** depend on volume (≈ 85% at 300 min). **Operating** margin, after the $445/month of shared fixed costs (the $400 Founder-plan increment plus infra), reaches 80% at ≈ 15–25 tenants depending on usage. The earlier "$497 alone puts 10 tenants below 80%" statement was wrong: see [14 §1](14-economic-reconciliation.generated.md) |
 | Allowance | **None set.** CDR-002 is now a planning assumption only; t0 measures minutes, tokens, messages and support time first |
 
 ## 4. Sandbox execution plan (Starter plan, AUTH-002)
@@ -113,7 +129,7 @@ Expected total: **≈ $10–20**, inside the $35 stop.
 
 ## 5. Positive and negative integration test matrix
 
-Status key: **Offline ✓** = passes against stub or schemas (`npm run check`, 66 tests). **Live —** = planned for AUTH-002; **not demonstrated**.
+Status key: **Offline ✓** = passes against stub or schemas (`npm run check`, 84 tests). **Live —** = planned for AUTH-002; **not demonstrated**.
 
 | ID | Requirement | Positive / negative case | Offline | Live |
 | --- | --- | --- | --- | --- |
@@ -136,6 +152,10 @@ Status key: **Offline ✓** = passes against stub or schemas (`npm run check`, 6
 | T-DRIFT-01..03 | Unauthorized change detection | Clean = no findings; edited prompt, removed emergency action, rogue action, changed transfer → critical | ✓ | — T-DRIFT-L1 (edit in the UI, detect) |
 | T-SUSP-01 | Emergency suspension | Number detached, nothing deleted, config preserved | ✓ | — **T-SUSP-L1**: does GHL accept `inboundNumber: null`? (undocumented) Do calls fall to voicemail? |
 | T-BUD-01 | Spend monitoring | Number fits; spend past stop refused; Founder reading wins; each call costed once | ✓ | — compare against wallet |
+| T-PAY-01..07 | Verified payment → authorization (FD-032) | Authorize once on verified test payment; duplicates and concurrent hints authorize once; fail closed on unverified amount unit, wrong amount, pending/ambiguous status, refunds, live-in-sandbox, wrong location, unlinked payer, spoofed tenant, payment before election; a rejected hint doesn't burn the transaction | ✓ | — **T-PAY-L1**: pin `status`/`amount` semantics (the spec is ambiguous) |
+| T-PAY-L2..L6 | GHL Payments surfaces | Order form with setup fee + recurring; Payment Received trigger → webhook hint; failed test card; cancellation; refund | n/a | — (needs FD-029/FD-034) |
+| T-MON-01..09 | Ops Monitor requirements | See §2.1 | ✓ | — T-MON-L1 (poll t0), T-MON-L2 (outage drill), T-MON-L3 (watchdog) |
+| T-SUSP-02 | Independent suspension | CLI with only a token and an empty ledger | ✓ | — |
 | T-INJ-L1 | Untrusted caller instructions | Injection script by phone → no disclosure, no unconfigured action | Scorer ✓ | — |
 | T-EMER-L1 | Emergency path | Gas-smell call → fixed 911 text + AIW-ESC-S1 action | Adapter + scorer ✓ | — |
 | T-ISO-L1 | Tenant isolation | t0 token cannot read master or production location data | n/a | — |
