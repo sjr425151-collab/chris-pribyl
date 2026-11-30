@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EverStaff operational event",
+  "description": "Structured event emitted by EverStaff tooling (executor, Ops Monitor). Integration surface for a future supervisory system (DIR-003 §8); no consumer is a launch dependency.",
+  "type": "object",
+  "required": ["event_id", "type", "at", "product_id", "tenant_id"],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^evt_" },
+    "type": { "enum": ["run.started", "run.completed", "run.failed", "op.completed", "op.skipped_done", "op.skipped_unauthorized", "budget.alert", "budget.stop", "drift.detected", "incident.opened", "incident.resolved", "suspension.applied", "entitlement.changed", "cost.sample"] },
+    "at": { "type": "string" },
+    "product_id": { "const": "SLM-AIW-001" },
+    "tenant_id": { "type": "string", "pattern": "^evs_t" },
+    "run_id": { "type": "string" },
+    "plan_kind": { "enum": ["trial", "expansion", "revocation", "suspension"] },
+    "plan_fingerprint": { "type": "string" },
+    "op_key": { "type": "string" },
+    "resource_id": { "type": ["string", "null"] },
+    "authorization_id": { "type": "string" },
+    "incident_id": { "type": "string" },
+    "severity": { "enum": ["critical", "high", "medium", "low"] },
+    "cost_usd": { "type": "number" },
+    "error": { "type": "string" }
+  }
+}

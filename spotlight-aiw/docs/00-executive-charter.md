@@ -1,5 +1,7 @@
 # 00 — Executive Project Charter
 
+> **Product name (DIR-003):** the customer-facing product is **EverStaff**, a Spotlight Marketing LLC product package, product ID **SLM-AIW-001**. The architecture is GHL-first (docs/12) on the current Starter plan (docs/13).
+
 **Status:** Proposed (AUTH-001 deliverable 1). Becomes Approved only on Founder acceptance ([FD-001](../registers/founder-decisions.md)).
 **Owner:** Founder, Spotlight Marketing LLC. **Prepared:** 2026-11-30.
 

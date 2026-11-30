@@ -1,25 +1,24 @@
-# STATUS: Spotlight AI Workforce
+# STATUS: EverStaff (SLM-AIW-001)
 
-- **Phase:** P0 Foundation, revised for **DIR-002 (GHL-first)**. **Authorization:** AUTH-001 (Active); DIR-002 binding.
-- **Branch:** `claude/spotlight-ai-workforce-foundation-b73lk3` (repo `chris-pribyl`, `spotlight-aiw/` only).
-- **Gate:** G0 awaiting Founder review. P-A decisions: FD-001, FD-002, FD-018, FD-020, FD-022, **FD-023 (GHL plan)**, **FD-027**, plus activation of the revised AUTH-002.
+- **Phase:** P0 Foundation complete for review. P1 sandbox **prepared, not active**. **Directions:** DIR-002 (GHL-first), DIR-003 (review and sandbox), FD-023 (Starter plan, no upgrade).
+- **Branch:** `claude/spotlight-ai-workforce-foundation-b73lk3` (`spotlight-aiw/` only).
 
-## Done
-- AUTH-001: 13 deliverables (docs 00–11) and registers.
-- DIR-002 response: [docs/12](docs/12-ghl-first-direction.md), covering all 8 immediate priorities.
-  - Evidence: GHL OpenAPI coverage (576 operations, commit `0af86a4`) and 122 help-center captures, each with sha256.
-- Built and tested (offline, synthetic data only):
-  - Front Desk compiler with offline validation against vendored GHL schemas
-  - GHL call-log adapter for S12
-  - SNAP-001 manifest with its validator
-  - revised unit-economics model using V-grade GHL prices
-  - 22 skill specs (v0.2.0)
-- Verification: `npm run check` → 22 specs valid, manifests valid, 39 tests pass.
+## Done (all offline; nothing has been sent to GHL)
+- docs/13: Starter-plan analysis, authorizations, revised FD-027, sandbox plan, test matrix, internal path, upgrade gate.
+- docs/14: generated itemized economics.
+- Built:
+  - executor (idempotent, resumable, locked, gated; Starter pre-created-sub-account mode)
+  - expansion and revocation compilers with authorization checks
+  - entitlement gate specification
+  - drift detection and suspension
+  - sandbox spend meter
+  - ops-event schema
+  - local GHL stub for integration tests
+- `npm run check` → 22 specs valid, manifests valid, **66 tests pass**.
+- A bug found by the tests is fixed: the validator now enforces `const`.
 
-## Not done / limits
-- No GHL account access. Nothing has been sent to GHL, so payload acceptance is unproven until AUTH-002.
-- No CI (OPEN-007). The executor (S11) and the Conversation AI compiler (S22) are not yet built.
+## Blocked on Founder
+FD-028 (sub-account slots), FD-033 (revised FD-027), FD-029 (Stripe sandbox), FD-032 (billing design), and the AUTH-002 activation conditions (sub-accounts + Private Integration Token + wallet setting).
 
-## Next actions
-1. Founder: FD-023 (plan), then activate AUTH-002 (GHL sandbox, ≤ $50) and supply GHL credentials through the secure mechanism.
-2. Engineering: docs/12 §8.1 steps 0–4 (Spotlight as tenant #0).
+## Next (after activation)
+Sandbox S0–S8 (docs/13 §4) → internal EverStaff on the t0 test number → measured economics → upgrade gate.

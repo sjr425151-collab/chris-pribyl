@@ -28,6 +28,12 @@
 | RISK-020 | **Regulated-industry customer** slips through eligibility (e.g. healthcare PHI) | 3 | 4 | 12 | Eligibility rules + human review of flagged archetypes; PHI exclusion in terms; no BAA-dependent providers needed in v1 | F/C | G4 |
 | RISK-021 | **Model behavior drift** after provider model updates | 3 | 3 | 9 | Pin model IDs; nightly regression; canary on model changes | E | G3 |
 | RISK-022 | **Telephone number portability/forwarding confusion** (customer loses calls during setup or after cancelling) | 3 | 4 | 12 | No porting during trial; forwarding instructions with verification; teardown checklist that confirms the customer restored their forwarding | E | G4 |
+| RISK-023 | **Starter sub-account cap (3)** leaves no spare slot for migration rehearsals or a second test tenant | 4 | 3 | 12 | FD-028; recreate t0 for fresh-load tests; upgrade gate | F | AUTH-002 |
+| RISK-024 | **Wallet auto-recharge cannot be disabled**, so top-ups charge Spotlight's card | 3 | 2 | 6 | Minimum recharge amount; meter + Founder readings | F | AUTH-002 |
+| RISK-025 | Validator gaps let invalid records pass (`const` was ignored; found and fixed 2026-11-30) | 2 | 5 | 10 | Negative tests for every schema keyword used; regression test added | E | every release |
+| RISK-026 | GHL workflow condition semantics (case, whitespace) differ from the gate specification | 3 | 4 | 12 | Live test T-ENT-04 before any expansion | E | P1 |
+| RISK-027 | Margin below 80% until ≈ 25 tenants on the Founder plan (CDR-007) | 4 | 3 | 12 | Upgrade only at the gate; t0 measurements; pilot pricing | F | G6 |
+| RISK-028 | Suspension relies on undocumented behavior (`inboundNumber: null`) | 3 | 4 | 12 | Live test T-SUSP-L1; fallback: unassign in the UI (runbook) | E | before go-live |
 
 ## 2. Threat model (STRIDE summary)
 

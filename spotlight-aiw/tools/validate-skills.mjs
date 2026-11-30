@@ -20,6 +20,7 @@ export function validateSchema(schema, value, root = schema, at = "$") {
     if (!ok) return [`${at}: expected ${types.join("|")}, got ${t}`];
   }
   if (schema.enum && !schema.enum.includes(value)) errors.push(`${at}: must be one of ${schema.enum.join(", ")}`);
+  if ("const" in schema && JSON.stringify(value) !== JSON.stringify(schema.const)) errors.push(`${at}: must equal ${JSON.stringify(schema.const)}`);
   if (typeof value === "string") {
     if (schema.minLength && value.length < schema.minLength) errors.push(`${at}: shorter than ${schema.minLength}`);
     if (schema.pattern && !new RegExp(schema.pattern, "u").test(value)) errors.push(`${at}: does not match ${schema.pattern}`);

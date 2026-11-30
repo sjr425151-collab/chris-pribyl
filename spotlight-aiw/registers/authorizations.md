@@ -6,7 +6,8 @@ The authoritative list of permitted work for the Spotlight AI Workforce project.
 | --- | --- | --- | --- | --- |
 | AUTH-001 | P0 Foundation | **Active** | 2026-11-30 | — |
 | DIR-002 | Founder Architectural Direction — GHL-First | **Binding direction** (scope stays within AUTH-001 development limits) | 2026-11-30 | — |
-| AUTH-002 | P1 GHL sandbox validation (revised for DIR-002) | Proposed (draft) | — | — |
+| DIR-003 | Founder architectural review & sandbox direction; FD-023 answered (Starter) | **Binding direction** | 2026-11-30 | — |
+| AUTH-002 | P1 GHL sandbox on the Starter plan (revised for DIR-003) | **Prepared — awaiting activation conditions** | — | — |
 | AUTH-003 | Repository migration | Proposed (draft) | — | — |
 | AUTH-004 | P2 Control plane core | Proposed (outline) | — | — |
 
@@ -33,7 +34,32 @@ The authoritative list of permitted work for the Spotlight AI Workforce project.
 - **Response:** [docs/12](../docs/12-ghl-first-direction.md); [ADR-011](decisions.md#adr-011).
 - **Environment change made under this directive:** added `help.gohighlevel.com`, `marketplace.gohighlevel.com`, `www.gohighlevel.com` and `highlevel.stoplight.io` to the personal `chris-pribyl` cloud environment's network allowlist. This was documentation access only, approved by the Founder through the environment approval prompt.
 
-## AUTH-002 (Proposed draft, revised for DIR-002) — P1 GHL sandbox validation
+## DIR-003
+
+- **Source:** EverStaff Founder Architectural Review & Sandbox Direction, plus the FD-023 confirmation, 2026-11-30.
+- **Accepted:** GHL-first architecture; deterministic compiler; versioned profiles and templates; official schema validation; GHL-native evaluation data; SNAP-001 with four dormant agents; entitlement-controlled expansion; API industry presets; native billing tested before custom billing; continued work on the 22-skill library.
+- **Naming:** customer-facing product **EverStaff**, a Spotlight Marketing LLC product package. Product ID **SLM-AIW-001**.
+- **Approved spend:** one isolated test number at the documented cost. Sandbox maximum $50.
+- **Not approved:** FD-027 as originally written. The revision is in [docs/13 §2](../docs/13-sandbox-safety-and-upgrade-gate.md#2-revised-fd-027-minimum-operational-safety-controls).
+- **FD-023:** Spotlight is on the **$97 Starter plan**; no upgrade is authorized. No additional recurring commitment without separate approval.
+- **Excluded:** subscription upgrades, additional purchases, production routing changes, modifications to the existing CRM, live customer communications, live financial transactions, and any change to the official business number.
+- **Response:** [docs/13](../docs/13-sandbox-safety-and-upgrade-gate.md), [docs/14](../docs/14-economic-reconciliation.generated.md).
+
+## AUTH-002 (Prepared, revised for DIR-003): GHL sandbox on the Starter plan
+
+**Supersedes the DIR-002 draft below.**
+
+- **Execution plan:** [docs/13 §4](../docs/13-sandbox-safety-and-upgrade-gate.md#4-sandbox-execution-plan-starter-plan-auth-002).
+- **Activation conditions:**
+  1. FD-028: sub-account slots confirmed.
+  2. The master and t0 sub-accounts exist (created by the Founder in the UI).
+  3. A t0 Private Integration Token has been provided through the secure mechanism.
+  4. Wallet recharge set to its minimum.
+- **Budget:** $50 maximum, **including the test number**. Alert at $25; **hard stop at $35** (`tools/sandbox-meter.mjs`). Founder wallet readings at the S4, S5 and S6 checkpoints and at the end.
+- **Approved purchase:** one LC number in t0 (DIR-003). Releasing or keeping it at the end is FD-031.
+- **Still separately required:** FD-029 (EverStaff Stripe sandbox connected to t0, for billing tests) and approval of the written question to GHL Support.
+
+## (Superseded by the DIR-003 revision above) AUTH-002 draft for DIR-002: P1 GHL sandbox validation
 
 - **Scope:**
   1. Founder confirms the agency plan (FD-023) and creates a Marketplace app or Private Integration Token with the scopes in [docs/12 §2](../docs/12-ghl-first-direction.md#2-agency-subscription-and-permission-requirements).

@@ -45,14 +45,25 @@ Decisions only the Founder can make. Each has a recommendation with evidence. **
 
 | ID | Decision | Recommendation | Blocks | Priority | Status |
 | --- | --- | --- | --- | --- | --- |
-| FD-023 | Confirm the current GHL agency plan. API sub-account creation, SaaS mode and AI rebilling need the **Founder plan ($497/mo)** (V) | Confirm. If Spotlight is on $297 Unlimited, authorize the upgrade only when P1 is ready to run | Autonomous provisioning | P-A | Open |
+| FD-023 | **Answered 2026-11-30: Starter ($97); no upgrade.** Upgrade gate in docs/13 §9. Original question: confirm the current GHL agency plan. API sub-account creation, SaaS mode and AI rebilling need the **Founder plan ($497/mo)** (V) | Confirm. If Spotlight is on $297 Unlimited, authorize the upgrade only when P1 is ready to run | Autonomous provisioning | P-A | Open |
 | FD-024 | Tier 3: buy one LC number for the Spotlight tenant #0 test (≈ $1.15/mo + minutes) | Approve with a $20 usage cap | P1 step 4 | P-B | Open |
 | FD-025 | How Spotlight's own line goes live (docs/12 §8.1 step 5) | Option A (forward on no-answer to t0) for one week, then Option B (backup agent in the production location) under a production authorization | P2 | P-B | Open |
 | FD-026 | Billing path for trial → paid | Decide after the SaaS Configurator check (docs/12 §6.1); keep custom Stripe only for gaps | P4 | P-B | Open |
-| FD-027 | Accept prompt-and-configuration guardrails (no runtime gateway) under GHL-first (ADR-011) | Accept, conditional on S12 critical suites being release-blocking | P1 | P-A | Open |
+| FD-027 | ~~Accept prompt-and-configuration guardrails~~ **Not approved (DIR-003). Revised:** GHL-native controls + lightweight EverStaff Ops Monitor + release-blocking S12 (docs/13 §2) | Approve the revision | Any live go-live | P-A | **Revised — awaiting approval** |
 
 Updates to earlier items:
 - **FD-009** is partly answered: plan requirements are now verified (FD-023), and a test sub-account is part of AUTH-002.
 - **FD-015** is superseded by the revised AUTH-002 (GHL sandbox, ≤ $50).
 - **FD-011** still stands if custom billing is chosen (FD-026).
 - **FD-021** is satisfied for GHL: V-grade evidence has been captured.
+
+## Added for DIR-003 / FD-023, 2026-11-30
+
+| ID | Decision | Recommendation | Blocks | Priority | Status |
+| --- | --- | --- | --- | --- | --- |
+| FD-028 | How many of the Starter plan's 3 sub-accounts are in use today? Can two be dedicated to EverStaff (master + t0)? | Yes, if only the production location exists | AUTH-002 | P-A | Open |
+| FD-029 | Create a separate EverStaff Stripe sandbox and connect it to t0 for billing tests | Approve (free; isolates the portal's sandbox) | Billing tests (S7) | P-B | Open |
+| FD-030 | Use the Unlimited plan ($297) as a bridge for hand-provisioned pilots before self-service | Only if ≥ 2 external pilots are wanted before self-service is ready; otherwise go Starter → Founder at the gate | Early pilots | P-C | Open |
+| FD-031 | At sandbox end: release the test number, or keep it as Spotlight's internal EverStaff line | Keep if the internal deployment proceeds (≈ $1.15/mo recurring) | S8 | P-C | Open |
+| FD-032 | Billing design: GHL Payments (setup fee + recurring) + AIW authorization record, instead of native SaaS | Approve (docs/13 §6) | P4 | P-B | Open |
+| FD-033 | Approve the revised FD-027 safety architecture | Approve | Live go-live | P-A | Open |

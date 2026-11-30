@@ -5,7 +5,7 @@ Commercial decisions are **Founder-only**. Agents record options, evidence and r
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |
 | CDR-001 | Commercial baseline adopted as **unvalidated engineering targets** | Proposed | 2026-11-30 |
-| CDR-002 | Included monthly usage allowance and overage policy | Proposed (recommendation) | 2026-11-30 |
+| CDR-002 | Included monthly usage allowance and overage policy | **Planning assumption only** (DIR-003 §5): no binding allowance until t0 measured data | 2026-11-30 |
 | CDR-003 | No-card trial with explicit-authorization conversion | Proposed (recommendation) | 2026-11-30 |
 | CDR-004 | Payment-fee reduction (ACH / annual prepay option) | Proposed (option) | 2026-11-30 |
 | CDR-005 | Trial clock starts at activation, not sign-up | Proposed (recommendation) | 2026-11-30 |
@@ -38,3 +38,9 @@ Starting at activation (first live answer) avoids penalizing customers for setup
 ## CDR-006
 **Voice-first trial (links FD-004)**
 SMS requires the tenant's own A2P registration (fees ≈ $25 one-time, U; approval takes days to weeks). Recommendation: the trial covers voice answering + owner notifications (email, and SMS to the **owner** only, from Spotlight's transactional channel if counsel and the registration allow — otherwise email/app). Customer-facing SMS starts after paid conversion and A2P approval.
+
+## CDR-007
+**Scale dependency of the 80% margin** (docs/14).
+- On the Founder plan, the 80% target is reached at ≈ 25+ paying tenants with typical usage.
+- It is not reachable at 10 tenants even with zero minutes.
+- Implication: plan the upgrade timing (docs/13 §9) and the pilot pricing together. Status: Finding, for Founder awareness.

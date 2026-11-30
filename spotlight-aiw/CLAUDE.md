@@ -1,4 +1,6 @@
-# CLAUDE.md — Spotlight AI Workforce (AIW) Operating Instructions
+# CLAUDE.md: EverStaff (Spotlight AI Workforce, SLM-AIW-001) Operating Instructions
+
+Customer-facing name: **EverStaff**. Use `AIW`/`SLM-AIW` for internal identifiers.
 
 Mandatory rules for every AI agent and engineer working on the Spotlight AI Workforce Autonomous Implementation System. If anything here conflicts with a Founder directive or an **Active** entry in the [authorization register](registers/authorizations.md), the directive or register wins — record the conflict in [open items](registers/open-items.md). Where two documents disagree about what is authorized, apply the **more restrictive** reading.
 

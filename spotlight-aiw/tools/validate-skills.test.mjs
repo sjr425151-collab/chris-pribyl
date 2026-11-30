@@ -55,3 +55,10 @@ test("missing skill in the library is reported", () => {
   const r = withCopy((d) => rmSync(path.join(d, "AIW-S18-client-lifecycle"), { recursive: true }));
   assert.ok(r.errors.some((e) => e.includes("AIW-S18 is missing")));
 });
+
+import { validateSchema } from "./validate-skills.mjs";
+test("const keyword is enforced (regression: pending payments were accepted)", () => {
+  assert.deepEqual(validateSchema({ const: "succeeded" }, "succeeded"), []);
+  assert.ok(validateSchema({ const: "succeeded" }, "pending").length === 1);
+  assert.ok(validateSchema({ const: 49500 }, 100).length === 1);
+});

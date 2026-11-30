@@ -25,4 +25,8 @@ Owner: `F` Founder, `E` engineering, `C` counsel. **Blocking** names the gate it
 | OPEN-019 | Snapshot handling of users/team members and published-vs-draft state of workflows not documented | E | SNAP-001 runbook | Open (P1 test) |
 | OPEN-020 | No GHL webhook event for Voice AI call completion | E | Monitoring design | Mitigated: `callEndWorkflowIds` workflow → webhook, plus call-log polling |
 
+| OPEN-021 | Snapshot and Voice AI availability on Starter not documented either way | F | AUTH-002 S0 | Open: 2-minute in-app check |
+| OPEN-022 | Conversation AI create: how the location is passed (the stub assumes a header) | E | T-EXP-L1 | Open |
+| OPEN-023 | Stripe retry and dunning behavior in GHL Payments not documented | E | P4 | Open |
+
 Status changes: **OPEN-003** resolved for GHL (V-grade captures), still open for Stripe pricing. **OPEN-004** resolved (Voice AI facts captured; voice selection *is* API-settable via `voiceId`, contrary to the earlier snippet). **OPEN-005** moved to FD-023.
