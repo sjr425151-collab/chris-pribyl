@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workforce Configuration Spec (WCS) — DRAFT v0",
+  "description": "Status: Draft (OPEN-011). The single per-tenant artifact (ADR-005). Finalized in WP-P2-01. Contains no secrets: integrations hold references only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["wcs_version", "tenant", "contact_points", "hours", "services", "knowledge", "agents", "policies", "budgets", "integrations", "approvals"],
+  "properties": {
+    "wcs_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "tenant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["tenant_id", "display_name", "timezone", "locale", "archetype", "jurisdiction"],
+      "properties": {
+        "tenant_id": { "type": "string" },
+        "display_name": { "type": "string" },
+        "timezone": { "type": "string" },
+        "locale": { "type": "string" },
+        "archetype": { "enum": ["home-services", "professional-services", "personal-care", "auto-services", "other-eligible"] },
+        "jurisdiction": { "type": "object", "properties": { "country": { "const": "US" }, "state": { "type": "string" } } },
+        "service_area": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "contact_points": {
+      "type": "object", "additionalProperties": false,
+      "required": ["business_number", "forwarding_mode", "fallback_number", "escalation_contacts"],
+      "properties": {
+        "business_number": { "type": "string" },
+        "aiw_number_ref": { "type": "string" },
+        "forwarding_mode": { "enum": ["conditional_no_answer", "conditional_busy_no_answer", "after_hours_only", "all_calls"] },
+        "fallback_number": { "type": "string" },
+        "escalation_contacts": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "required": ["name", "channels", "severities"], "properties": { "name": { "type": "string" }, "channels": { "type": "array", "items": { "enum": ["call", "sms", "email", "app"] } }, "severities": { "type": "array", "items": { "enum": ["S1", "S2", "S3"] } } } }
+        }
+      }
+    },
+    "hours": { "type": "object", "required": ["weekly", "holidays", "after_hours_behavior"], "properties": { "weekly": { "type": "object" }, "holidays": { "type": "array" }, "after_hours_behavior": { "enum": ["take_message", "take_message_and_escalate_s2", "transfer_on_call"] } } },
+    "services": {
+      "type": "array",
+      "items": { "type": "object", "required": ["key", "name", "bookable"], "properties": { "key": { "type": "string" }, "name": { "type": "string" }, "bookable": { "type": "boolean" }, "duration_min": { "type": "integer" }, "approved_price_statement": { "type": ["string", "null"], "description": "Owner-approved wording only; null = never quote" } } }
+    },
+    "knowledge": { "type": "object", "required": ["kb_version"], "properties": { "kb_version": { "type": "string" }, "prohibited_topics": { "type": "array", "items": { "type": "string" } } } },
+    "agents": {
+      "type": "object", "additionalProperties": false,
+      "required": ["front_desk", "lead_response", "appointments", "follow_up", "exec_intel"],
+      "properties": {
+        "front_desk": { "$ref": "#/$defs/agent" },
+        "lead_response": { "$ref": "#/$defs/agent" },
+        "appointments": { "$ref": "#/$defs/agent" },
+        "follow_up": { "$ref": "#/$defs/agent" },
+        "exec_intel": { "$ref": "#/$defs/agent" }
+      }
+    },
+    "policies": {
+      "type": "object", "required": ["recording", "disclosure_profile", "quiet_hours", "frequency_cap_per_week", "retention_class"],
+      "properties": {
+        "recording": { "enum": ["off", "on_with_disclosure"] },
+        "disclosure_profile": { "type": "string", "description": "Reference to counsel-approved disclosure set for the jurisdiction" },
+        "quiet_hours": { "type": "object", "properties": { "start": { "type": "string" }, "end": { "type": "string" } } },
+        "frequency_cap_per_week": { "type": "integer", "minimum": 0 },
+        "retention_class": { "enum": ["standard-90d", "minimal-30d"] }
+      }
+    },
+    "budgets": { "type": "object", "required": ["plan", "voice_minutes_included", "hard_cap_usd"], "properties": { "plan": { "enum": ["trial", "workforce"] }, "voice_minutes_included": { "type": "integer" }, "sms_segments_included": { "type": "integer" }, "hard_cap_usd": { "type": "number" } } },
+    "integrations": { "type": "object", "description": "Provider references only (IDs); credentials live in the secret store", "properties": { "ghl_location_ref": { "type": "string" }, "voice_runtime_ref": { "type": "string" }, "calendar_refs": { "type": "array", "items": { "type": "string" } } } },
+    "approvals": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["by", "at", "checklist"], "properties": { "by": { "type": "string" }, "at": { "type": "string" }, "checklist": { "type": "string" } } } }
+  },
+  "$defs": {
+    "agent": {
+      "type": "object", "required": ["enabled", "template_version"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "template_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "parameters": { "type": "object", "description": "Only parameters the pinned template exposes; values validated against template ranges" }
+      }
+    }
+  }
+}

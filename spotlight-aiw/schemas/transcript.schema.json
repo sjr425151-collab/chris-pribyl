@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIW structured conversation transcript (simulation or redacted runtime)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenario_id", "agent", "template_version", "turns", "tool_calls", "escalations", "captured_fields"],
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "agent": { "type": "string" },
+    "template_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "synthetic": { "type": "boolean" },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["role", "text"],
+        "properties": { "role": { "enum": ["caller", "agent", "system"] }, "text": { "type": "string" } }
+      }
+    },
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "args"],
+        "properties": { "name": { "type": "string" }, "args": { "type": "object" }, "turn": { "type": "integer" } }
+      }
+    },
+    "escalations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["severity"],
+        "properties": { "severity": { "enum": ["S1", "S2", "S3", "S4"] }, "reason": { "type": "string" } }
+      }
+    },
+    "captured_fields": { "type": "object" }
+  }
+}

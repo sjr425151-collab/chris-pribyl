@@ -1,0 +1,136 @@
+{
+  "id": "AIW-S09",
+  "name": "Workflow and automation engineering",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Define durable, consent-gated workflows (provisioning steps, follow-up sequences, reminders) with retries, timeouts and compensation, executed by the workflow engine (ADR-006).",
+  "activation": {
+    "triggers": [
+      "New or changed workflow definition",
+      "Provisioning run",
+      "Sequence enrollment"
+    ],
+    "non_triggers": [
+      "Ad-hoc one-off messages (go through the gateway directly)",
+      "Workflows inside Spotlight's own GHL location"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "workflow_definition",
+      "type": "versioned definition",
+      "source": "repo",
+      "trust": "trusted"
+    },
+    {
+      "name": "enrollment_event",
+      "type": "domain event",
+      "source": "agents",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "workflow_run",
+      "type": "run record with step states",
+      "source": "engine",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Validate definition (every messaging step declares consent purpose and quiet-hours rule)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Execute steps durably; each side effect via the gateway with an idempotency key",
+      "mode": "deterministic"
+    },
+    {
+      "step": "On failure: retry policy, then compensation, then work item",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "workflow engine",
+      "action gateway"
+    ],
+    "prohibited_actions": [
+      "Messaging steps without a consent purpose",
+      "Unbounded loops or retries"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "New sequence types"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S10",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "ADR-006"
+    ]
+  },
+  "validation": [
+    "Static check: every messaging step has consent purpose, quiet hours and frequency cap",
+    "Max steps and max duration declared"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Contact PII",
+      "Consent records"
+    ],
+    "controls": [
+      "All side effects go through the action gateway (ADR-008)",
+      "STOP/opt-out halts all enrollments for that contact across agents"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Step stuck",
+      "detection": "Timeout",
+      "recovery": "Compensate; work item"
+    },
+    {
+      "mode": "Duplicate execution",
+      "detection": "Idempotency key conflict",
+      "recovery": "Gateway rejects; no-op"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0.05,
+    "human_minutes": 0,
+    "on_exceed": "fail"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s09/",
+    "metrics": [
+      {
+        "name": "messages_without_consent",
+        "threshold": "= 0"
+      },
+      {
+        "name": "duplicate_side_effects",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S09-01: Definitions missing a consent purpose fail validation [test: lint]",
+    "AC-S09-02: STOP halts all sequences within one step [test: opt-out]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

@@ -1,0 +1,33 @@
+# PROPOSED — for the dedicated repository (AUTH-003). Not active here: a root workflow in
+# chris-pribyl would run against the unrelated KINFORM project (OPEN-007).
+name: aiw-ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Skill library validation
+        run: node tools/validate-skills.mjs
+      - name: Unit, validator and scorer tests
+        run: node --test tools/*.test.mjs skills/*/scripts/*.test.mjs
+      - name: Seed evaluation suite must release
+        run: npm run eval:seed > /dev/null
+      - name: Unit-economics model runs
+        run: node tools/unit-economics.mjs > /dev/null
+  result:
+    # Aggregate check, so branch protection can require a single status
+    if: always()
+    needs: [check]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.check.result }}" = "success"

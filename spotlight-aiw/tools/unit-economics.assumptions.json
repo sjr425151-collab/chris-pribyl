@@ -1,0 +1,66 @@
+{
+  "_status": "Assumptions for modeling only. Grades: S = provider-domain search excerpt, U = unverified, E = estimate, A = internal assumption. Nothing here is Verified (see docs/06 §4). Re-run after P1 verification.",
+  "_as_of": "2026-11-30",
+  "price": {
+    "monthly_fee_usd": { "value": 499, "grade": "A", "note": "Proposed commercial baseline" },
+    "implementation_fee_usd": { "value": 495, "grade": "A", "note": "Proposed commercial baseline" }
+  },
+  "payments": {
+    "card_pct": { "value": 0.029, "grade": "U", "note": "Typical Stripe US card rate; confirm account pricing" },
+    "card_fixed_usd": { "value": 0.30, "grade": "U" }
+  },
+  "labor": {
+    "loaded_rate_usd_per_hour": { "value": 40, "grade": "A", "note": "Founder to confirm (FD-014)" }
+  },
+  "stacks": {
+    "ghl_payg": {
+      "label": "GHL Voice AI pay-per-use + LC Phone",
+      "voice_usd_per_min": { "value": 0.10, "grade": "E", "note": "midpoint of $0.08–0.115 estimate" },
+      "fixed_monthly_usd": { "value": 0, "grade": "S" }
+    },
+    "ghl_unlimited": {
+      "label": "GHL AI Employee Unlimited + LC Phone",
+      "voice_usd_per_min": { "value": 0.017, "grade": "S", "note": "LC Phone inbound only; AI covered by fixed fee" },
+      "fixed_monthly_usd": { "value": 97, "grade": "S" }
+    },
+    "retell_telnyx": {
+      "label": "Retell + Telnyx + small LLM",
+      "voice_usd_per_min": { "value": 0.085, "grade": "E", "note": "midpoint of $0.07–0.10 estimate" },
+      "fixed_monthly_usd": { "value": 0, "grade": "U" }
+    }
+  },
+  "per_tenant_monthly": {
+    "phone_number_usd": { "value": 1.15, "grade": "S" },
+    "a2p_campaign_usd": { "value": 10, "grade": "U", "note": "standard campaign upper bound; $1.50–10 range" },
+    "sms_usd_per_segment": { "value": 0.0125, "grade": "U", "note": "~$0.0075 + carrier fees" },
+    "sms_segments": { "value": 600, "grade": "A" },
+    "llm_text_agents_usd": { "value": 3.0, "grade": "E", "note": "LR/AM/FN text turns + EI weekly reports on Haiku/Sonnet-class models" },
+    "platform_share_usd": { "value": 2.0, "grade": "E", "note": "Supabase/Vercel/observability base amortized over ≥ 50 tenants" },
+    "probe_minutes": { "value": 30, "grade": "A", "note": "synthetic monitoring calls" },
+    "support_minutes": { "value": 20, "grade": "A", "note": "Spotlight ops time per tenant-month" }
+  },
+  "trial": {
+    "voice_minutes_cap": { "value": 250, "grade": "A", "note": "Proposed cap (FD-005)" },
+    "expected_minutes": { "value": 150, "grade": "A" },
+    "phone_number_usd": { "value": 1.15, "grade": "S" },
+    "a2p_one_time_usd": { "value": 0, "grade": "A", "note": "Recommended: no SMS in trial unless the tenant already has A2P (FD-004). Set to ~25 to model SMS-in-trial." },
+    "discovery_llm_usd": { "value": 1.0, "grade": "E" },
+    "simulation_usd": { "value": 3.0, "grade": "E", "note": "≈ 30 simulated min at text-mode cost" },
+    "human_minutes": { "value": 15, "grade": "A", "note": "target ceiling" },
+    "platform_share_usd": { "value": 2.0, "grade": "E" }
+  },
+  "implementation": {
+    "a2p_one_time_usd": { "value": 25, "grade": "U", "note": "brand + vetting + first campaign month, conflicting sources" },
+    "llm_compile_eval_usd": { "value": 10, "grade": "E" },
+    "simulation_minutes": { "value": 150, "grade": "A", "note": "voice-mode simulation of the five-agent suite" },
+    "human_minutes": { "value": 60, "grade": "A", "note": "target ceiling" },
+    "extra_numbers": { "value": 0, "grade": "A" }
+  },
+  "targets": {
+    "trial_cost_max_usd": 50,
+    "implementation_cost_max_usd": 200,
+    "monthly_direct_cost_max_usd": 99.8,
+    "contribution_margin_min": 0.8
+  },
+  "monthly_minute_scenarios": [150, 300, 500, 800, 1200, 2000]
+}

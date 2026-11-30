@@ -1,0 +1,157 @@
+{
+  "id": "AIW-S06",
+  "name": "Telephony configuration and routing",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Provision tenant numbers, generate verified forwarding instructions, and maintain fallback routing so that a caller always reaches the AI Front Desk, the business, or voicemail — never dead air.",
+  "activation": {
+    "triggers": [
+      "Trial activation",
+      "Full workforce go-live",
+      "Routing change request",
+      "Teardown"
+    ],
+    "non_triggers": [
+      "Number porting during trial (excluded)",
+      "Changes to Spotlight's own business numbers"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "contact_points",
+      "type": "WCS.contact_points",
+      "source": "WCS",
+      "trust": "trusted"
+    },
+    {
+      "name": "hours",
+      "type": "WCS.hours",
+      "source": "WCS",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "number_assignment",
+      "type": "provider number id + E.164",
+      "source": "adapter",
+      "trust": "trusted"
+    },
+    {
+      "name": "forwarding_instructions",
+      "type": "carrier-specific steps for the owner",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "routing_verification",
+      "type": "probe call result",
+      "source": "AIW-S17",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Plan number acquisition (area code match) via adapter; idempotent op key",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Configure runtime routing and fallback number",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Generate carrier-specific conditional-forwarding instructions",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Verify with a probe call before activation",
+      "mode": "deterministic",
+      "checkpoint": "routing_verification"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "telephony adapter"
+    ],
+    "prohibited_actions": [
+      "Port numbers",
+      "Release a number without the teardown grace period",
+      "Route tenant traffic through Spotlight's own numbers"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "Any live number purchase (Tier 3)",
+      "Number release (Tier 4)"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "Telephony provider ADR",
+      "Probe runner (shared with AIW-S17)",
+      "Tier 3 authorization for live numbers"
+    ]
+  },
+  "validation": [
+    "Fallback number configured and probe-verified",
+    "Op key prevents duplicate purchases",
+    "Number tagged with aiw_tenant_id"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Business phone numbers",
+      "Caller numbers (PII)"
+    ],
+    "controls": [
+      "Least-privilege telephony credentials",
+      "Caller numbers stored only as contact records under retention"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Forwarding misconfigured by owner",
+      "detection": "Probe call does not reach AIW",
+      "recovery": "Guided re-check; activation blocked"
+    },
+    {
+      "mode": "Runtime down",
+      "detection": "Probe failure / provider status",
+      "recovery": "Carrier fallback to business line or voicemail"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 120000,
+    "llm_usd_per_run": 0,
+    "human_minutes": 2,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "pilot"
+    ],
+    "dataset": "evals/s06/ (stub provider)",
+    "metrics": [
+      {
+        "name": "duplicate_purchase_on_retry",
+        "threshold": "= 0"
+      },
+      {
+        "name": "activation_without_probe",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S06-01: Re-running provisioning never buys a second number [test: idempotency]",
+    "AC-S06-02: No activation without a passing probe [test: activation-gate]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

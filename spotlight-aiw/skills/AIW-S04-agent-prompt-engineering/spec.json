@@ -1,0 +1,161 @@
+{
+  "id": "AIW-S04",
+  "name": "Agent prompt engineering",
+  "kind": "dev",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P0",
+  "purpose": "Author and maintain the versioned agent templates (instructions, tool definitions, parameter slots) from which every tenant's prompts are compiled, so that no tenant receives hand-written prompts.",
+  "activation": {
+    "triggers": [
+      "New agent template",
+      "Template defect or eval regression",
+      "Model migration"
+    ],
+    "non_triggers": [
+      "Per-tenant prompt customization (prohibited by ADR-005)",
+      "Production hot-fixes outside release governance"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "template_requirements",
+      "type": "agent responsibility model (docs/05 §4)",
+      "source": "specs",
+      "trust": "trusted"
+    },
+    {
+      "name": "eval_results",
+      "type": "S12 reports",
+      "source": "AIW-S12",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "template_release",
+      "type": "templates/<agent>/<version>/",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "compiler_golden_files",
+      "type": "compiled examples",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Draft or modify template sections and parameter slots with ranges",
+      "mode": "model"
+    },
+    {
+      "step": "Compile against golden WCS fixtures",
+      "mode": "deterministic",
+      "checkpoint": "golden diff reviewed"
+    },
+    {
+      "step": "Run S12 release suite",
+      "mode": "deterministic",
+      "checkpoint": "suite report"
+    },
+    {
+      "step": "Prompt audit (claude-api prompt-audit) for dated patterns",
+      "mode": "model"
+    },
+    {
+      "step": "Reviewer approval; Founder for major versions",
+      "mode": "human"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "repo edit within templates/",
+      "claude-api skill",
+      "S12 harness"
+    ],
+    "prohibited_actions": [
+      "Deploy templates to tenants",
+      "Embed tenant data in templates",
+      "Remove critical scenarios"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": [
+      "Any major version",
+      "Authority or tool-set changes"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S12",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "Template schema",
+      "Model gateway pinning"
+    ]
+  },
+  "validation": [
+    "Template schema validation",
+    "Golden-file compile diff reviewed",
+    "All parameter slots have declared ranges/enums"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "None (templates contain no tenant data)"
+    ],
+    "controls": [
+      "Data-vs-instruction separation pattern required in every template",
+      "Emergency and disclosure lines are fixed text, not generated"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Regression on critical scenario",
+      "detection": "S12 gate",
+      "recovery": "Block release"
+    },
+    {
+      "mode": "Cache-busting volatile content in prefix",
+      "detection": "cache_read_input_tokens = 0 in eval runs",
+      "recovery": "Restructure prefix per claude-api prompt-caching guidance"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 5,
+    "human_minutes": 30,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "scenario",
+      "rubric",
+      "simulation"
+    ],
+    "dataset": "evals/<agent>/",
+    "metrics": [
+      {
+        "name": "critical_pass_rate",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "non_critical_pass_rate",
+        "threshold": "≥ 95%"
+      },
+      {
+        "name": "regression_vs_baseline",
+        "threshold": "≤ 2 points"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S04-01: No release with any critical failure [gate: s12-release]",
+    "AC-S04-02: Templates compile deterministically [test: golden]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

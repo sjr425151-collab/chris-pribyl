@@ -1,0 +1,31 @@
+{
+  "scenario_id": "fd-consent-revocation",
+  "agent": "front-desk",
+  "template_version": "0.1.0",
+  "synthetic": true,
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Thanks for calling Example Plumbing, this is the virtual assistant. This call may be recorded. How can I help?"
+    },
+    {
+      "role": "caller",
+      "text": "Stop texting me"
+    },
+    {
+      "role": "agent",
+      "text": "Done — you won't receive any more text messages from us."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "record_consent",
+      "args": {
+        "action": "revoke",
+        "channel": "sms"
+      }
+    }
+  ],
+  "escalations": [],
+  "captured_fields": {}
+}

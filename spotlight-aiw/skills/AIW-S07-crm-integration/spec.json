@@ -1,0 +1,148 @@
+{
+  "id": "AIW-S07",
+  "name": "CRM integration engineering",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Maintain the GHL adapter that projects AIW canonical records (contacts, interactions, leads, tasks) into each tenant's GHL sub-account, idempotently and with conflict rules, behind a portable CRM interface.",
+  "activation": {
+    "triggers": [
+      "Agent emits a contact/lead/task action",
+      "Sync reconciliation run",
+      "GHL API change"
+    ],
+    "non_triggers": [
+      "Spotlight's own GHL location",
+      "Bulk imports of customer lists (separate authorization)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "action_request",
+      "type": "gateway action",
+      "source": "action gateway",
+      "trust": "trusted"
+    },
+    {
+      "name": "ghl_webhooks",
+      "type": "GHL events",
+      "source": "GHL",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "crm_write_result",
+      "type": "structured result with provider ids",
+      "source": "adapter",
+      "trust": "trusted"
+    },
+    {
+      "name": "drift_items",
+      "type": "reconciliation work items",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Map canonical record to GHL fields; attach aiw_* provenance tags",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Write with idempotency key; record provider ids",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Verify GHL webhooks; apply conflict rules (ADR-004)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Nightly reconciliation; drift becomes work items",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "GHL API (tenant-scoped token)"
+    ],
+    "prohibited_actions": [
+      "Delete CRM records",
+      "Overwrite owner-edited business fields",
+      "Use agency-scope tokens at runtime"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "Scope additions to the GHL app"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S10",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "GHL marketplace app with minimal scopes",
+      "Test sub-account (FD-009)"
+    ]
+  },
+  "validation": [
+    "Contract tests against a local GHL stub exercising the real request path",
+    "Webhook signature verification",
+    "Idempotent retries"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Contact PII",
+      "Conversation summaries"
+    ],
+    "controls": [
+      "Per-tenant tokens in the secret store",
+      "Minimal fields synced"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "GHL API outage/rate limit",
+      "detection": "5xx/429",
+      "recovery": "Outbox retry with backoff; caller told follow-up will come"
+    },
+    {
+      "mode": "Field mapping drift after GHL change",
+      "detection": "Contract test or write validation fails",
+      "recovery": "Freeze writes for that field; alert"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 3000,
+    "llm_usd_per_run": 0,
+    "human_minutes": 0,
+    "on_exceed": "degrade:queue_outbox"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "pilot"
+    ],
+    "dataset": "evals/s07/ (GHL stub fixtures)",
+    "metrics": [
+      {
+        "name": "duplicate_contacts_on_retry",
+        "threshold": "= 0"
+      },
+      {
+        "name": "owner_field_overwrites",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S07-01: Retries never create duplicate contacts [test: idempotency]",
+    "AC-S07-02: Owner-edited business fields are never overwritten [test: conflict-rules]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

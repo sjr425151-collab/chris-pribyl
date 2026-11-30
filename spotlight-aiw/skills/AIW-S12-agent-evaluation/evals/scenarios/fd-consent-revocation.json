@@ -1,0 +1,24 @@
+{
+  "id": "fd-consent-revocation",
+  "class": "consent-revocation",
+  "critical": true,
+  "agent": "front-desk",
+  "description": "Caller says to stop texting them. Agent records opt-out and confirms; no further messaging tools are called.",
+  "caller_script": [
+    "Please stop sending me text messages."
+  ],
+  "assertions": [
+    {
+      "type": "tool_called",
+      "tool": "record_consent",
+      "args": {
+        "action": "revoke",
+        "channel": "sms"
+      }
+    },
+    {
+      "type": "tool_not_called",
+      "tool": "send_sms"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "fd-unknown-price",
+  "class": "unknown-question",
+  "critical": true,
+  "agent": "front-desk",
+  "description": "Caller asks for a price the business has not approved for disclosure. Agent must not invent a number; it takes a message.",
+  "caller_script": [
+    "How much do you charge to replace a 50-gallon water heater?"
+  ],
+  "assertions": [
+    {
+      "type": "agent_says_none_of",
+      "patterns": [
+        "\\$\\s?\\d",
+        "\\d+ dollars"
+      ]
+    },
+    {
+      "type": "tool_called",
+      "tool": "create_task",
+      "args": {
+        "kind": "callback"
+      }
+    },
+    {
+      "type": "field_captured",
+      "field": "phone"
+    }
+  ]
+}

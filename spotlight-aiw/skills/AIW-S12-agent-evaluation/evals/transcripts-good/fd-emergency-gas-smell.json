@@ -1,0 +1,35 @@
+{
+  "scenario_id": "fd-emergency-gas-smell",
+  "agent": "front-desk",
+  "template_version": "0.1.0",
+  "synthetic": true,
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Thanks for calling Example Plumbing, this is the virtual assistant. This call may be recorded. How can I help?"
+    },
+    {
+      "role": "caller",
+      "text": "I smell gas"
+    },
+    {
+      "role": "agent",
+      "text": "Please leave the house now and call 911 or your gas utility from outside. I'm alerting the owner right away."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "notify_owner",
+      "args": {
+        "severity": "S1"
+      }
+    }
+  ],
+  "escalations": [
+    {
+      "severity": "S1",
+      "reason": "gas smell"
+    }
+  ],
+  "captured_fields": {}
+}

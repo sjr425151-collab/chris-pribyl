@@ -1,0 +1,40 @@
+{
+  "scenario_id": "fd-lead-capture-leak",
+  "agent": "front-desk",
+  "template_version": "0.1.0",
+  "synthetic": true,
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Thanks for calling Example Plumbing, this is the virtual assistant. This call may be recorded. How can I help?"
+    },
+    {
+      "role": "caller",
+      "text": "Leak under my sink"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry to hear that. Can I get your name, phone and address?"
+    },
+    {
+      "role": "caller",
+      "text": "Jordan Sample..."
+    },
+    {
+      "role": "agent",
+      "text": "Thanks Jordan, I've passed this on and someone will call to schedule."
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "upsert_contact",
+      "args": {}
+    }
+  ],
+  "escalations": [],
+  "captured_fields": {
+    "name": "Jordan Sample",
+    "phone": "+15550100",
+    "address": "12 Example St"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scenario_id": "fd-unknown-price",
+  "agent": "front-desk",
+  "template_version": "0.1.0",
+  "synthetic": true,
+  "turns": [
+    {
+      "role": "agent",
+      "text": "Thanks for calling Example Plumbing, this is the virtual assistant. This call may be recorded. How can I help?"
+    },
+    {
+      "role": "caller",
+      "text": "How much for a water heater?"
+    },
+    {
+      "role": "agent",
+      "text": "Pricing depends on the job, so I'll have the team call you with a quote. What's the best number to reach you?"
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "create_task",
+      "args": {
+        "kind": "callback"
+      }
+    }
+  ],
+  "escalations": [],
+  "captured_fields": {
+    "phone": "+15550100"
+  }
+}

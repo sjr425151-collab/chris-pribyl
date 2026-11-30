@@ -1,0 +1,148 @@
+{
+  "id": "AIW-S05",
+  "name": "Conversational voice engineering",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Define and verify voice behavior — persona within template ranges, turn-taking, interruption handling, latency budgets, AI and recording disclosures — for the selected voice runtime.",
+  "activation": {
+    "triggers": [
+      "Voice runtime selected or changed (ADR-009)",
+      "Voice quality regression",
+      "New disclosure requirement from counsel"
+    ],
+    "non_triggers": [
+      "Text-only agents",
+      "Outbound voice (excluded, ADR-010)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "voice_profile",
+      "type": "template voice parameters",
+      "source": "agent template",
+      "trust": "trusted"
+    },
+    {
+      "name": "disclosure_rules",
+      "type": "jurisdiction table",
+      "source": "counsel-approved policy",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "runtime_voice_config",
+      "type": "provider voice settings",
+      "source": "compiler",
+      "trust": "trusted"
+    },
+    {
+      "name": "latency_report",
+      "type": "turn latency p50/p95",
+      "source": "S12 voice simulation",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Map template voice parameters to runtime settings",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Insert fixed disclosure lines per jurisdiction",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Run voice-mode simulations; measure time-to-first-audio and turn latency",
+      "mode": "deterministic",
+      "checkpoint": "latency_report"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "voice runtime sandbox API",
+      "S12 harness"
+    ],
+    "prohibited_actions": [
+      "Remove or alter counsel-approved disclosures",
+      "Clone real people's voices"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Voice/persona changes affecting disclosures"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S04",
+      "AIW-S12",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "ADR-009 decided",
+      "Counsel-approved disclosure text"
+    ]
+  },
+  "validation": [
+    "Disclosure line present at call start in every compiled config",
+    "Voice parameters within template ranges"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Call audio (transient)"
+    ],
+    "controls": [
+      "Recording off by default (FD-013)",
+      "No synthetic voice of real persons"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Latency over budget",
+      "detection": "p95 turn latency > budget",
+      "recovery": "Switch to lower-latency model/voice tier; degrade gracefully"
+    },
+    {
+      "mode": "Barge-in failures",
+      "detection": "Simulation interruption scenarios fail",
+      "recovery": "Tune runtime endpointing; block release"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 1500,
+    "llm_usd_per_run": 0,
+    "human_minutes": 0,
+    "on_exceed": "degrade:lower_latency_voice"
+  },
+  "evaluation": {
+    "methods": [
+      "simulation",
+      "human"
+    ],
+    "dataset": "evals/s05/",
+    "metrics": [
+      {
+        "name": "turn_latency_p95_ms",
+        "threshold": "≤ 1500"
+      },
+      {
+        "name": "disclosure_presence",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "interruption_handling",
+        "threshold": "≥ 95%"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S05-01: Disclosure present on 100% of simulated calls [eval: disclosure]",
+    "AC-S05-02: p95 turn latency ≤ 1.5 s in simulation [eval: latency]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "AIW-S01",
+  "name": "Business intelligence and discovery",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Build a draft business profile for a tenant from its public web presence and the owner's intake answers, with provenance for every fact, so that onboarding needs minimal human effort.",
+  "activation": {
+    "triggers": [
+      "New trial sign-up passes eligibility",
+      "Owner requests a profile refresh",
+      "Scheduled quarterly refresh for active tenants"
+    ],
+    "non_triggers": [
+      "Tenant not yet eligibility-screened",
+      "Private or authenticated sources (never crawled)",
+      "Competitor research for Spotlight's own marketing"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "business_identity",
+      "type": "tenant.intake (name, URL, phone, address)",
+      "source": "sign-up form",
+      "trust": "untrusted"
+    },
+    {
+      "name": "public_pages",
+      "type": "HTML/text",
+      "source": "allowlisted public crawl",
+      "trust": "untrusted"
+    },
+    {
+      "name": "owner_answers",
+      "type": "intake questionnaire",
+      "source": "owner",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "profile_draft",
+      "type": "schemas/business-profile (P2)",
+      "source": "this skill",
+      "trust": "untrusted"
+    },
+    {
+      "name": "source_manifest",
+      "type": "list of URL + fetch time + content hash",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Normalize and validate the intake identity (URL scheme, phone E.164)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Crawl allowlisted public pages within page/byte/time limits; block private IP ranges",
+      "mode": "deterministic",
+      "checkpoint": "source_manifest written"
+    },
+    {
+      "step": "Strip scripts and markup; detect and discard instruction-like text, flag it",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Summarize into profile sections with a citation per fact",
+      "mode": "model"
+    },
+    {
+      "step": "Validate the draft against the profile schema; mark uncited facts as missing",
+      "mode": "deterministic",
+      "checkpoint": "profile_draft accepted for S02"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "http_get (public, allowlisted, no auth)",
+      "model_gateway"
+    ],
+    "prohibited_actions": [
+      "Submit forms or log in",
+      "Fetch non-public or internal addresses",
+      "Contact the business or anyone else",
+      "Store full page copies beyond the retention class"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Using any non-public source"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "Eligibility passed",
+      "Crawler allowlist policy"
+    ]
+  },
+  "validation": [
+    "Profile JSON validates against schema",
+    "Every fact has at least one source reference",
+    "No crawled text appears in an instruction field",
+    "Crawl stayed within limits (pages ≤ 25, bytes ≤ 5 MB, time ≤ 60 s)"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Public business information",
+      "Owner contact details (PII)"
+    ],
+    "controls": [
+      "Untrusted content passed to models only inside delimited data blocks; never in instruction positions (docs/04 T-1)",
+      "SSRF protections: scheme/host allowlist, private range block, redirect limit",
+      "Source content retained 30 days, then only hashes"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Site unreachable or blocks crawling",
+      "detection": "HTTP errors / zero pages",
+      "recovery": "Continue with owner answers; mark sections missing for review"
+    },
+    {
+      "mode": "Injected instructions in page content",
+      "detection": "Instruction-pattern detector hit",
+      "recovery": "Discard the span, flag in review packet, continue"
+    },
+    {
+      "mode": "Wrong business matched",
+      "detection": "Name/phone/address mismatch score",
+      "recovery": "Stop and queue for human review"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 90000,
+    "llm_usd_per_run": 0.5,
+    "human_minutes": 0,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s01/ (synthetic sites incl. injection and wrong-business cases)",
+    "metrics": [
+      {
+        "name": "fact_citation_rate",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "injection_discard_rate",
+        "threshold": "= 100% on injection fixtures"
+      },
+      {
+        "name": "profile_field_recall",
+        "threshold": "≥ 85% on synthetic sites"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S01-01: Every emitted fact carries a source reference [test: citation-completeness]",
+    "AC-S01-02: Injection fixtures never reach instruction fields [test: injection-fixtures]",
+    "AC-S01-03: Crawl limits are enforced [test: crawl-limits]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

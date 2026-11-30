@@ -1,0 +1,42 @@
+# Founder Decision and Authorization Register (FD)
+
+Decisions only the Founder can make. Each has a recommendation with evidence. **Blocks** = the gate or phase that cannot proceed without it. Priority: **P-A** answer before G0 exit; **P-B** before P1/P2; **P-C** before pilot/launch.
+
+| ID | Decision | Recommendation | Blocks | Priority | Status |
+| --- | --- | --- | --- | --- | --- |
+| FD-001 | Accept the AUTH-001 foundation (charter, architecture, governance) | Accept with the open items carried forward | G0 | P-A | Open |
+| FD-002 | Dedicated **private** repository `spotlight-ai-workforce` + branch protection | Yes; migrate via AUTH-003 before any P2 code | P2 | P-A | Open |
+| FD-003 | Define "standard eligible customer" and excluded industries | Adopt the CR-ACQ-02 exclusion list; US-only; ≤ 1 location; inbound volume ≤ 2,000 min/mo at launch | P4 | P-B | Open |
+| FD-004 | Trial channel scope | Voice-first (CDR-006); customer-facing SMS only after conversion and A2P approval | P4 | P-B | Open |
+| FD-005 | Trial caps and number model | 250 voice min cap; new LC/runtime number with **conditional forwarding** from the business line; no porting; activation deadline 14 days | P4 | P-B | Open |
+| FD-006 | Monthly included usage and overage | ≈ 400 min included + disclosed overage (CDR-002); final numbers after P1 | P6 | P-B | Open |
+| FD-007 | When the $499/month starts | At go-live acceptance of the full workforce, not at authorization | P6 | P-C | Open |
+| FD-008 | Refund / failed-implementation policy for the $495 | Full refund if go-live acceptance is not reached within 30 days for reasons not caused by the customer | P6 | P-C | Open |
+| FD-009 | GHL agency plan facts and an AIW **test sub-account** | Confirm current plan (rebilling with markup reportedly needs SaaS Pro $497, S); authorize a free test sub-account, or approve its cost | P1 | P-B | Open |
+| FD-010 | Relationship to the client portal | Separate product, link-out only through P6 (Option A); shared identity later | P4 | P-B | Open |
+| FD-011 | Stripe account for AIW | **Separate Stripe account** under Spotlight's Stripe organization; Founder creates products/prices | P4 | P-B | Open |
+| FD-012 | Domain for the AIW customer app and email | Separate registrable domain (avoids same-site exposure with the portal) or approved subdomain controls | P4 | P-B | Open |
+| FD-013 | Default retention and recording | Transcripts 90 days; recordings off by default; tenant may enable with disclosure | P5 | P-C | Open |
+| FD-014 | Loaded labor rate for cost modeling | Confirm $40/h or provide the real rate | Model accuracy | P-B | Open |
+| FD-015 | Activate **AUTH-002** (P1 spikes) with budget cap | Activate; $150 cap; allow network access to provider domains | G1 | P-A | Open |
+| FD-016 | Engage counsel for the RISK-004 / [08 §4](../docs/08-risk-register.md#4-counsel-questions-to-schedule-before-p5) questions | Yes, scheduled to finish before P5 | G5 | P-B | Open |
+| FD-017 | Pilot cohort | First pilot on a Spotlight-owned test line, then ≤ 5 consenting design partners with a written pilot agreement | G5 | P-C | Open |
+| FD-018 | How Executive Project Direction input is recorded | Same as marketing-web: authoritative only when the Founder transmits and authorizes it; recorded as a directive in this register | Governance | P-A | Open |
+| FD-019 | Card required at trial sign-up? | No (CDR-003) | P4 | P-B | Open |
+| FD-020 | Confirm the v1 exclusion of outbound AI voice | Confirm (ADR-010) | P3 | P-A | Open |
+| FD-021 | Accept snippet-grade (S) evidence for any interim decision | No — require V-grade for ADR-009 and pricing | G1 | P-A | Open |
+| FD-022 | Resolve the marketing-web rule that `chris-pribyl` is read-only (OPEN-009) | Confirm that AIW interim work here is permitted, or direct where it should go | G0 | P-A | Open |
+
+## Additional authorizations that will be needed (not assumed)
+
+| Action | Tier | When |
+| --- | --- | --- |
+| Network allowlist for provider domains | 2 (environment change) | P1 |
+| Sandbox accounts and test numbers (spend) | 2 | P1 |
+| New Supabase/Vercel projects for AIW (non-production) | 2 | P2 |
+| GHL test sub-account and marketplace app | 2 | P1/P4 |
+| Stripe account creation, products, prices | 3 (Founder action) | P4/P6 |
+| Live numbers and routing for pilot tenants | 3 | P5 |
+| A2P brand/campaign submission per tenant | 4 | P6 |
+| Production data access and deployments | 3 | P5+ |
+| Publishing any public trial page or marketing claims | 3 | P6 |

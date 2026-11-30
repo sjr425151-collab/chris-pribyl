@@ -1,0 +1,152 @@
+{
+  "id": "AIW-S03",
+  "name": "Knowledge base engineering",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Compile approved facts into a versioned, tenant-scoped knowledge package (FAQ canon plus retrieval chunks) that agents can answer from without inventing information.",
+  "activation": {
+    "triggers": [
+      "Approved fact set changes",
+      "Template version requires a KB format change"
+    ],
+    "non_triggers": [
+      "Unapproved facts",
+      "Cross-tenant shared knowledge (prohibited)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "approved_facts",
+      "type": "fact_set (approved)",
+      "source": "review queue",
+      "trust": "trusted"
+    },
+    {
+      "name": "kb_policy",
+      "type": "template KB rules",
+      "source": "agent template",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "kb_package",
+      "type": "versioned KB (FAQ canon + chunks + embeddings refs)",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "kb_diff",
+      "type": "diff vs. previous version",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Generate FAQ canon from approved facts using template phrasing rules",
+      "mode": "model"
+    },
+    {
+      "step": "Chunk and embed; tag every row with tenant_id and kb_version",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Verify every FAQ answer is entailed by approved facts",
+      "mode": "model",
+      "checkpoint": "entailment report"
+    },
+    {
+      "step": "Diff against the previous version; publish as a new immutable version",
+      "mode": "deterministic",
+      "checkpoint": "kb_package published"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "model_gateway",
+      "vector_store (tenant-scoped)"
+    ],
+    "prohibited_actions": [
+      "Mix tenants in one index without tenant filter enforced in SQL",
+      "Include unapproved facts"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": [
+      "First KB version of a tenant"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S02",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "pgvector with RLS (ADR-003)"
+    ]
+  },
+  "validation": [
+    "Every chunk row has tenant_id and kb_version",
+    "Entailment check passes for every FAQ answer",
+    "Cross-tenant retrieval test returns zero foreign rows"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Business information"
+    ],
+    "controls": [
+      "RLS + tenant filter in the query function, not in the caller",
+      "Immutable versions; rollback by pointer"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Non-entailed FAQ answer",
+      "detection": "Entailment check fails",
+      "recovery": "Drop answer; flag"
+    },
+    {
+      "mode": "Embedding provider error",
+      "detection": "Adapter error",
+      "recovery": "Retry with backoff; keep previous version active"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 60000,
+    "llm_usd_per_run": 0.4,
+    "human_minutes": 0,
+    "on_exceed": "fail"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s03/",
+    "metrics": [
+      {
+        "name": "cross_tenant_rows",
+        "threshold": "= 0"
+      },
+      {
+        "name": "faq_entailment",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "retrieval_hit_at_3",
+        "threshold": "≥ 90%"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S03-01: Cross-tenant retrieval returns zero rows [test: isolation]",
+    "AC-S03-02: KB versions are immutable [test: immutability]",
+    "AC-S03-03: Hit@3 ≥ 90% on gold questions [eval: s03-retrieval]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "AIW-S14",
+  "name": "Performance and cost optimization",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Attribute every billable unit to a tenant, enforce budgets and breakers, and tune models, routes and caching to keep direct cost within the commercial targets without degrading quality.",
+  "activation": {
+    "triggers": [
+      "Monthly cost review",
+      "Breaker trip",
+      "Provider price change",
+      "Margin below target for any cohort"
+    ],
+    "non_triggers": [
+      "Quality-reducing changes without an eval comparison"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "cost_ledger",
+      "type": "per-tenant usage and cost",
+      "source": "ledger",
+      "trust": "trusted"
+    },
+    {
+      "name": "provider_invoices",
+      "type": "provider exports",
+      "source": "providers",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "margin_report",
+      "type": "per tenant and aggregate",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "optimization_proposals",
+      "type": "ranked levers with eval evidence",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Reconcile ledger with invoices",
+      "mode": "deterministic",
+      "checkpoint": "≥ 99% attributed"
+    },
+    {
+      "step": "Compute margins; flag p90 tenants",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Propose levers (caching, model per route, effort) per claude-api cost-optimize",
+      "mode": "model"
+    },
+    {
+      "step": "Validate each lever with S12 before rollout",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "ledger read",
+      "claude-api skill",
+      "tools/unit-economics.mjs"
+    ],
+    "prohibited_actions": [
+      "Change prices or plans (Founder only)",
+      "Roll out levers without eval evidence"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": [
+      "Any change affecting customer-visible behavior"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S12"
+    ],
+    "prerequisites": [
+      "Cost ledger (P2)"
+    ]
+  },
+  "validation": [
+    "Ledger completeness ≥ 99% vs invoices",
+    "Breakers trip at configured thresholds in tests"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Usage metadata"
+    ],
+    "controls": [
+      "No transcript content in cost data"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Unattributed cost",
+      "detection": "Reconciliation gap",
+      "recovery": "Work item; block margin report sign-off"
+    },
+    {
+      "mode": "Runaway usage",
+      "detection": "Breaker",
+      "recovery": "Degrade to message-taking; alert"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 1,
+    "human_minutes": 15,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "pilot"
+    ],
+    "dataset": "tools/unit-economics.assumptions.json; ledger fixtures",
+    "metrics": [
+      {
+        "name": "ledger_completeness",
+        "threshold": "≥ 99%"
+      },
+      {
+        "name": "aggregate_margin",
+        "threshold": "≥ 80% (target, unvalidated)"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S14-01: Breaker trips at 100% of budget in tests [test: breaker]",
+    "AC-S14-02: Unit-economics model is deterministic and tested [test: tools/unit-economics.test.mjs]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

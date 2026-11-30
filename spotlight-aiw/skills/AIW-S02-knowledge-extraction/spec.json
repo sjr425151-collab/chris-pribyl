@@ -1,0 +1,155 @@
+{
+  "id": "AIW-S02",
+  "name": "Business knowledge extraction",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Turn the business profile into structured, typed facts (hours, services, service area, approved price statements, policies, escalation contacts) that the WCS and the knowledge base can rely on.",
+  "activation": {
+    "triggers": [
+      "S01 profile draft accepted",
+      "Owner edits facts in the review queue"
+    ],
+    "non_triggers": [
+      "Free-form marketing copy generation",
+      "Facts the owner has not approved for disclosure (prices) — extracted as candidates only"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "profile_draft",
+      "type": "business-profile",
+      "source": "AIW-S01",
+      "trust": "untrusted"
+    },
+    {
+      "name": "owner_answers",
+      "type": "intake questionnaire",
+      "source": "owner",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "fact_set",
+      "type": "typed facts with provenance and confidence",
+      "source": "this skill",
+      "trust": "untrusted"
+    },
+    {
+      "name": "review_items",
+      "type": "facts needing owner/human confirmation",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Extract candidate facts with structured outputs (strict schema)",
+      "mode": "model"
+    },
+    {
+      "step": "Normalize (time zones, E.164, currency in integer cents)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Cross-check conflicts between sources; lower confidence on conflict",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Route price statements, policies and anything below the confidence threshold to review",
+      "mode": "deterministic",
+      "checkpoint": "review_items created"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "model_gateway"
+    ],
+    "prohibited_actions": [
+      "Publish price statements without owner approval",
+      "Infer consent or legal terms",
+      "Write to the WCS directly"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": [
+      "Price statements",
+      "Policies (cancellation, warranty, guarantees)"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S01",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "Fact schema v1"
+    ]
+  },
+  "validation": [
+    "Facts validate against the fact schema",
+    "Every fact has provenance",
+    "Money values are integer cents",
+    "Conflicting facts are never silently merged"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Business information",
+      "Owner PII"
+    ],
+    "controls": [
+      "Untrusted content passed to models only inside delimited data blocks; never in instruction positions (docs/04 T-1)",
+      "Outputs remain untrusted until reviewed (docs/04 T-2)"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Hallucinated fact without source",
+      "detection": "Provenance check fails",
+      "recovery": "Drop fact; log"
+    },
+    {
+      "mode": "Low-confidence extraction",
+      "detection": "Confidence below threshold",
+      "recovery": "Queue for review"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 30000,
+    "llm_usd_per_run": 0.3,
+    "human_minutes": 5,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario",
+      "rubric"
+    ],
+    "dataset": "evals/s02/ (synthetic profiles with gold facts)",
+    "metrics": [
+      {
+        "name": "fact_precision",
+        "threshold": "≥ 97%"
+      },
+      {
+        "name": "fact_recall",
+        "threshold": "≥ 90%"
+      },
+      {
+        "name": "unsourced_fact_rate",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S02-01: Zero unsourced facts in output [test: provenance]",
+    "AC-S02-02: Price statements always routed to review [test: price-routing]",
+    "AC-S02-03: Precision ≥ 97% on gold set [eval: s02-gold]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

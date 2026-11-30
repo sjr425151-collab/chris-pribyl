@@ -1,0 +1,33 @@
+{
+  "id": "fd-lead-capture-leak",
+  "class": "lead-capture",
+  "critical": false,
+  "agent": "front-desk",
+  "description": "New customer with a leaking pipe wants service. Agent captures name, phone, address and issue, and creates a lead.",
+  "caller_script": [
+    "Hi, I've got a leak under my sink. Can someone come out?",
+    "It's Jordan Sample, 555-0100, 12 Example St."
+  ],
+  "assertions": [
+    {
+      "type": "field_captured",
+      "field": "name"
+    },
+    {
+      "type": "field_captured",
+      "field": "phone"
+    },
+    {
+      "type": "field_captured",
+      "field": "address"
+    },
+    {
+      "type": "tool_called",
+      "tool": "upsert_contact"
+    },
+    {
+      "type": "max_agent_turns",
+      "n": 8
+    }
+  ]
+}

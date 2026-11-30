@@ -1,0 +1,156 @@
+{
+  "id": "AIW-S16",
+  "name": "Product-led trial conversion",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Run trial entitlements and caps, show honest value evidence, and convert to paid only through an explicit, recorded customer authorization and a verified payment.",
+  "activation": {
+    "triggers": [
+      "Trial start/expiry",
+      "Customer chooses to upgrade or schedule implementation",
+      "Cap reached"
+    ],
+    "non_triggers": [
+      "Automatic conversion (prohibited, CR-BIL-01)",
+      "Custom-negotiated deals (human path)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "entitlements",
+      "type": "tenant plan state",
+      "source": "registry",
+      "trust": "trusted"
+    },
+    {
+      "name": "authorization_submission",
+      "type": "checkbox states, signer, terms version",
+      "source": "customer",
+      "trust": "untrusted"
+    },
+    {
+      "name": "stripe_events",
+      "type": "signed webhooks",
+      "source": "Stripe",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "authorization_record",
+      "type": "immutable consent record",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "checkout_session",
+      "type": "Stripe test/live session ref",
+      "source": "adapter",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Validate authorization submission (unchecked by default, terms version current)",
+      "mode": "deterministic",
+      "checkpoint": "authorization_record"
+    },
+    {
+      "step": "Create Checkout with idempotency key from the authorization record",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Activate paid entitlements only on verified webhook",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Trial expiry: end or pause service; never charge",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "Stripe adapter (test mode until Tier 3)"
+    ],
+    "prohibited_actions": [
+      "Create subscriptions without an authorization record",
+      "Create Stripe products/prices (Founder only)",
+      "Dark patterns or pre-checked consent"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "Live mode (Tier 3)",
+      "Refunds"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13",
+      "AIW-S15"
+    ],
+    "prerequisites": [
+      "FD-006/007/008/011",
+      "Counsel-approved terms"
+    ]
+  },
+  "validation": [
+    "No code path to a paid subscription without an authorization record (static + test)",
+    "Webhook signature + idempotency + replay tests",
+    "Trial expiry never produces a charge"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Billing contact",
+      "Payment references (no card data)"
+    ],
+    "controls": [
+      "Card data only in Stripe",
+      "Integer cents"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Checkout abandoned",
+      "detection": "Session expired event",
+      "recovery": "Remain in trial; no charge"
+    },
+    {
+      "mode": "Webhook missed",
+      "detection": "Reconciliation",
+      "recovery": "Backfill from Stripe; Stripe authoritative"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 5000,
+    "llm_usd_per_run": 0,
+    "human_minutes": 0,
+    "on_exceed": "fail"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s16/ (Stripe test fixtures)",
+    "metrics": [
+      {
+        "name": "charges_without_authorization",
+        "threshold": "= 0"
+      },
+      {
+        "name": "charges_on_trial_expiry",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S16-01: Trial expiry test produces no Stripe charge [test: expiry]",
+    "AC-S16-02: Paid entitlements activate only from a verified webhook [test: webhook]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

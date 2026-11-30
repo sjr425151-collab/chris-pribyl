@@ -1,0 +1,126 @@
+{
+  "id": "AIW-S15",
+  "name": "Automated ROI measurement",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P2",
+  "purpose": "Compute and report the workforce's measurable outcomes (calls answered, after-hours captures, leads, bookings) from logged events, with any modeled value clearly labeled as an estimate.",
+  "activation": {
+    "triggers": [
+      "Weekly Executive Intelligence report",
+      "Trial value-evidence surface",
+      "Renewal review"
+    ],
+    "non_triggers": [
+      "Marketing claims about aggregate results (needs separate review)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "events",
+      "type": "domain events",
+      "source": "event store",
+      "trust": "trusted"
+    },
+    {
+      "name": "owner_assumptions",
+      "type": "avg job value, close rate",
+      "source": "owner",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "roi_report",
+      "type": "metrics + labeled estimates",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Aggregate counted outcomes from events",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Apply owner-provided assumptions to model value; label as estimate",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Narrative summary constrained to computed numbers",
+      "mode": "model",
+      "checkpoint": "numbers cross-checked"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "event store read",
+      "dataviz/pdf skills"
+    ],
+    "prohibited_actions": [
+      "Report modeled values as measured",
+      "Compare to other tenants by name"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": []
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S10"
+    ],
+    "prerequisites": [
+      "Event schemas"
+    ]
+  },
+  "validation": [
+    "Every number in the narrative matches a computed metric",
+    "Estimates carry an 'estimate' label and their assumptions"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Aggregated tenant metrics"
+    ],
+    "controls": [
+      "Tenant-scoped queries only"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Narrative number mismatch",
+      "detection": "Cross-check",
+      "recovery": "Regenerate; fall back to table-only report"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 60000,
+    "llm_usd_per_run": 0.2,
+    "human_minutes": 0,
+    "on_exceed": "degrade:table_only"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "rubric"
+    ],
+    "dataset": "evals/s15/",
+    "metrics": [
+      {
+        "name": "narrative_number_mismatch",
+        "threshold": "= 0"
+      },
+      {
+        "name": "unlabeled_estimates",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S15-01: Narrative numbers always equal computed metrics [test: cross-check]",
+    "AC-S15-02: Modeled values always labeled [test: labels]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

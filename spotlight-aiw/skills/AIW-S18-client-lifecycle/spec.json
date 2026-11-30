@@ -1,0 +1,145 @@
+{
+  "id": "AIW-S18",
+  "name": "Client lifecycle administration",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P2",
+  "purpose": "Administer the tenant lifecycle — onboarding, plan changes, pause, cancellation, teardown, data export and deletion — consistently, with customer-safe phone handback and retention compliance.",
+  "activation": {
+    "triggers": [
+      "Plan change",
+      "Pause/cancel request",
+      "Trial expiry without conversion",
+      "Data export/deletion request"
+    ],
+    "non_triggers": [
+      "Billing disputes (human path)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "lifecycle_request",
+      "type": "request with actor and reason",
+      "source": "customer/staff",
+      "trust": "untrusted"
+    },
+    {
+      "name": "tenant_state",
+      "type": "registry",
+      "source": "registry",
+      "trust": "trusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "lifecycle_record",
+      "type": "state transition with audit",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "teardown_report",
+      "type": "resources released, data deleted",
+      "source": "S11",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Authorize request (actor, MFA for staff, reauth for destructive)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Transition state machine",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Guide owner to restore call forwarding before number release",
+      "mode": "deterministic",
+      "checkpoint": "forwarding restored or grace period"
+    },
+    {
+      "step": "Teardown and deletion jobs after grace period (Tier 4 in production)",
+      "mode": "deterministic",
+      "checkpoint": "teardown_report"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "registry",
+      "S11 teardown jobs"
+    ],
+    "prohibited_actions": [
+      "Delete data before the grace period",
+      "Release numbers while still forwarded"
+    ],
+    "max_tier": 4,
+    "requires_human_approval_for": [
+      "Production deletion",
+      "Number release"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S11",
+      "AIW-S13",
+      "AIW-S16"
+    ],
+    "prerequisites": [
+      "Retention policy (FD-013)"
+    ]
+  },
+  "validation": [
+    "State machine tests",
+    "Teardown leaves zero tagged resources",
+    "Deletion verified by query"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "All tenant data"
+    ],
+    "controls": [
+      "Export in a machine-readable format",
+      "Deletion logs keep only identifiers"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Customer still forwarding to released number",
+      "detection": "Probe of business line",
+      "recovery": "Delay release; notify owner"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 0,
+    "human_minutes": 5,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s18/",
+    "metrics": [
+      {
+        "name": "orphan_resources",
+        "threshold": "= 0"
+      },
+      {
+        "name": "premature_deletions",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S18-01: Teardown leaves zero tagged resources [test: teardown]",
+    "AC-S18-02: No deletion before grace period [test: grace]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

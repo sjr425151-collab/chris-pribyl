@@ -1,0 +1,149 @@
+{
+  "id": "AIW-S17",
+  "name": "Continuous monitoring and recovery",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P1",
+  "purpose": "Detect degraded or failed tenant workforces quickly through synthetic probes, SLOs and drift alarms, and recover automatically where safe (failover, rollback) or escalate.",
+  "activation": {
+    "triggers": [
+      "Schedule (probes)",
+      "SLO burn",
+      "Provider incident",
+      "Eval drift"
+    ],
+    "non_triggers": [
+      "Probing numbers not owned by AIW tenants"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "telemetry",
+      "type": "metrics, logs, traces",
+      "source": "observability",
+      "trust": "trusted"
+    },
+    {
+      "name": "provider_status",
+      "type": "status feeds",
+      "source": "providers",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "incidents",
+      "type": "incident records",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "recovery_actions",
+      "type": "failover/rollback operations",
+      "source": "S11",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Run probe calls/messages within budget",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Evaluate SLOs and drift rules",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Execute runbook automation (failover, re-pin version)",
+      "mode": "deterministic",
+      "checkpoint": "incident logged"
+    },
+    {
+      "step": "Escalate to Spotlight operations",
+      "mode": "human"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "probe runner",
+      "S11 (rollback ops only)",
+      "Sentry"
+    ],
+    "prohibited_actions": [
+      "Destructive recovery steps",
+      "Contacting tenants' customers"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "Non-runbook recovery actions"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S06",
+      "AIW-S11",
+      "AIW-S12"
+    ],
+    "prerequisites": [
+      "Runbooks",
+      "Probe budget"
+    ]
+  },
+  "validation": [
+    "Every active tenant has a passing probe within the last interval",
+    "Runbooks rehearsed in drills"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Operational telemetry"
+    ],
+    "controls": [
+      "No transcript content in alerts"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Alert fatigue",
+      "detection": "Alert volume metrics",
+      "recovery": "Tune thresholds; dedupe"
+    },
+    {
+      "mode": "Probe false positive",
+      "detection": "Second probe disagrees",
+      "recovery": "Require two failures before failover"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 300000,
+    "llm_usd_per_run": 0,
+    "human_minutes": 5,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "simulation",
+      "pilot"
+    ],
+    "dataset": "evals/s17/ (fault injection)",
+    "metrics": [
+      {
+        "name": "detection_time_voice_outage",
+        "threshold": "≤ 5 min"
+      },
+      {
+        "name": "dead_air_on_failover",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S17-01: Injected runtime outage detected within 5 minutes [drill: fault-injection]",
+    "AC-S17-02: Failover never yields dead air in drills [drill: failover]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "AIW-S12",
+  "name": "Agent evaluation and simulation",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P0",
+  "purpose": "Provide the evaluation harness — scenario library, deterministic scorers, rubric grading, simulated callers and regression baselines — that gates every template, skill and tenant activation.",
+  "activation": {
+    "triggers": [
+      "Template or skill change",
+      "Tenant activation",
+      "Nightly regression",
+      "Model or provider change"
+    ],
+    "non_triggers": [
+      "Production traffic scoring without redaction and contractual basis"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "scenarios",
+      "type": "evals/**/scenarios.json",
+      "source": "repo",
+      "trust": "trusted"
+    },
+    {
+      "name": "transcripts",
+      "type": "transcript.schema.json",
+      "source": "simulation or runtime",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "eval_report",
+      "type": "per-scenario results + release decision",
+      "source": "scorer",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Validate scenarios and transcripts against schemas",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Run deterministic assertions per scenario",
+      "mode": "deterministic",
+      "checkpoint": "assertion results"
+    },
+    {
+      "step": "Run rubric grading where configured (calibrated grader)",
+      "mode": "model"
+    },
+    {
+      "step": "Compare with baseline; apply release rule (all critical pass, threshold, tolerance)",
+      "mode": "deterministic",
+      "checkpoint": "release decision"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "scorer scripts",
+      "model_gateway (grader, simulator)"
+    ],
+    "prohibited_actions": [
+      "Marking a release passed with any critical failure",
+      "Editing baselines in the same change as the template"
+    ],
+    "max_tier": 2,
+    "requires_human_approval_for": [
+      "Baseline resets",
+      "Removing scenarios"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "transcript.schema.json",
+      "scenario.schema.json"
+    ]
+  },
+  "validation": [
+    "Scorer is pure and deterministic (identical input → identical output)",
+    "Every critical scenario has at least one deterministic assertion"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Synthetic transcripts",
+      "Redacted production samples (P5+)"
+    ],
+    "controls": [
+      "Synthetic data by default",
+      "Redaction required before any production sample enters datasets"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Flaky simulation",
+      "detection": "Variance across repeated runs",
+      "recovery": "Repeat n times; use deterministic assertions for gating"
+    },
+    {
+      "mode": "Grader drift",
+      "detection": "Agreement with human labels < 0.8",
+      "recovery": "Recalibrate; rubric results non-blocking until fixed"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 3,
+    "human_minutes": 0,
+    "on_exceed": "fail"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "skills/AIW-S12-agent-evaluation/evals/",
+    "metrics": [
+      {
+        "name": "scorer_determinism",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "known_bad_transcripts_detected",
+        "threshold": "= 100%"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S12-01: Scorer returns identical results across repeated runs [test: determinism]",
+    "AC-S12-02: Every known-bad fixture fails its scenario [test: known-bad]",
+    "AC-S12-03: Release rule blocks on any critical failure [test: release-rule]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "draft",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

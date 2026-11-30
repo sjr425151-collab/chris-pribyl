@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spotlight-aiw.internal/schemas/skill-spec.schema.json",
+  "title": "AIW skill specification",
+  "description": "Every AIW-Sxx skill spec must satisfy this schema. Enforced by tools/validate-skills.mjs (a dependency-free subset validator). See docs/04-skill-specification-framework.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "owner", "priority", "purpose", "activation", "inputs", "outputs", "procedure", "authority", "dependencies", "validation", "security_privacy", "failure_modes", "budgets", "evaluation", "acceptance_criteria", "versioning"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^AIW-S(0[1-9]|1[0-8])$" },
+    "name": { "type": "string", "minLength": 3 },
+    "kind": { "enum": ["dev", "runtime", "both"] },
+    "owner": { "type": "string", "minLength": 3 },
+    "priority": { "enum": ["P0", "P1", "P2"] },
+    "purpose": { "type": "string", "minLength": 20 },
+    "activation": {
+      "type": "object", "additionalProperties": false, "required": ["triggers", "non_triggers"],
+      "properties": {
+        "triggers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "non_triggers": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "inputs": { "$ref": "#/$defs/io" },
+    "outputs": { "$ref": "#/$defs/io" },
+    "procedure": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["step", "mode"],
+        "properties": {
+          "step": { "type": "string" },
+          "mode": { "enum": ["deterministic", "model", "human"] },
+          "checkpoint": { "type": "string" }
+        }
+      }
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["permitted_tools", "prohibited_actions", "max_tier", "requires_human_approval_for"],
+      "properties": {
+        "permitted_tools": { "type": "array", "items": { "type": "string" } },
+        "prohibited_actions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "max_tier": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "requires_human_approval_for": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dependencies": {
+      "type": "object", "additionalProperties": false, "required": ["skills", "prerequisites"],
+      "properties": {
+        "skills": { "type": "array", "items": { "type": "string", "pattern": "^AIW-S(0[1-9]|1[0-8])$" } },
+        "prerequisites": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "validation": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "security_privacy": {
+      "type": "object", "additionalProperties": false, "required": ["data_classes", "controls"],
+      "properties": {
+        "data_classes": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "controls": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "failure_modes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["mode", "detection", "recovery"],
+        "properties": { "mode": { "type": "string" }, "detection": { "type": "string" }, "recovery": { "type": "string" } }
+      }
+    },
+    "budgets": {
+      "type": "object", "additionalProperties": false, "required": ["latency_p95_ms", "llm_usd_per_run", "human_minutes", "on_exceed"],
+      "properties": {
+        "latency_p95_ms": { "type": ["integer", "null"], "minimum": 0 },
+        "llm_usd_per_run": { "type": "number", "minimum": 0 },
+        "human_minutes": { "type": "number", "minimum": 0 },
+        "on_exceed": { "type": "string", "pattern": "^(fail|queue_for_human|degrade:[a-z_-]+)$" }
+      }
+    },
+    "evaluation": {
+      "type": "object", "additionalProperties": false, "required": ["methods", "dataset", "metrics"],
+      "properties": {
+        "methods": { "type": "array", "minItems": 1, "items": { "enum": ["deterministic", "scenario", "rubric", "simulation", "human", "pilot"] } },
+        "dataset": { "type": "string" },
+        "metrics": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "threshold"],
+            "properties": { "name": { "type": "string" }, "threshold": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "acceptance_criteria": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^AC-S(0[1-9]|1[0-8])-[0-9]{2}: .+\\[.+\\]$" } },
+    "versioning": {
+      "type": "object", "additionalProperties": false, "required": ["version", "status", "change_governance"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "status": { "enum": ["draft", "proposed", "approved", "deprecated"] },
+        "change_governance": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "io": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "type", "trust"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "source": { "type": "string" },
+          "trust": { "enum": ["trusted", "untrusted"] }
+        }
+      }
+    }
+  }
+}

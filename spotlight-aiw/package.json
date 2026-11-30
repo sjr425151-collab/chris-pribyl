@@ -1,0 +1,16 @@
+{
+  "name": "spotlight-aiw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spotlight AI Workforce — foundation tooling (AUTH-001). No runtime dependencies.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node tools/validate-skills.mjs",
+    "test": "node --test tools/*.test.mjs skills/*/scripts/*.test.mjs",
+    "economics": "node tools/unit-economics.mjs",
+    "eval:seed": "node skills/AIW-S12-agent-evaluation/scripts/score.mjs skills/AIW-S12-agent-evaluation/evals/scenarios skills/AIW-S12-agent-evaluation/evals/transcripts-good",
+    "check": "npm run validate && npm test"
+  }
+}

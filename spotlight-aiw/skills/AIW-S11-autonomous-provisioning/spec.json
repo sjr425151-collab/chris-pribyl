@@ -1,0 +1,176 @@
+{
+  "id": "AIW-S11",
+  "name": "Autonomous client provisioning",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P0",
+  "purpose": "Reconcile a tenant's approved WCS and template versions into provider resources through plan, apply, verify and activate steps that are idempotent, auditable and reversible.",
+  "activation": {
+    "triggers": [
+      "Approved WCS version",
+      "Template upgrade for a tenant",
+      "Drift detected",
+      "Teardown"
+    ],
+    "non_triggers": [
+      "Unapproved WCS drafts",
+      "Production apply without Tier 3 authorization"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "wcs",
+      "type": "approved WCS version",
+      "source": "WCS store",
+      "trust": "trusted"
+    },
+    {
+      "name": "observed_state",
+      "type": "provider snapshots",
+      "source": "adapters",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "plan",
+      "type": "diff of operations",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "apply_log",
+      "type": "operations with op keys and results",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "activation_record",
+      "type": "verification evidence",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Validate WCS against schema and policy",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Compile configs (pure function)",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Run S12 eval gate on compiled configs",
+      "mode": "deterministic",
+      "checkpoint": "eval pass"
+    },
+    {
+      "step": "Compute plan vs. observed state",
+      "mode": "deterministic",
+      "checkpoint": "plan stored"
+    },
+    {
+      "step": "Apply operations with op keys; durable workflow",
+      "mode": "deterministic"
+    },
+    {
+      "step": "Verify via probes; activate",
+      "mode": "deterministic",
+      "checkpoint": "activation_record"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "adapters (agency scope only here)",
+      "workflow engine"
+    ],
+    "prohibited_actions": [
+      "Destructive operations inside apply (separate Tier 4 jobs)",
+      "Apply a plan that differs from the reviewed plan"
+    ],
+    "max_tier": 3,
+    "requires_human_approval_for": [
+      "First activation of a tenant (trial review)",
+      "Destructive operations"
+    ]
+  },
+  "dependencies": {
+    "skills": [
+      "AIW-S03",
+      "AIW-S06",
+      "AIW-S07",
+      "AIW-S12",
+      "AIW-S13"
+    ],
+    "prerequisites": [
+      "WCS v1 schema",
+      "Adapters with stub contract tests"
+    ]
+  },
+  "validation": [
+    "Re-apply of an applied plan is a no-op",
+    "Every resource tagged with aiw_tenant_id and aiw_op_key",
+    "Plan hash matches the approved plan at apply time"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "Tenant configuration",
+      "Provider credentials (by reference)"
+    ],
+    "controls": [
+      "Agency-scope credentials confined to this service",
+      "Audit event per operation"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Partial apply",
+      "detection": "Step failure",
+      "recovery": "Resume from last op key; compensate if needed"
+    },
+    {
+      "mode": "Drift",
+      "detection": "Reconciliation diff",
+      "recovery": "Work item; never silent overwrite of owner changes"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": 600000,
+    "llm_usd_per_run": 2,
+    "human_minutes": 15,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "simulation",
+      "pilot"
+    ],
+    "dataset": "evals/s11/ (synthetic tenants on stubs)",
+    "metrics": [
+      {
+        "name": "reapply_noop",
+        "threshold": "= 100%"
+      },
+      {
+        "name": "orphan_resources_after_teardown",
+        "threshold": "= 0"
+      },
+      {
+        "name": "median_human_minutes_trial",
+        "threshold": "≤ 15"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S11-01: Second apply produces zero operations [test: idempotency]",
+    "AC-S11-02: Teardown leaves zero tagged resources [test: teardown]",
+    "AC-S11-03: Median trial human minutes ≤ 15 on 20 synthetic trials [pilot: V4]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "AIW-S13",
+  "name": "Security, privacy and compliance",
+  "kind": "both",
+  "owner": "Engineering (AI agent) under Founder approval",
+  "priority": "P0",
+  "purpose": "Define and enforce the policies every other capability inherits: tenant isolation, consent, quiet hours, disclosures, retention, redaction, secrets handling and injection defenses, with tests that are never skipped.",
+  "activation": {
+    "triggers": [
+      "Any new table, storage path, adapter or messaging capability",
+      "Policy change from counsel",
+      "Security review of a PR"
+    ],
+    "non_triggers": [
+      "Drafting legal text (prohibited; counsel only)"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "policy_sources",
+      "type": "counsel guidance, A2P rules (marketing-web docs/07)",
+      "source": "Founder/counsel",
+      "trust": "trusted"
+    },
+    {
+      "name": "change_under_review",
+      "type": "PR diff",
+      "source": "repo",
+      "trust": "untrusted"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "policy_rules",
+      "type": "gateway policy config",
+      "source": "this skill",
+      "trust": "trusted"
+    },
+    {
+      "name": "review_findings",
+      "type": "security review report",
+      "source": "this skill",
+      "trust": "trusted"
+    }
+  ],
+  "procedure": [
+    {
+      "step": "Map change to threat model rows (docs/08 §2)",
+      "mode": "model"
+    },
+    {
+      "step": "Require isolation/webhook/consent tests for new surfaces",
+      "mode": "deterministic",
+      "checkpoint": "tests present"
+    },
+    {
+      "step": "Run security-review on the diff",
+      "mode": "model"
+    },
+    {
+      "step": "Block merge on unresolved high findings",
+      "mode": "deterministic"
+    }
+  ],
+  "authority": {
+    "permitted_tools": [
+      "security-review skill",
+      "supabase advisors (read)",
+      "repo read"
+    ],
+    "prohibited_actions": [
+      "Disable or skip isolation, webhook or consent tests",
+      "Draft legal text"
+    ],
+    "max_tier": 1,
+    "requires_human_approval_for": [
+      "Any policy relaxation"
+    ]
+  },
+  "dependencies": {
+    "skills": [],
+    "prerequisites": [
+      "Threat model",
+      "Counsel answers (docs/08 §4)"
+    ]
+  },
+  "validation": [
+    "Every table has an isolation test",
+    "Every messaging path checks consent",
+    "Secret scanning passes"
+  ],
+  "security_privacy": {
+    "data_classes": [
+      "All"
+    ],
+    "controls": [
+      "Default deny",
+      "Least privilege",
+      "Retention jobs",
+      "PII redaction for analytics/evals"
+    ]
+  },
+  "failure_modes": [
+    {
+      "mode": "Missing isolation test",
+      "detection": "CI coverage check",
+      "recovery": "Block merge"
+    },
+    {
+      "mode": "Consent bypass",
+      "detection": "Gateway policy test",
+      "recovery": "Block release; incident review"
+    }
+  ],
+  "budgets": {
+    "latency_p95_ms": null,
+    "llm_usd_per_run": 1,
+    "human_minutes": 10,
+    "on_exceed": "queue_for_human"
+  },
+  "evaluation": {
+    "methods": [
+      "deterministic",
+      "scenario"
+    ],
+    "dataset": "evals/s13/ (policy fixtures, injection suite)",
+    "metrics": [
+      {
+        "name": "tables_without_isolation_tests",
+        "threshold": "= 0"
+      },
+      {
+        "name": "consent_bypass_cases",
+        "threshold": "= 0"
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    "AC-S13-01: CI fails when a table lacks an isolation test [test: coverage]",
+    "AC-S13-02: Gateway denies messaging without valid consent in all fixtures [test: consent]"
+  ],
+  "versioning": {
+    "version": "0.1.0",
+    "status": "proposed",
+    "change_governance": "Semver per docs/04 §6. Patch: reviewer. Minor: reviewer + eval pass. Major (contract, authority, tier or budget increase): Founder + eval pass + migration note."
+  }
+}
