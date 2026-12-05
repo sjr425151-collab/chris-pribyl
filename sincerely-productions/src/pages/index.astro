@@ -1,0 +1,262 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+import { categories, portfolio, src } from '../data/photos';
+import signatureSrc from '../assets/signature.png';
+
+const signature = await getImage({ src: signatureSrc, widths: [440, 660, 900], format: 'webp', quality: 88 });
+const sigSizes = '(min-width: 1530px) 520px, (min-width: 648px) 34vw, 220px';
+const signatureSmall = await getImage({ src: signatureSrc, width: 240, format: 'webp', quality: 90 });
+
+// Preload the opening frame (LCP).
+const heroImg = await getImage({ src: src('studio-session'), widths: [640, 960, 1280, 1920, 2560], format: 'webp', quality: 80 });
+const heroSizes = '100vw';
+
+const statement = 'Made to be felt, not just seen.'.split(' ');
+const counts = Object.fromEntries(categories.map((c) => [c.id, portfolio.filter((p) => p.category === c.id).length]));
+
+// Scene 03 compositions
+const grid = ['court-01', 'live-01', 'live-02', 'portrait-yellow', 'night-violet', 'portrait-green', 'portrait-crimson', 'live-03', 'portrait-lettered'];
+const row = [
+  { id: 'silhouette-01', size: 's' },
+  { id: 'silhouette-02', size: 'm' },
+  { id: 'silhouette-03', size: 'xl' },
+  { id: 'silhouette-04', size: 'l' },
+  { id: 'silhouette-05', size: 'm' },
+  { id: 'silhouette-06', size: 's' },
+];
+const year = new Date().getFullYear();
+const INITIAL = 20;
+---
+<Base preload={[{ srcset: signature.srcSet.attribute, sizes: sigSizes }, { srcset: heroImg.srcSet.attribute, sizes: heroSizes }]}>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label={`${site.name} — back to top`}>
+      <img src={signatureSmall.src} width="120" height="111" alt="" />
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Inquire</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Scene 01 — Opening -->
+    <section class="hero" id="top" aria-label="Opening">
+      <div class="hero__frame" data-hero-frame>
+        <Photo id="studio-session" class="hero__img" eager sizes={heroSizes} widths={[640, 960, 1280, 1920, 2560]} focus="60% 40%" data-hero-img="" />
+      </div>
+      <div class="hero__content" data-hero-content>
+        <h1 class="hero__title">
+          <span class="visually-hidden">{site.name}</span>
+          <img class="hero__sig" src={signature.src} srcset={signature.srcSet.attribute} sizes={sigSizes} width="900" height="832" alt="" fetchpriority="high" decoding="async" />
+        </h1>
+        <p class="hero__tagline">Every project is chosen with intention.<br />Every frame is created sincerely.</p>
+      </div>
+      <div class="hero__meta" data-hero-meta>
+        <span>Photography</span>
+        <span>{site.established}</span>
+      </div>
+      <a class="hero__scroll" href="#philosophy" data-hero-meta>
+        <span>Scroll</span><i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- Scene 02 — Creative introduction -->
+    <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <p class="eyebrow">01 — Philosophy</p>
+      <h2 class="statement" id="philosophy-title" data-statement>
+        {statement.map((w, i) => <span class="w">{i >= 4 ? <em>{w}</em> : w}{' '}</span>)}
+      </h2>
+      <div class="philosophy__grid">
+        <figure class="ph ph--tall" data-reveal>
+          <div class="ph__inner" data-parallax="0.12">
+            <Photo id="silhouette-03" sizes="(min-width: 900px) 34vw, 70vw" />
+          </div>
+        </figure>
+        <figure class="ph ph--wide" data-reveal>
+          <div class="ph__inner" data-parallax="0.2">
+            <Photo id="lake-sunset" sizes="(min-width: 900px) 30vw, 80vw" />
+          </div>
+        </figure>
+        <div class="philosophy__text">
+          <p>Artists, travel and fashion — photographed with intention, creativity, and respect for the story behind it.</p>
+          <p class="philosophy__craft">{site.craft}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 03 — Selected work -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <p class="eyebrow">02 — Selected Work</p>
+        <h2 class="section-title" id="work-title">Selected <em>work</em></h2>
+      </header>
+
+      <div class="gallery-wrap" data-scene="grid">
+        <div class="gallery gallery--grid" role="group" aria-label="Artists — a grid of nine portraits that opens onto a single frame">
+          {grid.map((id, i) => (
+            <figure class:list={['gallery__item', i === 4 && 'is-center']}>
+              <Photo id={id} sizes={i === 4 ? '100vw' : '(min-width: 900px) 34vw, 60vw'} widths={i === 4 ? [640, 960, 1280, 1920, 2560] : [480, 800, 1200]} />
+            </figure>
+          ))}
+        </div>
+        <div class="gallery-caption gallery-caption--center" data-caption>
+          <p class="eyebrow">Artists</p>
+          <p class="gallery-caption__text">Every frame is<br /><em>created sincerely.</em></p>
+        </div>
+      </div>
+
+      <div class="interlude interlude--left">
+        <p class="eyebrow">Artists</p>
+        <p>On stage, in studio and on the street.</p>
+      </div>
+
+      <div class="gallery-wrap" data-scene="row">
+        <div class="gallery gallery--row" role="group" aria-label="Artists — a studio series of silhouettes and hanging telephone receivers">
+          {row.map((r) => (
+            <figure class={`gallery__item gallery__item--${r.size}`}>
+              <Photo id={r.id} sizes={r.size === 'xl' ? '(min-width: 900px) 40vw, 80vw' : '(min-width: 900px) 20vw, 40vw'} widths={[400, 800, 1200]} />
+            </figure>
+          ))}
+        </div>
+        <div class="gallery-caption gallery-caption--below" data-caption>
+          <p class="eyebrow">The series</p>
+          <p class="gallery-caption__text">Chosen with <em>intention.</em></p>
+        </div>
+      </div>
+
+      <div class="interlude interlude--right">
+        <p>Every project is approached with intention, creativity, and respect for the story behind it.</p>
+      </div>
+
+      <div class="gallery-wrap" data-scene="one">
+        <div class="gallery gallery--one" role="group" aria-label="Travel">
+          <figure class="gallery__item">
+            <Photo id="coast-01" sizes="(min-width: 900px) 160vw, 300vw" widths={[960, 1600, 2560]} />
+          </figure>
+        </div>
+        <div class="gallery-caption gallery-caption--corner" data-caption>
+          <p class="eyebrow">Travel</p>
+          <p class="gallery-caption__text">Made to be <em>felt.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 04 — Portfolio -->
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <header class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">03 — Portfolio</p>
+          <h2 class="section-title" id="portfolio-title">Port<em>folio</em></h2>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Filter the portfolio" data-filters>
+          <button type="button" aria-pressed="true" data-filter="all">All <sup>{portfolio.length}</sup></button>
+          {categories.map((c) => (
+            <button type="button" aria-pressed="false" data-filter={c.id}>{c.label} <sup>{counts[c.id]}</sup></button>
+          ))}
+        </div>
+      </header>
+      <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+      <ul class="masonry" id="portfolio-grid" data-masonry data-collapsed>
+        {portfolio.map((p, i) => (
+          <li class="masonry__item" data-category={p.category} data-extra={i >= INITIAL ? '' : undefined}>
+            <button type="button" class="tile" data-open aria-label={`View larger: ${p.alt}`}>
+              <Photo id={p.id} sizes="(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 50vw" widths={[400, 700, 1000, 1600]} />
+              <span class="tile__label" aria-hidden="true">{categories.find((c) => c.id === p.category)?.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="more" data-more>
+        <button type="button" aria-controls="portfolio-grid" aria-expanded="false">View the full archive — {portfolio.length} photographs</button>
+      </div>
+
+      <dialog class="lightbox" aria-label="Photograph viewer" data-lightbox>
+        <div class="lightbox__stage">
+          <img class="lightbox__img" alt="" data-lb-img />
+        </div>
+        <div class="lightbox__bar">
+          <p class="lightbox__count" data-lb-count></p>
+          <p class="lightbox__caption" data-lb-caption></p>
+          <div class="lightbox__nav">
+            <button type="button" data-lb-prev aria-label="Previous photograph">Prev</button>
+            <button type="button" data-lb-next aria-label="Next photograph">Next</button>
+            <button type="button" data-lb-close aria-label="Close viewer">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Scene 05 — Behind the lens -->
+    <section class="lens" id="about" aria-labelledby="lens-title">
+      <p class="eyebrow">04 — Behind the Lens</p>
+      <div class="lens__grid">
+        <div class="lens__media">
+          <figure class="ph lens__a" data-reveal>
+            <div class="ph__inner" data-parallax="0.1">
+              <Photo id="lighthouse" sizes="(min-width: 900px) 44vw, 90vw" focus="62% 50%" />
+            </div>
+          </figure>
+          <figure class="ph lens__b" data-reveal>
+            <div class="ph__inner" data-parallax="0.22">
+              <Photo id="cherry-tree" sizes="(min-width: 900px) 22vw, 50vw" />
+            </div>
+          </figure>
+        </div>
+        <div class="lens__text">
+          <h2 class="section-title" id="lens-title">How it all <em>started</em></h2>
+          {site.story.paragraphs.map((p, i) => <p class:list={[i === 0 && 'lead']}>{p}</p>)}
+          <p class="lens__signoff">{site.story.signoff}</p>
+          <img class="lens__sig" src={signatureSmall.src} width="240" height="222" alt="" loading="lazy" />
+        </div>
+      </div>
+      <blockquote class="dedication">
+        <p>“{site.dedication}”</p>
+      </blockquote>
+    </section>
+
+    <!-- Scene 06 — Project inquiries -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__media" data-contact-media>
+        <Photo id="dusk-horizon" sizes="100vw" widths={[640, 960, 1280, 1920]} focus="50% 70%" />
+      </div>
+      <div class="contact__inner">
+        <p class="eyebrow">05 — Project Inquiries</p>
+        <h2 class="contact__title" id="contact-title">Craft before <em>commerce.</em></h2>
+        <p class="contact__copy">{site.inquiryCopy}</p>
+        <a class="cta" href={site.inquiryUrl} target="_blank" rel="noopener">
+          <span>Begin an inquiry</span><span class="cta__arrow" aria-hidden="true">→</span>
+          <span class="visually-hidden">(opens the inquiry form in a new tab)</span>
+        </a>
+        <ul class="socials">
+          {site.socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener me">
+                <span class="socials__label">{s.label}</span>
+                <span class="socials__handle">{s.handle}</span>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src={signatureSmall.src} width="120" height="111" alt="" loading="lazy" />
+    <p>{site.name} · {site.established}</p>
+    <p>© {year} {site.name}</p>
+  </footer>
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>
