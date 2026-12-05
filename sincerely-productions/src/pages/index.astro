@@ -13,6 +13,7 @@ const signatureSmall = await getImage({ src: signatureSrc, width: 240, format: '
 // Preload the opening frame (LCP).
 const heroImg = await getImage({ src: src('studio-session'), widths: [640, 960, 1280, 1920, 2560], format: 'webp', quality: 80 });
 const heroSizes = '100vw';
+const ogImg = await getImage({ src: src('studio-session'), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
 
 const statement = 'Made to be felt, not just seen.'.split(' ');
 const counts = Object.fromEntries(categories.map((c) => [c.id, portfolio.filter((p) => p.category === c.id).length]));
@@ -30,7 +31,7 @@ const row = [
 const year = new Date().getFullYear();
 const INITIAL = 20;
 ---
-<Base preload={[{ srcset: signature.srcSet.attribute, sizes: sigSizes }, { srcset: heroImg.srcSet.attribute, sizes: heroSizes }]}>
+<Base ogImage={ogImg.src} preload={[{ srcset: signature.srcSet.attribute, sizes: sigSizes }, { srcset: heroImg.srcSet.attribute, sizes: heroSizes }]}>
   <header class="site-header">
     <a class="brand" href="#top" aria-label={`${site.name} — back to top`}>
       <img src={signatureSmall.src} width="120" height="111" alt="" />
@@ -59,8 +60,8 @@ const INITIAL = 20;
         <p class="hero__tagline">Every project is chosen with intention.<br />Every frame is created sincerely.</p>
       </div>
       <div class="hero__meta" data-hero-meta>
-        <span>Photography</span>
-        <span>{site.established}</span>
+        <span>Photography · {site.established}</span>
+        <span class="concept-tag">Unofficial design concept</span>
       </div>
       <a class="hero__scroll" href="#philosophy" data-hero-meta>
         <span>Scroll</span><i aria-hidden="true"></i>
@@ -253,6 +254,7 @@ const INITIAL = 20;
   <footer class="site-footer">
     <img src={signatureSmall.src} width="120" height="111" alt="" loading="lazy" />
     <p>{site.name} · {site.established}</p>
+    <p class="site-footer__concept">Unofficial design concept by Spotlight Marketing — not the official {site.name} website. Photography © {site.name}. For bookings, use the official <a href={site.inquiryUrl} target="_blank" rel="noopener">contact page</a>.</p>
     <p>© {year} {site.name}</p>
   </footer>
 </Base>

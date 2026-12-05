@@ -141,8 +141,8 @@ function buildHero() {
     .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=110%', pin: true, scrub: true } })
     .fromTo(frame, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: narrow ? 'inset(16% 7% 16% 7%)' : 'inset(13% 24% 13% 24%)', ease: 'power2.inOut', duration: 1 }, 0)
     .fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
-    .to(content, { yPercent: -18, autoAlpha: 0, ease: 'power1.in', duration: 0.55 }, 0)
-    .to(meta, { autoAlpha: 0, duration: 0.25 }, 0)
+    .fromTo(content, { yPercent: 0, autoAlpha: 1 }, { yPercent: -18, autoAlpha: 0, ease: 'power1.in', duration: 0.55, immediateRender: false }, 0)
+    .fromTo(meta, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25, immediateRender: false }, 0)
     .to(frame, { autoAlpha: 0.35, duration: 0.25, ease: 'none' }, 0.85);
 }
 

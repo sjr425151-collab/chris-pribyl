@@ -936,6 +936,21 @@ em {
   text-transform: uppercase;
   color: var(--paper-dim);
 }
+.site-footer__concept {
+  flex: 1 1 32rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.site-footer__concept a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.concept-tag {
+  color: var(--paper-dim);
+}
 .site-footer img {
   width: 56px;
 }
@@ -1039,6 +1054,10 @@ em {
   .site-header nav a {
     font-size: 0.625rem;
     letter-spacing: 0.16em;
+  }
+  .hero__meta {
+    flex-direction: column;
+    gap: 0.35rem;
   }
   .hero__meta span:first-child {
     display: none;
