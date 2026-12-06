@@ -40,8 +40,8 @@ intimacy but is never needed to understand the film.
 
 | Time (s)    | Picture | Sound |
 |-------------|---------|-------|
-| 0.00        | The court light catches (frames 0–4 flicker) | A heavy switch thump; a short 120 Hz mains swell; three flicker ticks |
-| 0.00 – 3.00 | Pull-back from the lone artist | B1 sub and Bm9 pad opening from a dark filter; three felt notes F♯5–E5–D5; a glint as the move lands (2.40) |
+| 0.00 – 0.33 | The court lamp switches on and strikes three times (frames 2, 5, 8) before it holds | A heavy switch thump on frame 0; a short 120 Hz mains swell; a tick on each strike |
+| 0.00 – 3.00 | Pull-back from the lone artist, drifting on into the first cut | B1 sub and Bm9 pad opening from a dark filter; three felt notes F♯5–E5–D5; a glint as the light catches the lens (2.40) |
 | 2.62 – 3.55 | Focus pull: defocus, cut, refocus | Air muffling down (9 kHz → 650 Hz) into the cut and opening back up, with a reverse breath into 3.00 |
 | 3.00 – 13.5 | Intention and the work | A soft heartbeat on every beat; it rests while the frame opens |
 | 3.00 – 7.00 | Two faces, type arrives | G maj9 → D/F♯; felt-harp eighths walking upward; a breath under each line of type |
@@ -52,11 +52,11 @@ intimacy but is never needed to understand the film.
 | 10.5 – 13.5 | *Every frame is created sincerely.* | G maj9 → A sus4 → A; a riser and shimmer build |
 | 13.46 – 14.0 | Stop-down (the frame dims) | The music drops out for half a second; a reverse swell inhales into the hit |
 | 14.00       | Flash cut | The hit: a low impact, the flash's pop and a long bright air; D1/D2 sub; D add9 |
-| 14.0 – 15.8 | The camera rises with the raised hand | Air rising with the move; a felt melody A5–F♯5–E5–F♯5–A5–B5; glints under *not just seen* |
+| 14.0 – 16.2 | The camera rises with the raised hand; *Made to be felt, / not just seen.* (14.4, 14.8) | Air rising with the move; a felt melody A5–F♯5–E5–F♯5–A5–B5; a glint under each line of type |
 | 16.20       | Lights down: the photograph goes dark, the signature stays lit | The room's air falls away (5.2 kHz → 420 Hz) |
 | 16.50 – 17.5 | The signature lifts and travels to centre | A panned whoosh following the move; G/D pad |
 | 17.50       | The signature lands | The **sonic signature**: glass D6, A5, D7 (17.50, 17.68, 17.86); a soft low bloom; the chord resolves to D |
-| 18.00       | VIEW THE PORTFOLIO · sincerely.productions | A small wooden click and one felt pluck (D5) |
+| 17.85       | VIEW THE PORTFOLIO · sincerely.productions | A small wooden click and one felt pluck (D5) |
 | 18.8 – 20.0 | End card holds | A long, quiet tail fading to digital silence at 20.0 |
 
 The **D–A–D glint motif** is the brand's sound logo: three glass notes as the signature lands. It

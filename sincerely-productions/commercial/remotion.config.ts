@@ -11,14 +11,16 @@ Config.setRspack(true);
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
 
-// Master encode settings reused unchanged from Spotlight's peak-retail-film workspace.
+// Master encode settings adapted from Spotlight's peak-retail-film workspace.
 // Frames stay lossless (PNG): JPEG would strip the film grain that dithers the dark grade.
 Config.setVideoImageFormat("png");
 
 // The master encode, so `npx remotion render Sincerely <file>` reproduces the
 // delivered MP4. Flags given on the command line still override these.
 Config.setCodec("h264");
-Config.setCrf(18);
+// CRF 14: an upload master (about 10 Mbps here). Instagram re-encodes every upload, and the
+// dark gradients of the grade and end card hold up far better from a richer source.
+Config.setCrf(14);
 Config.setX264Preset("slow");
 Config.setColorSpace("bt709");
 Config.setAudioBitrate("320k");

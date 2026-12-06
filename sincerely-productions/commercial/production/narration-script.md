@@ -3,9 +3,10 @@
 Written after the picture was locked and reviewed. Every timing below is measured from the
 rendered commercial (`deliverables/sincerely-productions-reel-narration-ready.mp4`, 20.0 s, 30 fps).
 
-**The idea.** The voice and the on-screen type take turns. The voice speaks only where the frame is
-free of type, and it is already leaving whenever a line of type arrives. The voice adds what the
-picture can't say: who is behind the camera. It ends by signing his name as the signature lands.
+**The idea.** The voice and the on-screen type take turns. The voice speaks in the gaps between
+lines of type. It overlaps them only as a line fades out or just begins to arrive. The voice adds
+what the picture can't say: who is behind the camera. It ends by signing his name as the
+signature lands.
 
 **Every word is the founder's own,** quoted from the Sincerely Productions website
 (About page and the home page's Selected Work section). Nothing is invented and no claim is added.
@@ -38,10 +39,10 @@ places each line's first syllable exactly at the start of its window (`src/film/
 | 02a | 8.35 – 8.90   | The full portfolio, all nine frames                                        | **On stage,**                        | A place, not a list item. Slight lift. |
 | 02b | 9.25 – 9.90   | The studio frame opens to full screen at 9.50                              | **in studio**                        | *Stu-* lands on the open. Slight lift. |
 | 02c | 10.05 – 10.85 | The studio session, full frame                                             | **and on the street.**               | Settles. Falling end. |
-| —   | 10.85 – 16.60 | Type: *Every frame is / created sincerely.*; stop-down (13.5); flash cut on the hit (14.0); type: *Made to be felt, / not just seen.*; lights down (16.2) | *(silence)* | The culmination belongs to the picture and the score. |
+| —   | 10.85 – 16.60 | Type: *Every frame is / created sincerely.*; stop-down (13.5); flash cut on the hit (14.0); type: *Made to be felt, / not just seen.* (14.4–16.9, fading from 16.5); lights down (16.2) | *(silence)* | The culmination belongs to the picture and the score. |
 | 03a | 16.60 – 17.30 | The photograph goes dark; its signature lifts off and rises                | **Sincerely,**                       | Warm, a touch drawn out, like signing a letter. |
 | 03b | 17.45 – 18.00 | The signature lands, centred (17.50)                                       | **Gerardo.**                         | Lower, simple, resolved. The last word of the film. |
-| —   | 18.00 – 20.00 | VIEW THE PORTFOLIO · *sincerely.productions*                               | *(silence)*                          | The score resolves. The address is not voiced. |
+| —   | 17.85 – 20.00 | VIEW THE PORTFOLIO · *sincerely.productions* (begins to arrive as the name ends) | *(silence)*                    | The score resolves. The address is not voiced. |
 
 Speaking rate: about 4.5 syllables a second inside each window, a measured conversational pace.
 That is unhurried, though not slowed.

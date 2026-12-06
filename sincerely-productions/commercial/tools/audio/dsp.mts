@@ -216,6 +216,8 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
 }
 const EASE = {
   out: bezier(0.16, 1, 0.3, 1),
+  outSoft: bezier(0.33, 1, 0.68, 1), // the same curves as src/system/anim.ts
+  sine: bezier(0.37, 0, 0.63, 1),
   in: bezier(0.55, 0, 1, 0.45),
   inStrong: bezier(0.7, 0, 0.84, 0),
   inOut: bezier(0.65, 0, 0.35, 1),

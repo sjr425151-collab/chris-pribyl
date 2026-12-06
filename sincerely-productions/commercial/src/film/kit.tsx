@@ -155,7 +155,9 @@ export const Chunk: React.FC<{ t: number; at: number; out: number; voice: Voice;
   const dur = voice === "build" ? 0.9 : voice === "focus" ? 0.8 : 1.0;
   const k = ramp(t, at, at + dur, EASE.out);
   const o = ramp(t, out, out + 0.42, EASE.in);
-  if (k <= 0 || o >= 1) return null;
+  if (o >= 1) return null;
+  // Before it arrives a chunk still holds its place, so the lines above never jump when it comes in.
+  if (k <= 0) return <div style={{ ...style, visibility: "hidden" }}>{children}</div>;
   let s: React.CSSProperties = {};
   if (voice === "build")
     s = {
@@ -189,7 +191,7 @@ export const Statement: React.FC<{
   voice: Voice;
   size?: number;
   bottom?: number;
-}> = ({ t, at: [a, b, out], lines, italic = [false, false], voice, size = 100, bottom = 400 }) => (
+}> = ({ t, at: [a, b, out], lines, italic = [false, false], voice, size = 100, bottom = 470 }) => (
   <div style={{ position: "absolute", left: 0, right: 0, bottom, textAlign: "center", color: COLOR.paper, fontFamily: FONT.serif }}>
     {lines.map((line, i) => (
       <Chunk key={line} t={t} at={i === 0 ? a : b} out={out} voice={voice}>
@@ -200,7 +202,7 @@ export const Statement: React.FC<{
             fontWeight: italic[i] ? 300 : 400,
             fontStyle: italic[i] ? "italic" : "normal",
             letterSpacing: "-0.01em",
-            textShadow: "0 2px 22px rgba(12,11,10,0.35)",
+            textShadow: "0 1px 3px rgba(12,11,10,0.35), 0 2px 24px rgba(12,11,10,0.45)",
           }}
         >
           {line}
@@ -217,7 +219,7 @@ export const Grade: React.FC<{ o?: number }> = ({ o = 1 }) =>
       style={{
         opacity: o,
         background:
-          "linear-gradient(to top, rgba(12,11,10,0.82) 0%, rgba(12,11,10,0.5) 20%, rgba(12,11,10,0) 44%), linear-gradient(to bottom, rgba(12,11,10,0.32) 0%, rgba(12,11,10,0) 14%)",
+          "linear-gradient(to top, rgba(12,11,10,0.86) 0%, rgba(12,11,10,0.66) 22%, rgba(12,11,10,0.34) 36%, rgba(12,11,10,0) 52%), linear-gradient(to bottom, rgba(12,11,10,0.32) 0%, rgba(12,11,10,0) 14%)",
       }}
     />
   );

@@ -9,7 +9,7 @@ cropped, scaled, focused and exposed: nothing is generated, retouched or replace
 
 | File | What |
 |------|------|
-| `deliverables/sincerely-productions-reel-narration-ready.mp4` | **The finished commercial.** Instrumental score and sound design, with headroom left for the narration. H.264 High, CRF 18, BT.709, AAC 320 kbps 48 kHz, fast-start. |
+| `deliverables/sincerely-productions-reel-narration-ready.mp4` | **The finished commercial.** Instrumental score and sound design, with headroom left for the narration. H.264 High@4.0, CRF 14 (about 9 Mbps, an upload master), BT.709, AAC 320 kbps 48 kHz, fast-start. |
 | `production/narration-script.md` | The ElevenLabs package: clean script, timestamped guide, voice, delivery, pauses and emphasis, model and settings, sources for every word. |
 | `production/sound-direction.md` | Music and sound-design direction: intent, palette, cue sheet synced to picture, mix architecture, loudness. |
 | This folder | The editable production source: everything needed to change, re-render, and add the narration without rebuilding. |
@@ -119,16 +119,27 @@ before rendering with audio.
 
 ## Verification (on the encoded master)
 
-- **Streams:** H.264 High, 1080×1920, 30/1 fps, yuv420p, BT.709 primaries, transfer and matrix,
-  20.000 s; AAC-LC 48 kHz stereo at about 320 kbps; `moov` before `mdat` (fast-start).
+- **Streams:** H.264 High@4.0, 1080×1920, 30/1 fps, 600 frames, yuv420p, BT.709 primaries,
+  transfer and matrix, 20.000 s, about 8.7 Mbps video; AAC-LC 48 kHz stereo at about 320 kbps;
+  `moov` before `mdat` (fast-start).
 - **Loudness:** −16.4 LUFS integrated, −1.8 dBTP true peak, 4.6 LU range. The instrumental leaves
   headroom for the voice.
 - **Sync:** audio onsets within 1 ms of their picture events (light-on at frame 0; the hit at
   frame 420, 14.000 s).
 - **Mix pipeline:** tested end to end with speech-shaped noise (never delivered). Every line landed
   on its window; voice 11.1 LU above the bed; master −14.0 LUFS within the true-peak limit.
-- **Picture:** full-resolution review of every seam and of the signature lift, plus an independent
-  clean-context review before delivery.
+- **Picture:** full-resolution review of every seam and of the signature lift.
+- **Independent review:** a clean-context review of the encoded file before delivery. Every defect
+  it found was fixed and re-measured:
+  - caption lines shifting as a second line arrived;
+  - a tile drawn over the opening frame;
+  - a one-frame pop into the end card;
+  - a small call to action;
+  - a source border line;
+  - tight safe-zone margins.
+- **Frame-to-frame luma:** the only large steps are the intended ones: the lamp strikes, the
+  defocused cut at 3.0 s and the flash cut at 14.0 s. The end card dissolves in over half a
+  second.
 
 ## Licences and provenance
 

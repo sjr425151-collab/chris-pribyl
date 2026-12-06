@@ -20,17 +20,23 @@ export type FilmProps = { audio: "none" | "instrumental" | "mix" };
 
 /* —— Act I: the light —— */
 const COURT_START: Cam = { x: 576, y: 1056, s: 1.22 }; // tight on the figure, the spotlight's pool below
-const FLICKER = [0.42, 1.18, 0.7, 1.08, 0.94]; // frames 0-4: the court light catching
+// Frames 0-10: the court lamp strikes three times (frames 2, 5, 8) before it holds.
+const FLICKER = [0.3, 0.32, 1.1, 0.62, 0.5, 1.06, 0.78, 0.72, 1.04, 0.95, 1.0];
 
-/* —— Act III: the portfolio grid (3×3 frames of 300×400, gap 24, centred) —— */
-const SLOT = (i: number): Rect => ({ x: 66 + (i % 3) * 324, y: 336 + Math.floor(i / 3) * 424, w: 300, h: 400 });
-const gridScale = (t: number) => lerp(1, 1.015, ramp(t, SYNC.carry + SYNC.carryDur, SYNC.open, EASE.outSoft));
-const scaled = (r: Rect, s: number): Rect => ({ x: W / 2 + (r.x - W / 2) * s, y: H / 2 + (r.y - H / 2) * s, w: r.w * s, h: r.h * s });
+/* —— Act III: the portfolio grid (3×3 frames of 264×352, gap 22), centred inside the Reels safe area
+   (clear of the top bar, the caption area and the right-hand buttons) —— */
+const TILE_W = 264, TILE_H = 352, GAP = 22;
+const GRID_C = { x: W / 2, y: 880 };
+const GRID_X0 = GRID_C.x - (3 * TILE_W + 2 * GAP) / 2, GRID_Y0 = GRID_C.y - (3 * TILE_H + 2 * GAP) / 2;
+const SLOT = (i: number): Rect => ({ x: GRID_X0 + (i % 3) * (TILE_W + GAP), y: GRID_Y0 + Math.floor(i / 3) * (TILE_H + GAP), w: TILE_W, h: TILE_H });
+// The portfolio keeps breathing (a slow creep) until a frame opens: no dead hold.
+const gridScale = (t: number) => lerp(1, 1.02, ramp(t, SYNC.carry + SYNC.carryDur, SYNC.open + 0.3, EASE.sine));
+const scaled = (r: Rect, s: number): Rect => ({ x: GRID_C.x + (r.x - GRID_C.x) * s, y: GRID_C.y + (r.y - GRID_C.y) * s, w: r.w * s, h: r.h * s });
 const slotAt = (i: number, t: number) => scaled(SLOT(i), gridScale(t));
 
 const TILES = [
   { slot: 0, id: "silhouette-03", pos: "50% 0%" },
-  { slot: 1, id: "court-02", pos: "50% 0%" },
+  { slot: 1, id: "court-02", pos: "50% 3%" }, // 3 %: clears the two white border rows at the top of the file
   { slot: 2, id: "travel-village", pos: "50% 50%" },
   { slot: 3, id: "travel-dusk", pos: "0% 50%" },
   { slot: 5, id: "studio-session", pos: "58% 50%" }, // opens; its watermark stays out of frame at 58 %
@@ -57,7 +63,8 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
   const [f1, f2] = SYNC.focus;
 
   // I — the light
-  const courtCam = mixCam(COURT_START, CAM0, ramp(t, 0, SYNC.pullLand, EASE.out));
+  // The pull-back: most of it with the light, the rest a slow drift that carries into the first cut.
+  const courtCam = mixCam(COURT_START, CAM0, 0.86 * ramp(t, 0, 2.4, EASE.out) + 0.14 * ramp(t, 1.4, f1, EASE.sine));
   const courtExposure = frame < FLICKER.length ? FLICKER[frame] : 1;
   const courtBlur = 16 * ramp(t, f1 - SYNC.focusOut, f1, EASE.in);
 
@@ -77,18 +84,20 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
   const recede = ramp(t, SYNC.open, SYNC.open + 0.55, EASE.in);
   const openK = ramp(t, SYNC.open, SYNC.open + SYNC.openDur, EASE.inOut);
   const openRect = t < SYNC.open ? slotAt(OPEN_SLOT, t) : mixRect(slotAt(OPEN_SLOT, SYNC.open), FULL, openK);
-  const openInner = Math.pow(1.07, ramp(t, SYNC.open + SYNC.openDur, SYNC.stopDown + 0.1, EASE.out));
+  const openInner = Math.pow(1.07, ramp(t, SYNC.open + SYNC.openDur, SYNC.stopDown + 0.1, EASE.sine));
   const stopDown = 1 - 0.28 * ramp(t, SYNC.stopDown - 0.05, SYNC.hit, EASE.in);
 
   // IV — felt
-  const liveCam = mixCam(LIVE_START, CAM0, ramp(t, SYNC.hit, SYNC.tiltLand, EASE.out));
+  const liveCam = mixCam(LIVE_START, CAM0, ramp(t, SYNC.hit, SYNC.tiltLand, EASE.outSoft));
   // Lights down: the photograph goes out under its still-lit signature before the signature moves,
   // so the mark lifts off a dark frame. Under the lit signature the fill plate takes the place of the
   // photograph's own copy, so when the mark leaves nothing is left behind.
   const dim = 0.9 * ramp(t, SYNC.lightsDown, SYNC.lift + 0.1, EASE.inOut) + 0.1 * ramp(t, SYNC.lift + 0.1, SYNC.lift + 0.8, EASE.inOut);
   const plate = ramp(t, SYNC.lightsDown, SYNC.lightsDown + 0.25, EASE.inOut);
   const liveExposure = lerp(1, 0.05, dim);
-  const flash = t >= SYNC.hit ? 0.92 * (1 - ramp(t, SYNC.hit, SYNC.hit + 0.27, EASE.out)) : 0;
+  const flash = t >= SYNC.hit ? 0.75 * (1 - ramp(t, SYNC.hit, SYNC.hit + 0.27, EASE.out)) : 0;
+  // The darkened photograph dissolves into the ink ground of the end card (no pop).
+  const liveFade = 1 - ramp(t, SYNC.lift + 0.55, SYNC.land + 0.2, EASE.inOut);
 
   // V — the signature
   const liftK = ramp(t, SYNC.lift, SYNC.land, EASE.inOut);
@@ -105,9 +114,12 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
       {t < f1 && <Shot id="court-01" posX={0} cam={courtCam} exposure={courtExposure} blur={courtBlur} />}
       {t >= f1 && t < f2 && <Shot id="portrait-green" posX={0.66} cam={greenCam} blur={greenBlur} />}
 
-      {t >= SYNC.carry && t < SYNC.hit && (
+      {t >= f2 && t < SYNC.hit && (
         <AbsoluteFill style={{ isolation: "isolate" }}>
-          {TILES.map(({ slot, id, pos }) => {
+          {t < SYNC.open + 0.6 && (
+            <Tile id="live-mono" pos="50% 0%" rect={monoRect} inner={monoInner} innerOrigin="45% 22%" blur={monoBlur + 6 * recede} opacity={1 - recede} scale={lerp(1, 0.94, recede)} z={2} />
+          )}
+          {t >= SYNC.carry && TILES.map(({ slot, id, pos }) => {
             const d = SYNC.deal[DEAL_ORDER.indexOf(slot)];
             const k = ramp(t, d, d + SYNC.dealDur, EASE.out);
             if (k <= 0) return null;
@@ -131,14 +143,9 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
           })}
         </AbsoluteFill>
       )}
-      {t >= f2 && t < SYNC.open + 0.6 && (
-        <AbsoluteFill style={{ isolation: "isolate" }}>
-          <Tile id="live-mono" pos="50% 0%" rect={monoRect} inner={monoInner} innerOrigin="45% 22%" blur={monoBlur + 6 * recede} opacity={1 - recede} scale={lerp(1, 0.94, recede)} z={2} />
-        </AbsoluteFill>
-      )}
 
       {t >= SYNC.hit && t < SYNC.land + 0.2 && (
-        <Shot id="live-06" posX={0} cam={liveCam} exposure={liveExposure} blur={12 * ramp(t, SYNC.lightsDown, SYNC.lift + 0.8, EASE.inOut)}>
+        <Shot id="live-06" posX={0} cam={liveCam} exposure={liveExposure} opacity={liveFade} blur={12 * ramp(t, SYNC.lightsDown, SYNC.lift + 0.8, EASE.inOut)}>
           {plate > 0 && (
             <Img
               src={staticFile(WATERMARK_FILL.file)}
@@ -167,7 +174,7 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
           />
           <div style={{ position: "absolute", left: 0, right: 0, top: 1236, textAlign: "center" }}>
             <Chunk t={t} at={SYNC.cta} out={99} voice="build">
-              <div style={{ fontFamily: FONT.sans, fontWeight: 500, fontSize: 27, letterSpacing: "0.36em", textIndent: "0.36em", textTransform: "uppercase", color: "rgba(237,230,218,0.66)" }}>
+              <div style={{ fontFamily: FONT.sans, fontWeight: 500, fontSize: 34, letterSpacing: "0.3em", textIndent: "0.3em", textTransform: "uppercase", color: "rgba(237,230,218,0.84)" }}>
                 {COPY.cta}
               </div>
               <div style={{ fontFamily: FONT.serif, fontStyle: "italic", fontWeight: 400, fontSize: 100, lineHeight: 1.1, marginTop: 12, color: COLOR.paper }}>{COPY.url}</div>
@@ -178,7 +185,7 @@ export const Film: React.FC<FilmProps> = ({ audio }) => {
 
       <Grade o={gradeO} />
 
-      <Statement t={t} at={COPY_AT.intention} lines={COPY.intention} voice="build" size={96} />
+      <Statement t={t} at={COPY_AT.intention} lines={COPY.intention} italic={[false, true]} voice="build" size={100} />
       <Statement t={t} at={COPY_AT.sincerely} lines={COPY.sincerely} italic={[false, true]} voice="focus" size={118} />
       <Statement t={t} at={COPY_AT.felt} lines={COPY.felt} italic={[false, true]} voice="exposure" size={130} />
 

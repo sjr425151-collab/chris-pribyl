@@ -60,7 +60,7 @@ const [F1, F2] = SYNC.focus;
 
 // ------------------------------------------------------------------ I. the light (0-3)
 
-// The court lamp catches on frame 0: a heavy switch, a short mains swell, three flicker ticks.
+// The court lamp: a heavy switch on frame 0, a short mains swell, a tick as it strikes (frames 2, 5, 8).
 thump(sfx, SYNC.lightOn, 0.55, { f0: 130, f1: 44, glide: 0.04, tau: 0.22, noise: 0.55, noiseLp: 900, seed: 1 });
 {
   const len = sec(1.1);
@@ -68,11 +68,11 @@ thump(sfx, SYNC.lightOn, 0.55, { f0: 130, f1: 44, glide: 0.04, tau: 0.22, noise:
   env(hum, (t) => (t < 0.02 ? t / 0.02 : Math.exp(-(t - 0.02) / 0.28)));
   put(sfx, SYNC.lightOn + 0.01, hum, 0.035, 0, 0.15);
 }
-[1, 2, 3].forEach((f, i) => tick(sfx, f / 30, 0.06 - i * 0.015, 0, 2400 + 300 * i, 10 + i));
+[2, 5, 8].forEach((f, i) => tick(sfx, f / 30, 0.06 - i * 0.015, 0, 2400 + 300 * i, 10 + i));
 sub(music, 0, F1, B1, 0.09, 0.8, 0.5);
 pad(music, 0, F1, Bm9, { gain: 0.065, attack: 1.4, release: 0.8, cutoff: (t) => expLerp(500, 1500, t / F1), seed: 11 }, 0.45);
 [[0.5, Fs5], [1.25, E5], [2.0, D5]].forEach(([t, m], i) => pluck(music, t, m, 0.07, i % 2 ? 0.2 : -0.2, 20 + i));
-glint(sfx, SYNC.pullLand, D6, 0.025, 0.15);
+glint(sfx, SYNC.lensGlint, D6, 0.025, 0.15);
 
 /** A focus pull heard as the room: the air muffles into the cut, then opens. */
 function focusPull(at: number) {
@@ -173,7 +173,7 @@ sub(music, SYNC.hit, SYNC.lift, D2, 0.05, 0.01, 0.6);
 pad(music, SYNC.hit, SYNC.lift, Dadd9, { gain: 0.135, attack: 0.03, release: 0.8, cutoff: (t) => expLerp(4200, 1900, t / 2.5), seed: 82, width: 0.9 }, 0.5);
 shimmer(music, SYNC.hit, SYNC.lift, [D6, A6], 0.02, 0.2, 0.8, 83);
 {
-  const sp = speedOf(EASE.out);
+  const sp = speedOf(EASE.outSoft);
   whoosh(sfx, SYNC.hit, SYNC.tiltLand, { gain: 0.05, amp: (k) => sp(k) ** 0.8, f0: 700, f1: 3200, q: 0.8, seed: 84, send: 0.3 });
 }
 [[COPY_AT.felt[0], A5], [COPY_AT.felt[1], Fs5]].forEach(([t, m], i) => glint(sfx, t, m + 12, 0.022, i ? 0.2 : -0.2));

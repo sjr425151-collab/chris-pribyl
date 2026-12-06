@@ -20,7 +20,7 @@ export const ACT = {
 /** Picture events the sound follows (s). */
 export const SYNC = {
   lightOn: 0, // the court light switches on
-  pullLand: 2.4, // the pull-back lands
+  lensGlint: 2.4, // the light catches the lens (a glint); the pull-back keeps drifting into the first cut
   focus: [3.0, 5.0] as const, // focus-pull cuts (each hidden inside the defocus)
   focusOut: 0.38, // defocus before each focus cut
   focusIn: 0.55, // refocus after it
@@ -32,18 +32,18 @@ export const SYNC = {
   openDur: 1.0,
   stopDown: 13.5, // the 0.5 s breath before the biggest hit
   hit: 14.0, // culmination: flash cut
-  tiltLand: 15.8,
+  tiltLand: 16.2, // the rising camera settles as the lights go down
   lightsDown: 16.2, // the photograph goes dark; its signature stays lit
   lift: 16.5, // the watermark lifts
   land: 17.5, // the signature lands, centred
-  cta: 18.0, // the call to action
+  cta: 17.85, // the call to action, as the name ends
 } as const;
 
 /** Copy windows: [first chunk in, second chunk in, out] (s). */
 export const COPY_AT = {
   intention: [3.45, 3.95, 6.55],
   sincerely: [10.85, 11.35, 13.35],
-  felt: [14.5, 15.0, 16.4],
+  felt: [14.4, 14.8, 16.5],
 } as const;
 
 /**
