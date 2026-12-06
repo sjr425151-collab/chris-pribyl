@@ -452,7 +452,7 @@ export function initInquiry() {
     } else if (res.status === 429) {
       showNotice('Several inquiries have just been sent from this connection. Please wait a little and try again, or reach out directly.', true);
     } else if (res.status === 503 && data.error === 'not_configured') {
-      showNotice('Online inquiries aren’t switched on yet, so this one hasn’t been sent. Your answers are kept here — copy them and send them through the contact page or Instagram.', true);
+      showNotice('Online inquiries aren’t switched on yet, so this one hasn’t been sent. Your answers are kept here — copy them and send them through Instagram.', true);
     } else {
       showNotice('Something went wrong on our side and your inquiry hasn’t been sent. Your answers are kept — please try again in a moment, or reach out directly.', true);
     }

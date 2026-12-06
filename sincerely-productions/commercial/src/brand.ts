@@ -1,5 +1,6 @@
 // Sincerely Productions: brand tokens and copy, taken from the client's website
 // (sincerely.productions) via the concept site's src/data/site.ts. Nothing here is invented.
+// The end card carries the production domain the client approved, sincerelyprod.com.
 
 export const COLOR = {
   ink: "#0c0b0a", // the website's ground
@@ -18,7 +19,7 @@ export const COPY = {
   sincerely: ["Every frame is", "created sincerely."], // site tagline, line 2 ("sincerely." set in italic)
   felt: ["Made to be felt,", "not just seen."], // site motto ("not just seen." set in italic)
   cta: "View the portfolio",
-  url: "sincerely.productions", // the verified client domain
+  url: "sincerelyprod.com", // the client-approved production domain
 } as const;
 
 export const SIGNATURE = { file: "brand/signature.png", w: 1400, h: 1295 } as const;

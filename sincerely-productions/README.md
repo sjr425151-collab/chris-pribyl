@@ -1,18 +1,57 @@
-# Sincerely Productions — cinematic portfolio (private concept)
+# Sincerely Productions — cinematic portfolio
 
 A single-page, scroll-driven photography site for Sincerely Productions, built by Spotlight Marketing.
 Self-contained in this folder; it does not touch the repository's other project.
 
-**Private concept until release is authorised.** One switch controls publication
-(`src/data/release.ts`):
+**Client-approved. Production domain: `https://sincerelyprod.com`.** The preview at
+`https://sincerely-concept.pages.dev` serves the concept build until cutover. One switch controls
+publication (`src/data/release.ts`):
 
 | | Concept (default build) | Release (`PUBLIC_RELEASE=true npm run build`) |
 |---|---|---|
-| Indexing | `noindex` meta, `X-Robots-Tag`, `robots.txt` disallows all | indexable, `robots.txt` allows, sitemap linked |
+| Indexing | `noindex` meta, `X-Robots-Tag`, `robots.txt` disallows all | indexable, `robots.txt` allows, sitemap linked; the `pages.dev` copy stays `noindex` |
 | Labels | "Unofficial design concept" in hero and footer | removed |
-| Canonical, OG, JSON-LD | `https://sincerely-concept.pages.dev` | `https://www.sincerely.productions` (override with `SITE_URL`) |
+| Canonical, OG, JSON-LD, sitemap | `https://sincerely-concept.pages.dev` | `https://sincerelyprod.com` (`astro.config.mjs`; override with `SITE_URL`) |
 
-Build for release only once the client has approved publication and photo usage.
+Social links keep the studio's existing handles (Instagram `@sincerelyproductions`, TikTok
+`@sincerely.productions`, YouTube `@SincerelyProductions`); they are accounts, not domains.
+
+## Production launch (founder actions, in order)
+
+Nothing below has been done: each step buys, changes DNS or switches production.
+
+1. **Register `sincerelyprod.com`.** It was unregistered on 2026-12-06 (no DNS, registry RDAP 404).
+   Cloudflare Registrar in the account that hosts `sincerely-concept` is simplest: it creates the
+   zone on Cloudflare nameservers, which an apex custom domain on Pages requires. Registered
+   elsewhere, add the zone to that Cloudflare account and switch the nameservers to it.
+2. **Allow the new origins in the Lead Gateway.** In `spotlight-lead-gateway`,
+   `clients/sincerely-productions.json` → `allowed_origins`, add `https://sincerelyprod.com` and
+   `https://www.sincerelyprod.com`, then apply it in `spotlight-lead-gateway-production` with
+   `select lead_gateway.upsert_client($j$ …file… $j$::jsonb);` (recipients and delivery mode are
+   not touched by it). **Without this, every inquiry from the new domain is refused (403) and the
+   page shows "Not sent".**
+3. **Attach the domain:** Cloudflare → Workers & Pages → `sincerely-concept` → Custom domains → add
+   `sincerelyprod.com`, then `www.sincerelyprod.com`. Cloudflare adds the DNS records and issues the
+   certificates; wait for both to show **Active**.
+4. **Send `www` to the apex:** zone `sincerelyprod.com` → Rules → Redirect Rules → hostname equals
+   `www.sincerelyprod.com` → 301 to `concat("https://sincerelyprod.com", http.request.uri.path)`,
+   preserving the query string.
+5. **Cut over:** from this folder, `PUBLIC_RELEASE=true npm run build`, then
+   `npx wrangler pages deploy dist --project-name sincerely-concept --branch main`. This turns
+   indexing on and removes the concept labels. The gateway secrets (`LEAD_GATEWAY_URL`,
+   `LEAD_GATEWAY_SECRET`) are already set on production and are not touched by a deploy.
+   Roll back by redeploying the previous deployment from the Pages dashboard.
+6. **Verify:**
+   - `https://sincerelyprod.com` answers 200 over a valid certificate;
+   - `www` redirects with a 301, and `http` redirects to `https`;
+   - `robots.txt` allows crawling and the sitemap lists `https://sincerelyprod.com/`;
+   - the canonical link points to `https://sincerelyprod.com/`;
+   - one real inquiry from the new domain reaches Gerardo's inbox, with the gateway recording
+     origin `https://sincerelyprod.com`.
+7. **Search:** add `sincerelyprod.com` as a domain property in Google Search Console (a DNS TXT
+   record) and submit `https://sincerelyprod.com/sitemap.xml`.
+8. **The existing site, `sincerely.productions`:** the client decides whether to redirect it to
+   `sincerelyprod.com` or retire it. This project does not touch it.
 
 ## Stack
 
@@ -108,7 +147,7 @@ How it behaves:
 - **Accessibility.** The conversation is a native `<dialog>`, with focus moved to each question,
   a progress bar with values, inline errors tied to fields, and a live region.
 - **Reduced motion.** Under reduced motion the transitions are removed.
-- **Without JavaScript,** the CTAs fall back to the official contact page.
+- **Without JavaScript,** the CTAs lead to the contact section and its social links.
 
 **Delivery: through the Spotlight Lead Gateway.** The page posts to its own `/api/inquiry`
 (unchanged for the page). That Pages Function checks the request and forwards it, server to server, to
@@ -118,7 +157,7 @@ else, then delivers the notification email and retries it until the provider acc
 
 - **Errors:** a gateway outage, a dropped connection, rate limiting or unconfigured delivery is shown
   plainly, with the answers kept and the chance to retry. Unconfigured delivery also offers
-  *Copy my inquiry*, the contact page and Instagram.
+  *Copy my inquiry* and Instagram.
 - **Spam:** a honeypot field and a minimum completion time, enforced here and again by the gateway.
 - **Duplicates:** one UUID per set of answers, reused on retry; the gateway stores and sends each
   inquiry once.
@@ -128,9 +167,8 @@ else, then delivers the notification email and retries it until the provider acc
   never sent to the browser. Notification recipients are configured in the gateway, never here.
 - **Privacy:** no visitor data is logged. The gateway keeps inquiries for 180 days.
 
-**To switch on live delivery** (only after Spotlight has verified the gateway's production
-environment and the studio's inbox): Cloudflare Pages → `sincerely-concept` → Settings → Variables
-and secrets, then redeploy:
+**Live delivery is switched on.** Both values are set as secrets on the `sincerely-concept`
+production environment (Cloudflare Pages → Settings → Variables and secrets):
 
 | Name | Type | Value |
 |---|---|---|
@@ -144,8 +182,8 @@ and the visitor as reply-to, so Gerardo can answer with one click.
 
 ## Open items
 
-- **Live inquiry delivery** needs the studio's verified inbox (configured in the gateway) and the gateway
-  values above. No business email is published on the existing site.
+- **Live inquiry delivery** is on: the gateway is live with Gerardo's inbox verified (see the gateway
+  repository's `docs/VERIFICATION.md`). The production domain needs launch step 2 above.
 - **Investment bands** in `src/data/inquiry.ts` should be confirmed by Gerardo.
 - The live site's Fashion gallery holds only template placeholders; its one real photograph
   (the category cover) is used here.

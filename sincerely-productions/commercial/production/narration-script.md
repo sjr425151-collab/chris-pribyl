@@ -5,11 +5,12 @@ rendered commercial (`deliverables/sincerely-productions-reel-narration-ready.mp
 
 **The idea.** The voice and the on-screen type take turns. The voice speaks in the gaps between
 lines of type. It overlaps them only as a line fades out or just begins to arrive. The voice adds
-what the picture can't say: who is behind the camera. It ends by signing his name as the
+what the picture can't say: who is behind the camera. It ends by signing the studio's name as the
 signature lands.
 
 **Every word is the founder's own,** quoted from the Sincerely Productions website
-(About page and the home page's Selected Work section). Nothing is invented and no claim is added.
+(About page and the home page's Selected Work section), except the closing sign-off: at the
+client's request it is the studio's name, "Sincerely Productions." Nothing is invented and no claim is added.
 That makes 15 words in 20 seconds, which leaves the photographs room to breathe.
 
 ---
@@ -21,15 +22,17 @@ I don't chase every opportunity.
 
 On stage, in studio and on the street.
 
-Sincerely, Gerardo.
+Sincerely Productions.
 ```
 
 ---
 
 ## 2. Timestamped narration guide
 
-**Delivered.** The final narration is ElevenLabs, voice *Liam*, Eleven Multilingual v2. It was one
-take of all three sentences, 2026-12-06 01:07:48. The take is in
+**Delivered (final, client-approved).** The final narration is ElevenLabs, voice *Liam*, Eleven v4,
+supplied by the client: one take of all three sentences, 2026-12-06 22:02:09, closing "Sincerely
+Productions." It replaces the earlier Multilingual v2 take (2026-12-06 01:07:48), which closed
+"Sincerely, Gerardo." The take is in
 `production/voiceover/narration-take.mp3` and its cut map in `production/voiceover/cuts.json`.
 
 Each sentence is placed whole, keeping the read's own phrasing; the cuts only trim the room tone
@@ -43,15 +46,15 @@ places each line's first syllable exactly at the start of its window (`src/film/
 
 | ID  | Window (s)    | On screen                                                                 | Line                                | Delivery |
 |-----|---------------|---------------------------------------------------------------------------|-------------------------------------|----------|
-| 01  | 0.50 – 1.96   | The court light flickers on; the camera pulls back from a lone artist     | **I don't chase every opportunity.** | Quiet conviction. Stress *chase*. Falling end, no lift. |
-| —   | 2.60 – 8.35   | The lens racks to a face; type: *Every project is / chosen with intention.* (3.45–6.97); the frame shrinks into the portfolio; shutter burst (7.30–8.31) | *(silence)* | The type answers line 01. Leave it alone. |
-| 02a | 8.57 – 9.02   | The full portfolio, all nine frames                                        | **On stage,**                        | A place, not a list item. Slight lift. |
-| 02b | 9.34 – 9.74   | The studio frame opens to full screen from 9.50                            | **in studio**                        | *Stu-* (9.42) lands as the frame begins to open. Slight lift. |
-| 02c | 10.20 – 10.82 | The studio session, full frame                                             | **and on the street.**               | Settles. Falling end. |
-| —   | 10.85 – 16.60 | Type: *Every frame is / created sincerely.*; stop-down (13.5); flash cut on the hit (14.0); type: *Made to be felt, / not just seen.* (14.4–16.9, fading from 16.5); lights down (16.2) | *(silence)* | The culmination belongs to the picture and the score. |
-| 03a | 16.89 – 17.45 | The photograph goes dark; its signature lifts off and rises                | **Sincerely,**                       | Warm, a touch drawn out, like signing a letter. |
-| 03b | 17.47 – 17.90 | The signature lands, centred (17.50)                                       | **Gerardo.**                         | Lower, simple, resolved. The last word of the film. |
-| —   | 17.85 – 20.00 | VIEW THE PORTFOLIO · *sincerely.productions* (begins to arrive as the name ends) | *(silence)*                    | The score resolves. The address is not voiced. |
+| 01  | 0.50 – 2.80   | The court light flickers on; the camera pulls back from a lone artist     | **I don't chase every opportunity.** | Quiet conviction. Stress *chase*. Falling end, no lift. |
+| —   | 2.80 – 8.12   | The lens racks to a face; type: *Every project is / chosen with intention.* (3.45–6.97); the frame shrinks into the portfolio; shutter burst (7.30–8.31) | *(silence)* | The type answers line 01. Leave it alone. |
+| 02a | 8.12 – 9.10   | The shutter burst completes; the full portfolio                            | **On stage,**                        | A place, not a list item. Slight lift. |
+| 02b | 9.30 – 10.21  | The studio frame opens to full screen from 9.50                            | **in studio**                        | *Stu-* (9.44) lands as the frame begins to open. Slight lift. |
+| 02c | 10.32 – 11.66 | The studio session, full frame; *Every frame is* arrives (10.85)            | **and on the street.**               | Settles. Falling end. |
+| —   | 11.66 – 16.89 | Type: *created sincerely.*; stop-down (13.5); flash cut on the hit (14.0); type: *Made to be felt, / not just seen.* (14.4–16.9, fading from 16.5); lights down (16.2) | *(silence)* | The culmination belongs to the picture and the score. |
+| 03a | 16.89 – 17.45 | The photograph goes dark; its signature lifts off and rises                | **Sincerely**                        | Warm, like signing a letter. |
+| 03b | 17.46 – 18.20 | The signature lands, centred (17.50)                                       | **Productions.**                     | Resolved. The last words of the film. |
+| —   | 17.85 – 20.00 | VIEW THE PORTFOLIO · *sincerelyprod.com* (arrives under "Productions")      | *(silence)*                          | The score resolves. The address is not voiced. |
 
 Speaking rate: about 4.5 syllables a second inside each window, a measured conversational pace.
 That is unhurried, though not slowed.
@@ -165,11 +168,11 @@ Reject any take that has:
 |------|------------------------------------------------------|
 | *I don't chase every opportunity.* | About ("How it all started"): "At Sincerely, I don't chase every opportunity. I choose the right ones." |
 | *On stage, in studio and on the street.* | Home page, Selected Work: "On stage, in studio and on the street." |
-| *Sincerely, Gerardo.* | About page sign-off: "Sincerely, Gerardo." |
+| *Sincerely Productions.* | The studio's name, as the client requested for the closing line (it replaced the About page sign-off "Sincerely, Gerardo."). |
 | On-screen type | Site tagline "Every project is chosen with intention. Every frame is created sincerely." and motto "Made to be felt, not just seen." |
 
 No testimonials, numbers, awards, clients or contact details are claimed. The only address given
-is the verified domain, sincerely.productions.
+is the client-approved production domain, sincerelyprod.com.
 
 ---
 

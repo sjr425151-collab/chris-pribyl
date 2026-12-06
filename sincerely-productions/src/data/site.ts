@@ -10,7 +10,10 @@ export const site = {
   craft: 'Craft before commerce.',
   description:
     'Sincerely Productions — artist, travel and fashion photography by Gerardo. Every project is chosen with intention. Every frame is created sincerely.',
-  inquiryUrl: 'https://www.sincerely.productions/contact',
+  // The inquiry opens in place; without JavaScript its links lead to the contact section (socials).
+  inquiryUrl: '#contact',
+  // The existing site's contact page: referenced only by the concept build's disclaimer.
+  existingContactUrl: 'https://www.sincerely.productions/contact',
   inquiryCopy:
     'For any inquiries, questions, information, etc. leave your information and we’ll make sure to reach back as soon as possible.',
   socials: [

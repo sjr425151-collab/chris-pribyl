@@ -23,10 +23,10 @@ cropped, scaled, focused and exposed: nothing is generated, retouched or replace
 | II. Intention | 3 – 7 | The lens racks to two faces; each cut is hidden inside a focus pull. *Every project is / chosen with intention.* |
 | III. The work | 7 – 14 | The frame shrinks into the portfolio. Eight frames land like a shutter burst. One frame opens to full screen, the website's own Flip move. *Every frame is / created sincerely.* Then a half-second stop-down. |
 | IV. Felt | 14 – 16.2 | A flash cut on the hit. The camera rises with a raised hand. *Made to be felt, / not just seen.* |
-| V. The signature | 16.2 – 20 | The photograph goes dark while its watermark stays lit. The mark lifts off, levels, and lands centred as the end card: VIEW THE PORTFOLIO · *sincerely.productions*. |
+| V. The signature | 16.2 – 20 | The photograph goes dark while its watermark stays lit. The mark lifts off, levels, and lands centred as the end card: VIEW THE PORTFOLIO · *sincerelyprod.com*. |
 
-All on-screen copy is quoted from the client's website: the tagline, the motto, and the verified
-domain. The narration is the founder's own words, also quoted from the website; see
+All on-screen copy is quoted from the client's website (the tagline and the motto), plus the
+production domain the client approved, sincerelyprod.com. The narration is the founder's own words, also quoted from the website; see
 `production/narration-script.md`.
 
 ### Watermark treatment
@@ -131,18 +131,25 @@ fall, update `cuts.json`, and repeat steps 2–3.
   transfer and matrix, 20.000 s, about 8.7 Mbps video; AAC-LC 48 kHz stereo at about 320 kbps;
   `moov` before `mdat` (fast-start).
 - **Loudness:**
-  - The finished commercial: −14.0 LUFS integrated, −1.5 dBTP true peak, 4.2 LU range. The voice
-    sits 9.7 LU above the bed while it speaks.
-  - The narration-ready master: −16.4 LUFS integrated, −1.8 dBTP true peak, 4.6 LU range.
+  - The finished commercial: −14.0 LUFS integrated, −1.51 dBTP true peak, 4.4 LU range. The voice
+    sits 9.4 LU above the bed while it speaks.
+  - The narration-ready master: −16.4 LUFS integrated, −1.7 dBTP true peak, 4.7 LU range.
 - **Sync:** audio onsets within 1 ms of their picture events (light-on at frame 0; the hit at
   frame 420, 14.000 s).
 - **Narration:**
-  - The finished MP4's video bitstream is byte-identical to the approved master (same MD5).
-  - Its audio matches the mix sample-for-sample, with no AAC offset.
-  - Transcribing the finished file back gives every word as scripted.
-  - "studio" lands at 9.42 s, as the studio frame begins to open.
-  - "street" ends at 10.80 s, before the next caption.
-  - "Gerardo" lands at 17.52 s, with the signature.
+  - The two MP4s share a byte-identical video bitstream (same MD5).
+  - Transcribing the finished file back gives every word as scripted, ending "Sincerely Productions".
+  - "studio" lands at 9.44 s, as the studio frame begins to open (9.50).
+  - "Productions" lands at 17.46 s, with the signature (17.50), and ends at 17.9 s as the end card
+    arrives.
+- **Client revisions (final, client-approved):** the closing line is now "Sincerely Productions."
+  (the client's supplied ElevenLabs take, voice Liam, Eleven v4), and the end card reads
+  sincerelyprod.com. Against the previously approved master, frames 0–508 are unchanged; the end
+  card keeps its typography, size, position and animation, with only the domain changed. The
+  new take reads more slowly, so the three phrases of the middle sentence are placed on their beats
+  ("On stage," 8.12 s, "in studio" 9.30 s, "and on the street." 10.32 s), cut inside the take's own
+  pauses and never time-stretched. The score's voice-band carve follows those windows; the score
+  and sound design are otherwise unchanged.
 - **Picture:** full-resolution review of every seam and of the signature lift.
 - **Independent review:** a clean-context review of the encoded file before delivery. Every defect
   it found was fixed and re-measured:

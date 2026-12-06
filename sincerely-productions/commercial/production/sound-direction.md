@@ -56,7 +56,7 @@ intimacy but is never needed to understand the film.
 | 16.20       | Lights down: the photograph goes dark, the signature stays lit | The room's air falls away (5.2 kHz → 420 Hz) |
 | 16.50 – 17.5 | The signature lifts and travels to centre | A panned whoosh following the move; G/D pad |
 | 17.50       | The signature lands | The **sonic signature**: glass D6, A5, D7 (17.50, 17.68, 17.86); a soft low bloom; the chord resolves to D |
-| 17.85       | VIEW THE PORTFOLIO · sincerely.productions | A small wooden click and one felt pluck (D5) |
+| 17.85       | VIEW THE PORTFOLIO · sincerelyprod.com | A small wooden click and one felt pluck (D5) |
 | 18.8 – 20.0 | End card holds | A long, quiet tail fading to digital silence at 20.0 |
 
 The **D–A–D glint motif** is the brand's sound logo: three glass notes as the signature lands. It
@@ -85,8 +85,8 @@ can be reused alone at the end of future Reels for continuity.
   - The master targets −14 LUFS integrated, true peak ≤ −1.3 dBTP in the WAV, so the AAC encode
     stays ≤ −1.0 dBTP, the Instagram/Reels delivery target.
 - **As delivered** (`deliverables/sincerely-productions-reel.mp4`, measured on the MP4):
-  - −14.0 LUFS integrated, −1.5 dBTP true peak, 4.2 LU range.
-  - The voice is 9.7 LU above the bed while it speaks.
+  - −14.0 LUFS integrated, −1.51 dBTP true peak, 4.4 LU range.
+  - The voice is 9.4 LU above the bed while it speaks.
   - The master limiter takes at most about 1 dB during speech. The only deep reduction (5.5 dB) is
     the few-millisecond transient of the 14.0 s hit, exactly as in the instrumental master.
   - The audio matches the mix WAV sample-for-sample, with no AAC offset.

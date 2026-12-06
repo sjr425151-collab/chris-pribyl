@@ -1,10 +1,12 @@
 {
   "take": "narration-take.mp3",
-  "source": "ElevenLabs 2026-12-06T01:07:48, voice Liam, eleven_multilingual_v2: one take, all three sentences",
-  "note": "Each sentence is placed uncut (the read's own phrasing). Cuts trim the room tone between sentences, keeping ~0.15 s of release after the last word. at = film time of the first syllable.",
+  "source": "ElevenLabs 2026-12-06T22:02:09, voice Liam, eleven_v4 (supplied by the client, revised closing line): one take, all three sentences",
+  "note": "Sentences 01 and 03 are placed uncut (the read's own phrasing). Sentence 02 is placed phrase by phrase on its picture beats, cut inside the read's own pauses, so 'stu-' still lands as the studio frame opens. Nothing is time-stretched. at = film time of the first syllable.",
   "lines": {
-    "01": { "cut": [0.0, 1.62], "at": 0.5 },
-    "02": { "cut": [2.75, 5.3], "at": 8.57 },
-    "03": { "cut": [7.05, 8.36], "at": 16.89 }
+    "01": { "cut": [0.0, 2.75], "at": 0.5 },
+    "02a": { "cut": [3.12, 4.4], "at": 8.12 },
+    "02b": { "cut": [4.55, 5.85], "at": 9.3 },
+    "02c": { "cut": [6.05, 7.8], "at": 10.32 },
+    "03": { "cut": [7.92, 9.48], "at": 16.89 }
   }
 }

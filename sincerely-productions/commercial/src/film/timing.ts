@@ -53,11 +53,11 @@ export const COPY_AT = {
  * carves its voice band inside them.
  */
 export const VO_LINES = [
-  { id: "01", text: "I don't chase every opportunity.", at: [0.5, 1.96] }, // after the lamp strikes; the type answers it at 3.45
-  { id: "02a", text: "On stage,", at: [8.57, 9.02] }, // after the shutter burst, over the full portfolio
-  { id: "02b", text: "in studio", at: [9.34, 9.74] }, // "stu-" (9.42) as the studio frame begins to open (9.5)
-  { id: "02c", text: "and on the street.", at: [10.2, 10.82] },
-  { id: "03a", text: "Sincerely,", at: [16.89, 17.45] }, // the signature lifts off the photograph
-  { id: "03b", text: "Gerardo.", at: [17.47, 17.9] }, // the name lands with the signature (17.5)
+  { id: "01", text: "I don't chase every opportunity.", at: [0.5, 2.8] }, // after the lamp strikes; the type answers it at 3.45
+  { id: "02a", text: "On stage,", at: [8.12, 9.1] }, // as the shutter burst completes, over the full portfolio
+  { id: "02b", text: "in studio", at: [9.3, 10.21] }, // "stu-" (9.43) as the studio frame begins to open (9.5)
+  { id: "02c", text: "and on the street.", at: [10.32, 11.66] }, // settles as the next line of type arrives
+  { id: "03a", text: "Sincerely", at: [16.89, 17.45] }, // the signature lifts off the photograph
+  { id: "03b", text: "Productions.", at: [17.47, 18.2] }, // lands with the signature (17.5), under the end card
 ] as const;
 export const VO: readonly (readonly [number, number])[] = VO_LINES.map((l) => l.at);

@@ -4,7 +4,10 @@ import { defineConfig } from 'astro/config';
 
 // Publication switch (see src/data/release.ts): concept by default, PUBLIC_RELEASE=true to publish.
 const release = process.env.PUBLIC_RELEASE === 'true';
-const site = process.env.SITE_URL ?? (release ? 'https://www.sincerely.productions' : 'https://sincerely-concept.pages.dev');
+/** The client-approved production domain, and the Cloudflare Pages host that serves the concept. */
+const PRODUCTION_URL = 'https://sincerelyprod.com';
+const PAGES_URL = 'https://sincerely-concept.pages.dev';
+const site = process.env.SITE_URL ?? (release ? PRODUCTION_URL : PAGES_URL);
 
 /** Cloudflare Pages response headers, written per build so indexing follows the release switch. */
 const headers = () => ({
@@ -19,7 +22,17 @@ const headers = () => ({
         "Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
         'X-Frame-Options: DENY',
       ];
-      const body = ['/*', ...all.map((h) => `  ${h}`), '', '/_astro/*', '  Cache-Control: public, max-age=31536000, immutable', ''].join('\n');
+      const body = [
+        '/*',
+        ...all.map((h) => `  ${h}`),
+        '',
+        '/_astro/*',
+        '  Cache-Control: public, max-age=31536000, immutable',
+        '',
+        // Released, the same build is still reachable on its pages.dev host: keep that copy out of
+        // search so only the production domain is indexed (its canonical already points there).
+        ...(release ? [`${PAGES_URL}/*`, '  X-Robots-Tag: noindex', ''] : []),
+      ].join('\n');
       await writeFile(new URL('_headers', dir), body);
     },
   },
