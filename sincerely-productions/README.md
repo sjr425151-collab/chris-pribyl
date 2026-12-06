@@ -38,7 +38,8 @@ npm run preview
 - `src/components/Inquiry.astro`, `src/scripts/inquiry.ts` — the guided project inquiry
 - `src/data/inquiry.ts` — its choices (categories, artist settings, timeframes, investment bands),
   shared by the page and the backend
-- `functions/api/inquiry.ts` — Cloudflare Pages Function that validates and delivers inquiries
+- `functions/api/inquiry.ts` — Cloudflare Pages Function that validates inquiries and hands them to the
+  Spotlight Lead Gateway
 - `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`; `_headers` is written per build by
   `astro.config.mjs`
 - `src/styles/global.css` — art direction
@@ -109,42 +110,42 @@ How it behaves:
 - **Reduced motion.** Under reduced motion the transitions are removed.
 - **Without JavaScript,** the CTAs fall back to the official contact page.
 
-**Delivery: honest by design.** The page shows "Thank you" only after `/api/inquiry` returns 200,
-which it does only once the email provider has accepted the email.
+**Delivery: through the Spotlight Lead Gateway.** The page posts to its own `/api/inquiry`
+(unchanged for the page). That Pages Function checks the request and forwards it, server to server, to
+the Spotlight Lead Gateway with this site's credential. The gateway stores the inquiry before anything
+else, then delivers the notification email and retries it until the provider accepts it. The page shows
+"Thank you" only after the gateway has stored the inquiry, so an email outage can no longer lose one.
 
-- **Errors:** a provider outage, a dropped connection, rate limiting or unconfigured delivery is
-  shown plainly, with the answers kept and the chance to retry. Unconfigured delivery also offers
+- **Errors:** a gateway outage, a dropped connection, rate limiting or unconfigured delivery is shown
+  plainly, with the answers kept and the chance to retry. Unconfigured delivery also offers
   *Copy my inquiry*, the contact page and Instagram.
-- **Spam:** a honeypot field and a minimum completion time, enforced on the server.
-- **Duplicates:**
-  - one UUID per set of answers, reused on retry;
-  - Resend `Idempotency-Key`;
-  - KV dedupe when bound.
-- **Validation:** same-origin check, 16 KB body limit, and server-side validation against the same
-  choice lists as the page.
-- **Privacy:** no visitor data is logged.
+- **Spam:** a honeypot field and a minimum completion time, enforced here and again by the gateway.
+- **Duplicates:** one UUID per set of answers, reused on retry; the gateway stores and sends each
+  inquiry once.
+- **Validation:** same-origin check, 16 KB body limit, and validation against the same choice lists as
+  the page, here and again in the gateway (`clients/sincerely-productions.json` in the gateway repository).
+- **Credentials:** the gateway credential is a Cloudflare secret read only by the Pages Function. It is
+  never sent to the browser. Notification recipients are configured in the gateway, never here.
+- **Privacy:** no visitor data is logged. The gateway keeps inquiries for 180 days.
 
-**To switch on live delivery** (Cloudflare Pages → `sincerely-concept` → Settings → Variables and
-secrets, then redeploy):
+**To switch on live delivery** (only after Spotlight has verified the gateway's production
+environment and the studio's inbox): Cloudflare Pages → `sincerely-concept` → Settings → Variables
+and secrets, then redeploy:
 
 | Name | Type | Value |
 |---|---|---|
-| `RESEND_API_KEY` | Secret | Resend API key for a domain verified in Resend |
-| `INQUIRY_TO` | Text | The studio's inbox (comma-separated for several) |
-| `INQUIRY_FROM` | Text | Sender on the verified domain, e.g. `Sincerely Inquiries <inquiries@yourdomain>` |
-| `INQUIRIES` | KV binding (optional) | Archive (180-day expiry), duplicate protection, 6 per hour per visitor |
+| `LEAD_GATEWAY_URL` | Text | The gateway's leads endpoint, `https://<project>.supabase.co/functions/v1/lead-gateway/v1/leads` |
+| `LEAD_GATEWAY_SECRET` | Secret | This site's gateway credential (`lgs_…`), issued by Spotlight |
 
-The sending domain needs Resend's DNS records. Use a domain the studio controls. The live
-sincerely.productions DNS is not touched by this project. Until those values are set, the
-endpoint answers `503 not_configured` and the page offers the fallbacks above.
+Until both are set, the endpoint answers `503 not_configured` and the page offers the fallbacks above.
 
 Each email has the subject `New inquiry — <Category> · <Name>`, every answer in the order asked,
 and the visitor as reply-to, so Gerardo can answer with one click.
 
 ## Open items
 
-- **Live inquiry delivery** needs the destination inbox and a Resend key (above). No business email
-  is published on the existing site.
+- **Live inquiry delivery** needs the studio's verified inbox (configured in the gateway) and the gateway
+  values above. No business email is published on the existing site.
 - **Investment bands** in `src/data/inquiry.ts` should be confirmed by Gerardo.
 - The live site's Fashion gallery holds only template placeholders; its one real photograph
   (the category cover) is used here.

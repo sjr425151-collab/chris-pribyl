@@ -1,15 +1,15 @@
-// POST /api/inquiry — receives the guided project inquiry and delivers it.
+// POST /api/inquiry — receives the guided project inquiry and hands it to the Spotlight Lead Gateway,
+// which stores it durably and delivers the notification email (with retries) to the studio.
 //
-// Delivery (configure in Cloudflare Pages → Settings → Variables and secrets; nothing is hard-coded):
-//   RESEND_API_KEY  secret   Resend API key, for a domain verified in Resend
-//   INQUIRY_TO      text     where inquiries go (comma-separated for several)
-//   INQUIRY_FROM    text     sender on the verified domain, e.g. "Sincerely Inquiries <inquiries@example.com>"
-//   INQUIRIES       KV       optional binding: archive, duplicate protection and rate limiting
-//   ALLOWED_ORIGINS text     optional: extra origins allowed to post (the page's own origin always is)
+// The page talks only to this same-origin function. The gateway credential lives here, on the server,
+// and never reaches the browser. Configure in Cloudflare Pages → Settings → Variables and secrets:
+//   LEAD_GATEWAY_URL     text     https://<project>.supabase.co/functions/v1/lead-gateway/v1/leads
+//   LEAD_GATEWAY_SECRET  secret   this site's gateway credential (lgs_…), issued by Spotlight
+//   ALLOWED_ORIGINS      text     optional: extra origins allowed to post (the page's own origin always is)
 //
-// The response is 200 only once the inquiry has been accepted for delivery: Resend has accepted the
-// email (or, with no email configured, the inquiry is stored in KV). Anything else is an error the
-// page shows honestly, with the visitor's answers kept. Nothing about the visitor is logged.
+// Until both gateway values are set the endpoint answers 503 not_configured and the page says so honestly.
+// The response is 200 only once the gateway has stored the inquiry; the gateway then delivers the email
+// and retries it until the provider accepts it. Nothing about the visitor is logged.
 
 import {
   ARTIST_SETTINGS,
@@ -18,23 +18,13 @@ import {
   INQUIRY_CATEGORIES,
   LIMITS,
   TIMEFRAMES,
-  labelOf,
   type InquiryAnswers,
 } from '../../src/data/inquiry';
 
-interface KV {
-  get(key: string): Promise<string | null>;
-  put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
-}
-
 interface Env {
-  RESEND_API_KEY?: string;
-  INQUIRY_TO?: string;
-  INQUIRY_FROM?: string;
-  INQUIRIES?: KV;
+  LEAD_GATEWAY_URL?: string;
+  LEAD_GATEWAY_SECRET?: string;
   ALLOWED_ORIGINS?: string;
-  /** Test hook only: an alternative Resend-compatible endpoint (used by the local end-to-end test). */
-  RESEND_API_URL?: string;
 }
 
 interface Ctx {
@@ -44,8 +34,7 @@ interface Ctx {
 
 const MAX_BODY = 16 * 1024;
 const MIN_ELAPSED_MS = 4000; // six questions cannot be answered by a person in under four seconds
-const RETENTION_S = 60 * 60 * 24 * 180; // stored inquiries expire after 180 days
-const RATE = { window: 60 * 60, max: 6 }; // per client address, when KV is bound
+const GATEWAY_TIMEOUT_MS = 15000; // the page gives up at 20 s
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -55,7 +44,8 @@ const json = (status: number, body: Record<string, unknown>, extra: Record<strin
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
   });
 
-const fail = (status: number, error: string, more: Record<string, unknown> = {}) => json(status, { ok: false, error, ...more });
+const fail = (status: number, error: string, more: Record<string, unknown> = {}, extra: Record<string, string> = {}) =>
+  json(status, { ok: false, error, ...more }, extra);
 
 class Invalid extends Error {
   constructor(public field: string, message: string) {
@@ -106,82 +96,6 @@ export function validate(input: Record<string, unknown>): InquiryAnswers {
   return { category, setting, vision, timeframe, date, location, budget, name, email, reach };
 }
 
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-
-const prettyDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-/** The answers as labelled rows, in the order they were asked. */
-export function rows(a: InquiryAnswers): [string, string][] {
-  const out: [string, string][] = [['Project', labelOf(INQUIRY_CATEGORIES, a.category)]];
-  if (a.setting) out.push(['Setting', labelOf(ARTIST_SETTINGS, a.setting)]);
-  out.push(['Vision', a.vision]);
-  out.push(['When', a.date ? prettyDate(a.date) : labelOf(TIMEFRAMES, a.timeframe)]);
-  out.push(['Where', a.location || 'Not decided yet']);
-  out.push(['Investment', labelOf(BUDGETS, a.budget)]);
-  out.push(['Name', a.name]);
-  out.push(['Email', a.email]);
-  if (a.reach) out.push(['Also reachable at', a.reach]);
-  return out;
-}
-
-function email(a: InquiryAnswers, id: string) {
-  const r = rows(a);
-  const subject = `New inquiry — ${labelOf(INQUIRY_CATEGORIES, a.category)} · ${a.name}`.slice(0, 160);
-  const text = [
-    `A new project inquiry from the website.`,
-    '',
-    ...r.map(([k, v]) => `${k}:\n${v}\n`),
-    `Reply to this email to answer ${a.name} directly.`,
-    `Reference: ${id}`,
-  ].join('\n');
-  const html = `<!doctype html><html><body style="margin:0;padding:32px;background:#f4f0e8;color:#141210;font:15px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<table role="presentation" width="100%" style="max-width:620px;margin:0 auto;background:#fff;border-collapse:collapse">
-<tr><td style="padding:28px 32px 8px;font:italic 26px/1.2 Georgia,serif">A new project inquiry</td></tr>
-${r
-  .map(
-    ([k, v]) => `<tr><td style="padding:14px 32px;border-top:1px solid #ece6db">
-<div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7a7268">${esc(k)}</div>
-<div style="white-space:pre-wrap">${esc(v)}</div></td></tr>`,
-  )
-  .join('\n')}
-<tr><td style="padding:20px 32px 28px;border-top:1px solid #ece6db;font-size:13px;color:#7a7268">Reply to this email to answer ${esc(a.name)} directly. Reference ${esc(id)}.</td></tr>
-</table></body></html>`;
-  return { subject, text, html };
-}
-
-async function sendEmail(env: Env, a: InquiryAnswers, id: string): Promise<'sent' | 'retry' | 'error'> {
-  const to = env.INQUIRY_TO!.split(',').map((s) => s.trim()).filter(Boolean);
-  const { subject, text, html } = email(a, id);
-  try {
-    const res = await fetch(env.RESEND_API_URL || 'https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${env.RESEND_API_KEY}`,
-        'content-type': 'application/json',
-        // Resend keeps the key for 24 h: a retried submission can never send a second email.
-        'idempotency-key': `inquiry-${id}`,
-      },
-      body: JSON.stringify({ from: env.INQUIRY_FROM, to, reply_to: a.email, subject, text, html, tags: [{ name: 'source', value: 'website-inquiry' }] }),
-    });
-    if (res.ok) return 'sent';
-    // 409: the same key is still in flight; 429/5xx: transient. Everything else is configuration.
-    console.error(`inquiry: email provider answered ${res.status}`);
-    return res.status === 409 || res.status === 429 || res.status >= 500 ? 'retry' : 'error';
-  } catch {
-    console.error('inquiry: email provider unreachable');
-    return 'retry';
-  }
-}
-
-async function clientKey(request: Request) {
-  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
-  const day = new Date().toISOString().slice(0, 10);
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${day}:${ip}`));
-  return [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 function originAllowed(request: Request, env: Env) {
   const origin = request.headers.get('origin');
   if (!origin) return false;
@@ -212,12 +126,13 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
   if (!id) return fail(400, 'invalid', { field: null, message: 'The inquiry could not be read.' });
 
   // Spam: a hidden field people never see, and a completion time no person can reach.
-  // Bots get a quiet 200 and nothing is delivered; people never trigger either check.
+  // Bots get a quiet 200 and nothing is passed on; people never trigger either check.
   const elapsed = Number(body.elapsed);
   if ((typeof body.website === 'string' && body.website.trim() !== '') || !Number.isFinite(elapsed) || elapsed < MIN_ELAPSED_MS) {
     return json(200, { ok: true, id });
   }
 
+  // Immediate field errors in the site's own words. The gateway validates again, server-side.
   let answers: InquiryAnswers;
   try {
     answers = validate((body.answers ?? {}) as Record<string, unknown>);
@@ -226,45 +141,37 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
     throw e;
   }
 
-  const emailReady = Boolean(env.RESEND_API_KEY && env.INQUIRY_TO && env.INQUIRY_FROM);
-  const kv = env.INQUIRIES;
-  if (!emailReady && !kv) return fail(503, 'not_configured');
+  if (!env.LEAD_GATEWAY_URL || !env.LEAD_GATEWAY_SECRET) return fail(503, 'not_configured');
 
-  // Duplicate protection: the page sends one id per set of answers and reuses it on retry.
-  const key = `inquiry:${id}`;
-  if (kv) {
-    const prior = await kv.get(key);
-    if (prior) {
-      const rec = JSON.parse(prior) as { emailed: boolean };
-      if (rec.emailed || !emailReady) return json(200, { ok: true, id, duplicate: true });
-    } else {
-      const rk = `rate:${await clientKey(request)}`;
-      const count = Number((await kv.get(rk)) ?? 0);
-      if (count >= RATE.max) return fail(429, 'rate_limited');
-      await kv.put(rk, String(count + 1), { expirationTtl: RATE.window });
-    }
+  let res: Response;
+  try {
+    res = await fetch(env.LEAD_GATEWAY_URL, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.LEAD_GATEWAY_SECRET}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        submission_id: id, // one id per set of answers, reused on retry: never stored or sent twice
+        fields: answers,
+        meta: {
+          origin: request.headers.get('origin'),
+          visitor_ip: request.headers.get('cf-connecting-ip') ?? undefined,
+          user_agent: request.headers.get('user-agent') ?? undefined,
+          elapsed_ms: Math.round(elapsed),
+          honeypot: '',
+        },
+      }),
+      signal: AbortSignal.timeout(GATEWAY_TIMEOUT_MS),
+    });
+  } catch {
+    console.error('inquiry: lead gateway unreachable');
+    return fail(502, 'delivery_failed');
   }
 
-  let emailed = false;
-  let emailState: 'sent' | 'retry' | 'error' | 'off' = 'off';
-  if (emailReady) {
-    emailState = await sendEmail(env, answers, id);
-    emailed = emailState === 'sent';
-  }
-
-  let stored = false;
-  if (kv) {
-    try {
-      await kv.put(key, JSON.stringify({ receivedAt: new Date().toISOString(), emailed, answers }), { expirationTtl: RETENTION_S });
-      stored = true;
-    } catch {
-      console.error('inquiry: archive write failed');
-    }
-  }
-
-  // With email configured, the email is the delivery: the archive alone never counts as accepted.
-  if (emailReady ? emailed : stored) return json(200, { ok: true, id });
-  return fail(emailState === 'error' ? 500 : 502, 'delivery_failed');
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; field?: string | null; message?: string; retry_after?: number };
+  if (res.ok && data.ok) return json(200, { ok: true, id });
+  if (res.status === 400 && data.field) return fail(400, 'invalid', { field: data.field, message: data.message ?? 'Please check this answer.' });
+  if (res.status === 429) return fail(429, 'rate_limited', {}, { 'retry-after': String(data.retry_after ?? res.headers.get('retry-after') ?? 3600) });
+  console.error(`inquiry: lead gateway answered ${res.status}`);
+  return fail(res.status >= 500 ? 502 : 500, 'delivery_failed');
 };
 
 export const onRequest = async ({ request }: Ctx): Promise<Response> =>
