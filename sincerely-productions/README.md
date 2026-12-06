@@ -70,17 +70,33 @@ invitation.
 
 ## Guided project inquiry
 
-Every inquiry CTA (nav *Inquire*, *Begin an inquiry*, the footer link, and any `/#inquire` link)
-opens a full-screen conversation, one question at a time:
+Every inquiry CTA (nav *Inquire*, *Begin an inquiry* in the signature scene and the contact section,
+the footer link, and any `/#inquire` link) opens a full-screen consultation with Gerardo.
 
-1. What would you like to create? Artists, Travel, Fashion, Something else.
-   - *Artists only:* where does the story happen? On stage, In studio, On the street, A mix.
-2. Your vision. Free text, at least 20 characters.
-3. When. Choices, or a specific date (no past dates).
-4. Where. Optional.
-5. Investment. Budget bands or "I'd rather talk it through". The page says it isn't a quote.
-6. Name and email (required), phone or Instagram (optional), a review of every answer with Edit
-   links, then send.
+**Design.** It is set like the rest of the site:
+- the site header's furniture: the signature, chapter numerals with the nav underline, and Close;
+- each question as an editorial statement at section-title scale, with the actual ask beneath it
+  in body copy;
+- answers as an index of serif words with filter-style superscript numbers;
+- serif fields on hairlines;
+- the CTA for Continue.
+
+The photograph behind it begins with the signature scene's studio portrait, then follows the chosen
+category, in monochrome under the contact section's ink gradient. On phones the photograph sits
+above the conversation and the chapters become six short rules.
+
+One question at a time, in six chapters:
+
+1. **The work.** *Every project is chosen with intention.* Artists, Travel, Fashion, Something
+   else.
+   - *Artists only:* *On stage, in studio and on the street.* Where does the story happen?
+2. **The vision.** *The story behind it.* Free text, at least 20 characters.
+3. **The moment.** *Every story has its moment.* Choices, or a specific date (no past dates).
+4. **The place.** *And somewhere to begin.* Optional.
+5. **The investment.** *Craft before commerce.* Budget bands or "I'd rather talk it through"; the
+   page says it isn't a quote.
+6. **The introduction.** *Sincerely, you.* Name and email (required), phone or Instagram
+   (optional), a review of every answer with Edit links, then send.
 
 How it behaves:
 

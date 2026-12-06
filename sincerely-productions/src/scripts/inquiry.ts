@@ -21,9 +21,10 @@ export function initInquiry() {
   const back = q<HTMLButtonElement>('[data-inq-back]');
   const next = q<HTMLButtonElement>('[data-inq-next]');
   const nextLabel = q('[data-inq-next-label]');
-  const hint = q('[data-inq-hint]');
   const count = q('[data-inq-count]');
   const progress = q('[data-inq-progress]');
+  const marks = qa('[data-mark]');
+  const CHAPTER: Record<StepId, number> = { category: 0, setting: 0, vision: 1, timeframe: 2, location: 3, budget: 4, contact: 5, done: 6 };
   const status = q('[data-inq-status]');
   const notice = q('[data-inq-notice]');
   const noticeMsg = q('[data-inq-notice-msg]');
@@ -137,44 +138,49 @@ export function initInquiry() {
     progress.setAttribute('aria-valuemax', String(total));
     progress.setAttribute('aria-valuenow', String(done ? total : i));
     progress.setAttribute('aria-valuetext', done ? 'Inquiry sent' : `Question ${position} of ${total}`);
-    progress.style.setProperty('--p', String(done ? 1 : i / total));
     nav.hidden = done;
     back.hidden = i <= 0;
 
     const answered = Boolean(answers[current]);
     const choice = isChoiceStep(current);
-    const needsDate = current === 'timeframe' && answers.timeframe === 'date';
     // On choice steps a choice moves on by itself; Continue only appears once there is an answer to keep.
     next.hidden = choice && !answered;
     nextLabel.textContent =
       current === 'contact' ? 'Send inquiry' : current === 'location' && !(answers.location ?? '').trim() ? 'Skip' : 'Continue';
-    const touch = window.matchMedia('(pointer: coarse)').matches;
-    hint.textContent = touch
-      ? ''
-      : current === 'vision'
-        ? 'Ctrl + Enter to continue'
-        : choice && !needsDate
-          ? `Press 1–${steps.get(current)!.querySelectorAll('.choice').length}`
-          : current === 'contact'
-            ? ''
-            : 'Press Enter ↵';
-    // nothing to show (touch, first visit to a choice): no empty bar
-    nav.classList.toggle('is-empty', back.hidden && next.hidden && !hint.textContent);
+    // chapters, in the site's numbering: done ones stay lit, the current one is underlined
+    const ch = CHAPTER[current];
+    marks.forEach((m, n) => {
+      m.classList.toggle('is-done', n < ch);
+      m.classList.toggle('is-current', n === ch);
+    });
+    // nothing to show (a choice not yet made, nothing to go back to): no empty bar
+    nav.classList.toggle('is-empty', back.hidden && next.hidden);
   }
 
+  // A question arrives like a line of type being set: the statement rises out of its own baseline,
+  // then the ask and the answers follow, quietly.
   function animateIn(el: HTMLElement, dir: 1 | -1) {
     if (reduce()) return;
-    const y = 28 * dir;
-    el.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], { duration: 700, easing: EASE });
-    el.querySelectorAll('.choice, .field, .fields').forEach((c, k) =>
+    const y = 22 * dir;
+    const heading = el.querySelector('.inq__q');
+    heading?.animate(
+      [
+        { clipPath: 'inset(0 0 100% 0)', transform: `translateY(${0.4 * Math.sign(dir)}em)` },
+        { clipPath: 'inset(0 0 -20% 0)', transform: 'none' },
+      ],
+      { duration: 1000, easing: EASE, fill: 'backwards' },
+    );
+    const rest = [...el.querySelectorAll('.inq__chapter, .inq__ask, .choice, .field, .fields, .summary, .inq__privacy, .inq__done-copy, .inq__signoff, .inq__sig, .cta')];
+    rest.forEach((c, k) =>
       c.animate([{ opacity: 0, transform: `translateY(${y * 0.6}px)` }, { opacity: 1, transform: 'none' }], {
-        duration: 700,
-        delay: 90 + k * 55,
+        duration: 800,
+        delay: (c.classList.contains('inq__chapter') ? 0 : 220) + k * 45,
         easing: EASE,
         fill: 'backwards',
       }),
     );
   }
+
 
   async function go(to: StepId, { focus = true }: { focus?: boolean } = {}) {
     const from = steps.get(current)!;
@@ -213,15 +219,14 @@ export function initInquiry() {
 
   function showProblem(name: string, message: string) {
     const el = field(name);
-    if (el) {
-      setError(name, message);
-      el.focus();
-    } else {
+    setError(name, message);
+    if (el) el.focus();
+    else {
       status.textContent = message;
-      hint.textContent = message;
       steps.get(current)!.querySelector<HTMLElement>('.choice')?.focus();
     }
   }
+
 
   // ——— choices: select, then move on after a beat so the choice is seen ———
   let advanceTimer: number | undefined;
@@ -451,6 +456,7 @@ export function initInquiry() {
     } else {
       showNotice('Something went wrong on our side and your inquiry hasn’t been sent. Your answers are kept — please try again in a moment, or reach out directly.', true);
     }
+    notice.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' });
     notice.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true });
     next.scrollIntoView?.({ block: 'nearest' });
   }
@@ -485,6 +491,9 @@ export function initInquiry() {
     if (!openedAt) openedAt = performance.now();
     document.documentElement.classList.add('has-modal');
     document.dispatchEvent(new CustomEvent('sp:modal', { detail: true }));
+    // the dialog would otherwise focus its first control (Close) on opening; begin at the question
+    qa('.inq__q[autofocus]').forEach((h) => h.removeAttribute('autofocus'));
+    steps.get(current)!.querySelector('.inq__q')?.setAttribute('autofocus', '');
     dialog.showModal();
     animateIn(steps.get(current)!, 1);
     steps.get(current)!.querySelector<HTMLElement>('.inq__q')?.focus({ preventScroll: true });

@@ -10,12 +10,15 @@ import signatureSrc from '../assets/signature.png';
 const sig = await getImage({ src: signatureSrc, width: 240, format: 'webp', quality: 90 });
 const instagram = site.socials.find((s) => s.label === 'Instagram')!;
 const n = (i: number) => String(i + 1).padStart(2, '0');
-const mediaSizes = '(min-width: 900px) 42vw, 100vw';
+const mediaSizes = '(min-width: 900px) 62vw, 100vw';
+const chapters = ['The work', 'The vision', 'The moment', 'The place', 'The investment', 'The introduction'];
 const mediaWidths = [640, 960, 1280, 1600];
 ---
 <dialog class="inq" aria-labelledby="inq-title" data-inquiry>
+  <!-- The photograph behind the conversation: the studio portrait from the signature scene,
+       then the chosen category's own work. Shown in monochrome, under the site's ink gradient. -->
   <div class="inq__media" aria-hidden="true">
-    <Photo id="dusk-horizon" alt="" sizes={mediaSizes} widths={mediaWidths} class="is-active" data-for="default" />
+    <Photo id="silhouette-01" alt="" sizes={mediaSizes} widths={mediaWidths} class="is-active" data-for="default" focus="50% 30%" />
     <Photo id="live-06" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="artists" />
     <Photo id="travel-terrace" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="travel" />
     <Photo id="fashion-01" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="fashion" />
@@ -24,11 +27,14 @@ const mediaWidths = [640, 960, 1280, 1600];
 
   <div class="inq__panel">
     <header class="inq__top">
-      <p class="eyebrow" id="inq-title">Project inquiry</p>
-      <p class="inq__count" data-inq-count aria-hidden="true"></p>
+      <img class="inq__brand" src={sig.src} width="120" height="111" alt="" />
+      <p class="visually-hidden" id="inq-title">Project inquiry with {site.founder}</p>
+      <ol class="inq__marks" role="progressbar" aria-label="Inquiry progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-inq-progress>
+        {chapters.map((c, i) => <li data-mark={i}><span aria-hidden="true">{n(i)}</span></li>)}
+      </ol>
+      <p class="visually-hidden" data-inq-count></p>
       <button type="button" class="inq__close" data-inq-close>Close<span class="visually-hidden"> the inquiry</span></button>
     </header>
-    <div class="inq__progress" role="progressbar" aria-label="Inquiry progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-inq-progress><i></i></div>
 
     <form class="inq__form" novalidate data-inq-form>
       <div class="inq__trap" aria-hidden="true">
@@ -36,62 +42,63 @@ const mediaWidths = [640, 960, 1280, 1600];
       </div>
 
       <div class="inq__stage" data-inq-stage>
-        <!-- 1 · Category -->
+        <!-- 01 · The work -->
         <section class="inq__step" data-step="category" hidden>
-          <p class="inq__lead">Every project is chosen with intention. Let’s start with yours.</p>
-          <h2 class="inq__q" id="inq-q-category" tabindex="-1">What would you like to <em>create?</em></h2>
-          <div class="inq__choices" role="group" aria-labelledby="inq-q-category">
+          <p class="eyebrow inq__chapter">01 — {chapters[0]}</p>
+          <h2 class="inq__q" id="inq-q-category" tabindex="-1">Every project is chosen with <em>intention.</em></h2>
+          <p class="inq__ask" id="inq-a-category">Tell me where yours begins.</p>
+          <div class="inq__choices" role="group" aria-labelledby="inq-a-category">
             {INQUIRY_CATEGORIES.map((o, i) => (
               <button type="button" class="choice" data-name="category" data-value={o.id} aria-pressed="false">
-                <span class="choice__n" aria-hidden="true">{n(i)}</span>
-                <span class="choice__label">{o.label}</span>
+                <span class="choice__label">{o.label}<sup class="choice__n" aria-hidden="true">{n(i)}</sup></span>
                 <span class="choice__note">{o.note}</span>
-                <span class="choice__arrow" aria-hidden="true">→</span>
               </button>
             ))}
           </div>
+          <p class="field__err" data-err-for="category" role="status"></p>
         </section>
 
-        <!-- 1b · Artists only -->
+        <!-- 01 · The work, for artists -->
         <section class="inq__step" data-step="setting" hidden>
-          <p class="inq__lead">On stage, in studio and on the street.</p>
-          <h2 class="inq__q" id="inq-q-setting" tabindex="-1">Where does the story <em>happen?</em></h2>
-          <div class="inq__choices" role="group" aria-labelledby="inq-q-setting">
+          <p class="eyebrow inq__chapter">01 — {chapters[0]}</p>
+          <h2 class="inq__q" id="inq-q-setting" tabindex="-1">On stage, in studio <em>and on the street.</em></h2>
+          <p class="inq__ask" id="inq-a-setting">Where does your story happen?</p>
+          <div class="inq__choices" role="group" aria-labelledby="inq-a-setting">
             {ARTIST_SETTINGS.map((o, i) => (
               <button type="button" class="choice" data-name="setting" data-value={o.id} aria-pressed="false">
-                <span class="choice__n" aria-hidden="true">{n(i)}</span>
-                <span class="choice__label">{o.label}</span>
+                <span class="choice__label">{o.label}<sup class="choice__n" aria-hidden="true">{n(i)}</sup></span>
                 {o.note && <span class="choice__note">{o.note}</span>}
-                <span class="choice__arrow" aria-hidden="true">→</span>
               </button>
             ))}
           </div>
+          <p class="field__err" data-err-for="setting" role="status"></p>
         </section>
 
-        <!-- 2 · Vision -->
+        <!-- 02 · The vision -->
         <section class="inq__step" data-step="vision" hidden>
-          <p class="inq__lead">The story behind it, the feeling you’re after, anything that inspires you.</p>
-          <h2 class="inq__q" tabindex="-1"><label for="inq-vision">Tell me about your <em>vision.</em></label></h2>
+          <p class="eyebrow inq__chapter">02 — {chapters[1]}</p>
+          <h2 class="inq__q" tabindex="-1">The story <em>behind it.</em></h2>
+          <p class="inq__ask"><label for="inq-vision">The feeling you’re after, the people in it, whatever inspires you.</label></p>
           <div class="field">
-            <textarea id="inq-vision" name="vision" rows="4" maxlength={LIMITS.vision.max} placeholder="A few lines is plenty…" aria-describedby="inq-vision-hint inq-vision-err"></textarea>
+            <textarea id="inq-vision" name="vision" rows="3" maxlength={LIMITS.vision.max} placeholder="Begin anywhere…" aria-describedby="inq-vision-hint inq-vision-err"></textarea>
             <p class="field__hint" id="inq-vision-hint">A few sentences is perfect.</p>
             <p class="field__err" id="inq-vision-err" data-err-for="vision"></p>
           </div>
         </section>
 
-        <!-- 3 · Timeframe -->
+        <!-- 03 · The moment -->
         <section class="inq__step" data-step="timeframe" hidden>
-          <p class="inq__lead">A date, a season, or still open: all of them work.</p>
-          <h2 class="inq__q" id="inq-q-timeframe" tabindex="-1">When is it <em>happening?</em></h2>
-          <div class="inq__choices" role="group" aria-labelledby="inq-q-timeframe">
+          <p class="eyebrow inq__chapter">03 — {chapters[2]}</p>
+          <h2 class="inq__q" tabindex="-1">Every story has <em>its moment.</em></h2>
+          <p class="inq__ask" id="inq-a-timeframe">When is it happening?</p>
+          <div class="inq__choices" role="group" aria-labelledby="inq-a-timeframe">
             {TIMEFRAMES.map((o, i) => (
               <button type="button" class="choice" data-name="timeframe" data-value={o.id} aria-pressed="false">
-                <span class="choice__n" aria-hidden="true">{n(i)}</span>
-                <span class="choice__label">{o.label}</span>
-                <span class="choice__arrow" aria-hidden="true">→</span>
+                <span class="choice__label">{o.label}<sup class="choice__n" aria-hidden="true">{n(i)}</sup></span>
               </button>
             ))}
           </div>
+          <p class="field__err" data-err-for="timeframe" role="status"></p>
           <div class="field field--date" data-date-field hidden>
             <label class="field__label" for="inq-date">The date</label>
             <input type="date" id="inq-date" name="date" aria-describedby="inq-date-err" />
@@ -99,36 +106,37 @@ const mediaWidths = [640, 960, 1280, 1600];
           </div>
         </section>
 
-        <!-- 4 · Location -->
+        <!-- 04 · The place -->
         <section class="inq__step" data-step="location" hidden>
-          <p class="inq__lead">A city, a venue — or “not sure yet” is a perfectly good answer.</p>
-          <h2 class="inq__q" tabindex="-1"><label for="inq-location">Where will we be <em>shooting?</em></label></h2>
+          <p class="eyebrow inq__chapter">04 — {chapters[3]}</p>
+          <h2 class="inq__q" tabindex="-1">And somewhere <em>to begin.</em></h2>
+          <p class="inq__ask"><label for="inq-location">Where will we be shooting? A city, a venue — or not yet.</label></p>
           <div class="field">
             <input type="text" id="inq-location" name="location" maxlength={LIMITS.location.max} autocomplete="address-level2" placeholder="City, venue or region" aria-describedby="inq-location-hint" />
-            <p class="field__hint" id="inq-location-hint">Optional — you can skip this one.</p>
+            <p class="field__hint" id="inq-location-hint">Optional.</p>
           </div>
         </section>
 
-        <!-- 5 · Investment -->
+        <!-- 05 · The investment -->
         <section class="inq__step" data-step="budget" hidden>
-          <p class="inq__lead">It only helps me prepare our conversation — it isn’t a quote.</p>
-          <h2 class="inq__q" id="inq-q-budget" tabindex="-1">What investment do you have <em>in mind?</em></h2>
-          <div class="inq__choices" role="group" aria-labelledby="inq-q-budget">
+          <p class="eyebrow inq__chapter">05 — {chapters[4]}</p>
+          <h2 class="inq__q" id="inq-q-budget" tabindex="-1">Craft before <em>commerce.</em></h2>
+          <p class="inq__ask" id="inq-a-budget">What investment do you have in mind? It only helps me prepare — it isn’t a quote.</p>
+          <div class="inq__choices" role="group" aria-labelledby="inq-a-budget">
             {BUDGETS.map((o, i) => (
               <button type="button" class="choice" data-name="budget" data-value={o.id} aria-pressed="false">
-                <span class="choice__n" aria-hidden="true">{n(i)}</span>
-                <span class="choice__label">{o.label}</span>
-                {o.note && <span class="choice__note">{o.note}</span>}
-                <span class="choice__arrow" aria-hidden="true">→</span>
+                <span class="choice__label">{o.label}<sup class="choice__n" aria-hidden="true">{n(i)}</sup></span>
               </button>
             ))}
           </div>
+          <p class="field__err" data-err-for="budget" role="status"></p>
         </section>
 
-        <!-- 6 · Contact + send -->
+        <!-- 06 · The introduction -->
         <section class="inq__step" data-step="contact" hidden>
-          <p class="inq__lead">Last one. I’ll reach back as soon as possible.</p>
-          <h2 class="inq__q" tabindex="-1">How do I <em>reach you?</em></h2>
+          <p class="eyebrow inq__chapter">06 — {chapters[5]}</p>
+          <h2 class="inq__q" tabindex="-1">Sincerely, <em>you.</em></h2>
+          <p class="inq__ask">Who I’m writing back to, and where. I’ll reach back as soon as possible.</p>
           <div class="fields">
             <div class="field">
               <label class="field__label" for="inq-name">Your name</label>
@@ -141,19 +149,20 @@ const mediaWidths = [640, 960, 1280, 1600];
               <p class="field__err" id="inq-email-err" data-err-for="email"></p>
             </div>
             <div class="field field--wide">
-              <label class="field__label" for="inq-reach">Phone or Instagram <span>(optional)</span></label>
+              <label class="field__label" for="inq-reach">Phone or Instagram <span>— optional</span></label>
               <input type="text" id="inq-reach" name="reach" autocomplete="tel" maxlength={LIMITS.reach.max} />
             </div>
           </div>
 
           <details class="summary" data-inq-summary>
-            <summary>Review your answers</summary>
+            <summary>Your inquiry, so far</summary>
             <dl data-inq-summary-list></dl>
           </details>
 
-          <p class="inq__privacy">Your details are used only to answer this inquiry. No account, no mailing list.</p>
+          <p class="inq__privacy">Used only to answer this inquiry. No account, no mailing list.</p>
 
           <div class="notice" role="alert" data-inq-notice hidden>
+            <p class="eyebrow notice__eyebrow">Not sent</p>
             <p class="notice__msg" data-inq-notice-msg></p>
             <div class="notice__actions" data-inq-fallback hidden>
               <button type="button" class="notice__btn" data-inq-copy>Copy my inquiry</button>
@@ -165,10 +174,11 @@ const mediaWidths = [640, 960, 1280, 1600];
 
         <!-- Sent -->
         <section class="inq__step inq__done" data-step="done" hidden>
-          <img class="inq__sig" src={sig.src} width="240" height="222" alt="" />
+          <p class="eyebrow inq__chapter">Received</p>
           <h2 class="inq__q" tabindex="-1" data-inq-thanks>Thank you.</h2>
-          <p class="inq__done-copy">Your inquiry has been received. Every project is read personally, and I’ll reach back as soon as possible.</p>
+          <p class="inq__done-copy">Your inquiry is with me. Every project is chosen with intention, and I’ll reach back as soon as possible.</p>
           <p class="inq__signoff">{site.story.signoff}</p>
+          <img class="inq__sig" src={sig.src} width="240" height="222" alt="" />
           <button type="button" class="cta cta--inline" data-inq-close>
             <span>Back to the work</span><span class="cta__arrow" aria-hidden="true">→</span>
           </button>
@@ -177,7 +187,6 @@ const mediaWidths = [640, 960, 1280, 1600];
 
       <footer class="inq__nav" data-inq-nav>
         <button type="button" class="inq__back" data-inq-back><span aria-hidden="true">←</span> Back</button>
-        <p class="inq__hint" data-inq-hint aria-hidden="true"></p>
         <button type="submit" class="inq__next" data-inq-next>
           <span data-inq-next-label>Continue</span><span class="cta__arrow" aria-hidden="true">→</span>
         </button>
