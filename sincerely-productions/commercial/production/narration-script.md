@@ -28,20 +28,29 @@ Sincerely, Gerardo.
 
 ## 2. Timestamped narration guide
 
+**Delivered.** The final narration is ElevenLabs, voice *Liam*, Eleven Multilingual v2. It was one
+take of all three sentences, 2026-12-06 01:07:48. The take is in
+`production/voiceover/narration-take.mp3` and its cut map in `production/voiceover/cuts.json`.
+
+Each sentence is placed whole, keeping the read's own phrasing; the cuts only trim the room tone
+between sentences. The windows below are where the words sit in the finished commercial,
+`deliverables/sincerely-productions-reel.mp4`. Transcribing the finished file back gives every word
+as scripted.
+
 Times are film time (s). A window runs from the first syllable to the last sound. The mix tool
 places each line's first syllable exactly at the start of its window (`src/film/timing.ts`,
 `VO_LINES`).
 
 | ID  | Window (s)    | On screen                                                                 | Line                                | Delivery |
 |-----|---------------|---------------------------------------------------------------------------|-------------------------------------|----------|
-| 01  | 0.45 – 2.60   | The court light flickers on; the camera pulls back from a lone artist     | **I don't chase every opportunity.** | Quiet conviction. Stress *chase*. Falling end, no lift. |
+| 01  | 0.50 – 1.96   | The court light flickers on; the camera pulls back from a lone artist     | **I don't chase every opportunity.** | Quiet conviction. Stress *chase*. Falling end, no lift. |
 | —   | 2.60 – 8.35   | The lens racks to a face; type: *Every project is / chosen with intention.* (3.45–6.97); the frame shrinks into the portfolio; shutter burst (7.30–8.31) | *(silence)* | The type answers line 01. Leave it alone. |
-| 02a | 8.35 – 8.90   | The full portfolio, all nine frames                                        | **On stage,**                        | A place, not a list item. Slight lift. |
-| 02b | 9.25 – 9.90   | The studio frame opens to full screen at 9.50                              | **in studio**                        | *Stu-* lands on the open. Slight lift. |
-| 02c | 10.05 – 10.85 | The studio session, full frame                                             | **and on the street.**               | Settles. Falling end. |
+| 02a | 8.57 – 9.02   | The full portfolio, all nine frames                                        | **On stage,**                        | A place, not a list item. Slight lift. |
+| 02b | 9.34 – 9.74   | The studio frame opens to full screen from 9.50                            | **in studio**                        | *Stu-* (9.42) lands as the frame begins to open. Slight lift. |
+| 02c | 10.20 – 10.82 | The studio session, full frame                                             | **and on the street.**               | Settles. Falling end. |
 | —   | 10.85 – 16.60 | Type: *Every frame is / created sincerely.*; stop-down (13.5); flash cut on the hit (14.0); type: *Made to be felt, / not just seen.* (14.4–16.9, fading from 16.5); lights down (16.2) | *(silence)* | The culmination belongs to the picture and the score. |
-| 03a | 16.60 – 17.30 | The photograph goes dark; its signature lifts off and rises                | **Sincerely,**                       | Warm, a touch drawn out, like signing a letter. |
-| 03b | 17.45 – 18.00 | The signature lands, centred (17.50)                                       | **Gerardo.**                         | Lower, simple, resolved. The last word of the film. |
+| 03a | 16.89 – 17.45 | The photograph goes dark; its signature lifts off and rises                | **Sincerely,**                       | Warm, a touch drawn out, like signing a letter. |
+| 03b | 17.47 – 17.90 | The signature lands, centred (17.50)                                       | **Gerardo.**                         | Lower, simple, resolved. The last word of the film. |
 | —   | 17.85 – 20.00 | VIEW THE PORTFOLIO · *sincerely.productions* (begins to arrive as the name ends) | *(silence)*                    | The score resolves. The address is not voiced. |
 
 Speaking rate: about 4.5 syllables a second inside each window, a measured conversational pace.

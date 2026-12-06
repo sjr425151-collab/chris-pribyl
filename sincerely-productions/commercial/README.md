@@ -9,7 +9,8 @@ cropped, scaled, focused and exposed: nothing is generated, retouched or replace
 
 | File | What |
 |------|------|
-| `deliverables/sincerely-productions-reel-narration-ready.mp4` | **The finished commercial.** Instrumental score and sound design, with headroom left for the narration. H.264 High@4.0, CRF 14 (about 9 Mbps, an upload master), BT.709, AAC 320 kbps 48 kHz, fast-start. |
+| `deliverables/sincerely-productions-reel.mp4` | **The finished commercial, with narration.** The ElevenLabs narration over the score and sound design, mastered for Reels: −14.0 LUFS, −1.5 dBTP. H.264 High@4.0, CRF 14 (about 9 Mbps, an upload master), BT.709, AAC 320 kbps 48 kHz, fast-start. |
+| `deliverables/sincerely-productions-reel-narration-ready.mp4` | The same picture, with the instrumental score and sound design only (−16.4 LUFS, headroom for a voice). The two files share a byte-identical video stream. |
 | `production/narration-script.md` | The ElevenLabs package: clean script, timestamped guide, voice, delivery, pauses and emphasis, model and settings, sources for every word. |
 | `production/sound-direction.md` | Music and sound-design direction: intent, palette, cue sheet synced to picture, mix architecture, loudness. |
 | This folder | The editable production source: everything needed to change, re-render, and add the narration without rebuilding. |
@@ -103,31 +104,45 @@ npx remotion render Sincerely deliverables/sincerely-productions-reel-narration-
 `public/audio/` is git-ignored because it is regenerated: run `npm run score` after a fresh clone
 before rendering with audio.
 
-## Adding the ElevenLabs narration (no picture rebuild)
+## The narration (added without a picture rebuild)
 
-1. Generate the three lines as described in `production/narration-script.md` and save them as
-   `production/voiceover/01.wav`, `02.wav` and `03.wav`.
-2. Run `npm run score` (only after a fresh clone), then `npm run mix`. The tool:
-   - places every line on its window;
+The delivered narration is in `production/voiceover/`: the ElevenLabs take and its cut map. The
+finished commercial was made from it as follows:
+
+1. Run `npm run score`. This step is needed only after a fresh clone, because `public/audio/` is
+   git-ignored.
+2. Run `npm run mix`. The tool:
+   - places each sentence, uncut, at its moment in the film;
    - ducks the bed, which is already carved in the voice band;
-   - masters to −14 LUFS and −1.0 dBTP;
-   - prints a table of where each line landed and how far the voice sits above the bed.
-3. Either re-render with the mix:
-   `npx remotion render Sincerely deliverables/sincerely-productions-reel.mp4 --props='{"audio":"mix"}'`
-   or swap the audio into the delivered file without touching the picture:
-   `ffmpeg -i deliverables/sincerely-productions-reel-narration-ready.mp4 -i public/audio/sincerely-mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart deliverables/sincerely-productions-reel.mp4`
+   - holds the voice's peaks on the voice alone;
+   - masters to −14 LUFS with true peak ≤ −1.3 dBTP in the WAV;
+   - prints where each line landed, how far the voice sits above the bed, and where the limiter
+     works.
+3. Swap the audio into the approved picture, copying the video stream:
+   `ffmpeg -i deliverables/sincerely-productions-reel-narration-ready.mp4 -i public/audio/sincerely-mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart deliverables/sincerely-productions-reel.mp4`
+   (or re-render with `--props='{"audio":"mix"}'`).
+
+To replace the narration, put a new take in `production/voiceover/`, measure where its sentences
+fall, update `cuts.json`, and repeat steps 2–3.
 
 ## Verification (on the encoded master)
 
 - **Streams:** H.264 High@4.0, 1080×1920, 30/1 fps, 600 frames, yuv420p, BT.709 primaries,
   transfer and matrix, 20.000 s, about 8.7 Mbps video; AAC-LC 48 kHz stereo at about 320 kbps;
   `moov` before `mdat` (fast-start).
-- **Loudness:** −16.4 LUFS integrated, −1.8 dBTP true peak, 4.6 LU range. The instrumental leaves
-  headroom for the voice.
+- **Loudness:**
+  - The finished commercial: −14.0 LUFS integrated, −1.5 dBTP true peak, 4.2 LU range. The voice
+    sits 9.7 LU above the bed while it speaks.
+  - The narration-ready master: −16.4 LUFS integrated, −1.8 dBTP true peak, 4.6 LU range.
 - **Sync:** audio onsets within 1 ms of their picture events (light-on at frame 0; the hit at
   frame 420, 14.000 s).
-- **Mix pipeline:** tested end to end with speech-shaped noise (never delivered). Every line landed
-  on its window; voice 11.1 LU above the bed; master −14.0 LUFS within the true-peak limit.
+- **Narration:**
+  - The finished MP4's video bitstream is byte-identical to the approved master (same MD5).
+  - Its audio matches the mix sample-for-sample, with no AAC offset.
+  - Transcribing the finished file back gives every word as scripted.
+  - "studio" lands at 9.42 s, as the studio frame begins to open.
+  - "street" ends at 10.80 s, before the next caption.
+  - "Gerardo" lands at 17.52 s, with the signature.
 - **Picture:** full-resolution review of every seam and of the signature lift.
 - **Independent review:** a clean-context review of the encoded file before delivery. Every defect
   it found was fixed and re-measured:

@@ -8,14 +8,16 @@
 //     or one file per sentence: 01, 02 (the three phrases), 03 (both words), cut at their pauses;
 //   - or one continuous take with production/voiceover/cuts.json, the explicit cut map:
 //     { "take": "file.wav", "lines": { "01": { "cut": [in, out], "at": filmTime, "gain": dB? }, … } }
-//     Each cut sits inside a pause of the take; the line's first syllable lands at `at`.
+//     Each cut sits inside a pause of the take; the piece's first syllable lands at `at`.
+//     A key may be a line (02a) or a whole sentence (02): a sentence is placed uncut, keeping the
+//     read's own phrasing (use it when the take's pauses already suit the picture).
 //   - or one continuous take alone (any single file), cut at its 5 longest pauses.
 // Optional production/voiceover/offsets.json: { "02b": 0.06 } nudges a line (s).
 //
 // Without a cut map each line's first syllable lands at its window in src/film/timing.ts (VO_LINES).
 // Nothing is ever time-stretched. The voice is cleaned (high-pass, level), the music and sound design
 // duck under it (the score is already carved in the voice band), and the sum is mastered for Reels:
-// -14 LUFS integrated, true peak <= -1.0 dBTP.
+// -14 LUFS integrated, true peak <= -1.3 dBTP in the WAV, so the AAC encode stays <= -1.0 dBTP.
 //
 // Reads  public/audio/stems/music.wav, sfx.wav   (from npm run score)
 // Writes public/audio/stems/voice.wav           (the placed voice, the third stem)
@@ -43,7 +45,7 @@ const IDS: string[] = VO_LINES.map((l) => l.id);
 const GROUPS: Record<string, string[]> = { "01": ["01"], "02": ["02a", "02b", "02c"], "03": ["03a", "03b"] };
 
 const TARGET_LUFS = -14;
-const TP_MAX = -1.0;
+const TP_MAX = -1.3; // the AAC encode adds a few tenths; the delivered MP4 must stay <= -1.0 dBTP
 const VOICE_LUFS = -17; // the voice sits above the bed (bed stems are at -20 LUFS)
 const DUCK_MUSIC_DB = -6; // the score is already carved in the voice band
 const DUCK_SFX_DB = -3;
@@ -116,19 +118,27 @@ function cut(x: Float32Array, [a, b]: [number, number]) {
 }
 
 const lines = new Map<string, Float32Array>();
-const placeAt = new Map<string, number>(); // film time of each line's first syllable (cut-map mode)
+const placeAt = new Map<string, number>(); // film time of each piece's first syllable (cut-map mode)
+/** What gets placed: a single line, or (cut-map mode) a whole sentence covering several lines. */
+type Piece = { key: string; ids: string[] };
+let pieces: Piece[] = IDS.map((id) => ({ key: id, ids: [id] }));
 const CUTS = join(VO_DIR, "cuts.json");
 const byId = new Map(files.map((f) => [f.slice(0, -extname(f).length).toLowerCase(), f]));
 if (existsSync(CUTS)) {
   const map = JSON.parse(readFileSync(CUTS, "utf8")) as { take: string; lines: Record<string, { cut: [number, number]; at: number; gain?: number }> };
   const x = mono(readAudio(join(VO_DIR, map.take)));
-  for (const id of IDS) {
-    const l = map.lines[id];
-    if (!l) throw new Error(`cuts.json has no line ${id}`);
-    const y = cut(x, [sec(l.cut[0]), Math.min(x.length, sec(l.cut[1]))]);
-    if (l.gain) for (let i = 0; i < y.length; i++) y[i] *= dB(l.gain); // clip gain (dB), level only
-    lines.set(id, y);
-    placeAt.set(id, l.at);
+  pieces = [];
+  for (const [g, ids] of Object.entries(GROUPS)) {
+    const keys = map.lines[g] ? [g] : ids;
+    for (const key of keys) {
+      const l = map.lines[key];
+      if (!l) throw new Error(`cuts.json has no line ${key} (or the whole sentence ${g})`);
+      const y = cut(x, [sec(l.cut[0]), Math.min(x.length, sec(l.cut[1]))]);
+      if (l.gain) for (let i = 0; i < y.length; i++) y[i] *= dB(l.gain); // clip gain (dB), level only
+      lines.set(key, y);
+      placeAt.set(key, l.at);
+      pieces.push({ key, ids: key === g ? ids : [key] });
+    }
   }
   console.log(`narration: one take (${map.take}), cut by cuts.json`);
 } else if (Object.entries(GROUPS).every(([g, ids]) => ids.every((id) => byId.has(id)) || byId.has(g))) {
@@ -169,21 +179,22 @@ function speech(y: Float32Array): [number, number] {
 
 const voice = new Float32Array(N);
 const spans: [number, number][] = [];
-console.log("line  speech (film s)    window           status");
-IDS.forEach((id, i) => {
-  const y = lines.get(id)!;
+const windowOf = (p: Piece): [number, number] => [VO[IDS.indexOf(p.ids[0])][0], VO[IDS.indexOf(p.ids[p.ids.length - 1])][1]];
+console.log("piece     speech (film s)    window           status");
+pieces.forEach((p) => {
+  const y = lines.get(p.key)!;
   const [s0, s1] = speech(y);
-  const t0 = (placeAt.has(id) ? placeAt.get(id)! - s0 : VO[i][0] - s0) + (offsets[id] ?? 0);
+  const t0 = (placeAt.has(p.key) ? placeAt.get(p.key)! : windowOf(p)[0]) - s0 + (offsets[p.key] ?? 0);
   const n0 = sec(t0);
   for (let k = 0; k < y.length && n0 + k < N; k++) if (n0 + k >= 0) voice[n0 + k] += y[k];
   spans.push([t0 + s0, t0 + s1]);
 });
-IDS.forEach((id, i) => {
+pieces.forEach((p, i) => {
   const [a, b] = spans[i];
-  const [wa, wb] = VO[i];
+  const [wa, wb] = windowOf(p);
   const next = i + 1 < spans.length ? spans[i + 1][0] : DURATION_S;
   const status = b > next - 0.1 ? "OVERLAPS THE NEXT LINE" : b - wb > 0.15 ? "RUNS LONG: trim pauses or nudge" : Math.abs(a - wa) > 0.05 ? "moved by offsets/cuts" : "ok";
-  console.log(`${id.padEnd(4)}  ${a.toFixed(2).padStart(6)} - ${b.toFixed(2).padStart(6)}   ${wa.toFixed(2).padStart(6)} - ${wb.toFixed(2).padStart(6)}   ${status}`);
+  console.log(`${p.ids.join("+").padEnd(8)}  ${a.toFixed(2).padStart(6)} - ${b.toFixed(2).padStart(6)}   ${wa.toFixed(2).padStart(6)} - ${wb.toFixed(2).padStart(6)}   ${status}`);
 });
 filt(voice, "hp", 70, 0.6);
 filt(voice, "hp", 70, 0.6);
@@ -194,7 +205,9 @@ const spansTotal = () => spans.reduce((t, [a, b]) => t + (b - a), 0);
   const k = dB(VOICE_LUFS - lufs(voice, voice));
   for (let n = 0; n < N; n++) voice[n] *= k;
   const twin = voice.slice();
-  const vl = limit(voice, twin, dB(VOICE_LUFS + 14), 0.04);
+  // Ceiling 10 dB over the voice's loudness: its loudest syllables are held here, on the voice alone,
+  // so they never make the master limiter pull the music down with them.
+  const vl = limit(voice, twin, dB(VOICE_LUFS + 10), 0.05);
   console.log(`voice limiter: max ${vl.maxReductionDb.toFixed(2)} dB, active on ${((vl.limitedPct * N) / (spansTotal() * SR)).toFixed(1)}% of speech`);
 }
 const vo: Bus = { L: voice, R: voice.slice() };
@@ -265,6 +278,7 @@ let ceiling = TP_MAX - 0.3;
 let trim = 1;
 for (let attempt = 0; attempt < 12; attempt++) {
   const take: Bus = { L: mix.L.map((v) => v * trim), R: mix.R.map((v) => v * trim) };
+  const pre = take.L.map((v, n) => Math.max(Math.abs(v), Math.abs(take.R[n])));
   const lim = limit(take.L, take.R, dB(ceiling));
   const got = lufs(take.L, take.R);
   if (Math.abs(got - TARGET_LUFS) > 0.04) {
@@ -277,6 +291,21 @@ for (let attempt = 0; attempt < 12; attempt++) {
   if (tp <= TP_MAX) {
     writeWav24(OUT_VOICE, { L: vo.L.map((v) => v * gain * trim), R: vo.R.map((v) => v * gain * trim) });
     console.log(`master limiter: max ${lim.maxReductionDb.toFixed(2)} dB, active on ${lim.limitedPct.toFixed(2)}% of samples`);
+    // Where it works: the largest gain reduction in each quarter second (only those over 0.5 dB).
+    const q = sec(0.25), rows: string[] = [];
+    let over1 = 0;
+    for (let a = 0; a < N; a += q) {
+      let most = 0;
+      for (let n = a; n < Math.min(N, a + q); n++) {
+        const p = pre[n];
+        if (p < 1e-3) continue;
+        const r = -20 * Math.log10(Math.max(Math.abs(take.L[n]), Math.abs(take.R[n])) / p);
+        if (r > most) most = r;
+        if (r > 1) over1++;
+      }
+      if (most > 0.5) rows.push(`${(a / SR).toFixed(2)}s ${most.toFixed(1)}dB`);
+    }
+    console.log(`  reduction > 1 dB on ${((100 * over1) / N).toFixed(2)}% of samples; quarter-seconds over 0.5 dB: ${rows.join(", ") || "none"}`);
     console.log(report);
     console.log(`wrote ${OUT}`);
     process.exit(0);

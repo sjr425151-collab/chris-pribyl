@@ -80,7 +80,16 @@ can be reused alone at the end of future Reels for continuity.
   - The music ducks 6 dB and the sound design 3 dB under speech, with an 80 ms look-ahead and
     about 350 ms release, on top of the carve.
   - Target: the voice sits 8–15 LU above the bed while speaking. The tool reports the figure.
-  - The master is −14 LUFS integrated, −1.0 dBTP true peak, the Instagram/Reels delivery target.
+  - The voice's loudest syllables are held on the voice alone (ceiling 10 dB over its loudness), so
+    the master limiter never pulls the music down with them.
+  - The master targets −14 LUFS integrated, true peak ≤ −1.3 dBTP in the WAV, so the AAC encode
+    stays ≤ −1.0 dBTP, the Instagram/Reels delivery target.
+- **As delivered** (`deliverables/sincerely-productions-reel.mp4`, measured on the MP4):
+  - −14.0 LUFS integrated, −1.5 dBTP true peak, 4.2 LU range.
+  - The voice is 9.7 LU above the bed while it speaks.
+  - The master limiter takes at most about 1 dB during speech. The only deep reduction (5.5 dB) is
+    the few-millisecond transient of the 14.0 s hit, exactly as in the instrumental master.
+  - The audio matches the mix WAV sample-for-sample, with no AAC offset.
 - **Sync:** measured on the encoded file, audio onsets land within 1 ms of their picture events
   (light-on at frame 0; hit at frame 420). The MP4's edit list compensates for AAC priming.
 

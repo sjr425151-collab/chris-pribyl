@@ -48,15 +48,16 @@ export const COPY_AT = {
 
 /**
  * Narration, written after picture review (production/narration-script.md): the founder's own words,
- * quoted from the website. Each line's window is [first syllable, last sound] (s); the score carves
- * its voice band inside them and tools/audio/mix.mts places each line at its window.
+ * quoted from the website. Each line's window is [first syllable, last sound] (s) as placed in the
+ * final mix (production/voiceover/cuts.json: the ElevenLabs take, each sentence uncut); the score
+ * carves its voice band inside them.
  */
 export const VO_LINES = [
-  { id: "01", text: "I don't chase every opportunity.", at: [0.45, 2.6] }, // the light comes on; the type answers it at 3.45
-  { id: "02a", text: "On stage,", at: [8.35, 8.9] }, // after the shutter burst, over the full portfolio
-  { id: "02b", text: "in studio", at: [9.25, 9.9] }, // "stu-" as the studio frame opens (9.5)
-  { id: "02c", text: "and on the street.", at: [10.05, 10.85] },
-  { id: "03a", text: "Sincerely,", at: [16.6, 17.3] }, // the signature lifts off the photograph
-  { id: "03b", text: "Gerardo.", at: [17.45, 18.0] }, // the name lands with the signature (17.5)
+  { id: "01", text: "I don't chase every opportunity.", at: [0.5, 1.96] }, // after the lamp strikes; the type answers it at 3.45
+  { id: "02a", text: "On stage,", at: [8.57, 9.02] }, // after the shutter burst, over the full portfolio
+  { id: "02b", text: "in studio", at: [9.34, 9.74] }, // "stu-" (9.42) as the studio frame begins to open (9.5)
+  { id: "02c", text: "and on the street.", at: [10.2, 10.82] },
+  { id: "03a", text: "Sincerely,", at: [16.89, 17.45] }, // the signature lifts off the photograph
+  { id: "03b", text: "Gerardo.", at: [17.47, 17.9] }, // the name lands with the signature (17.5)
 ] as const;
 export const VO: readonly (readonly [number, number])[] = VO_LINES.map((l) => l.at);

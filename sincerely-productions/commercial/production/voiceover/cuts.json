@@ -1,0 +1,10 @@
+{
+  "take": "narration-take.mp3",
+  "source": "ElevenLabs 2026-12-06T01:07:48, voice Liam, eleven_multilingual_v2: one take, all three sentences",
+  "note": "Each sentence is placed uncut (the read's own phrasing). Cuts trim the room tone between sentences, keeping ~0.15 s of release after the last word. at = film time of the first syllable.",
+  "lines": {
+    "01": { "cut": [0.0, 1.62], "at": 0.5 },
+    "02": { "cut": [2.75, 5.3], "at": 8.57 },
+    "03": { "cut": [7.05, 8.36], "at": 16.89 }
+  }
+}
