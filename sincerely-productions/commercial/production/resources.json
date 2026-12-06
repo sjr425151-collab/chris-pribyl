@@ -1,0 +1,107 @@
+{
+  "$comment": "Pinned third-party creative skills for the Sincerely Productions commercial (same pins as Spotlight's peak-retail-film workspace). Skills install to .claude/skills/ (npm run skills); references fetch to references/ (npm run ref -- <name>). Both git-ignored. tools/resources.mjs only runs git fetch/checkout and file copies; it never executes third-party code.",
+  "repos": {
+    "motion-tools": {
+      "url": "https://github.com/VisualxIntelligence/motion-tools-and-skills",
+      "commit": "e26528da4d284965c3033740e5d544ac8e61ea1b",
+      "license": "MIT"
+    },
+    "media-production": {
+      "url": "https://github.com/salomonMuriel/media-production-skills",
+      "commit": "6ba42845c9d355776fb10091e47ee32e035509fc",
+      "license": "MIT"
+    },
+    "video-toolkit": {
+      "url": "https://github.com/digitalsamba/claude-code-video-toolkit",
+      "commit": "8938de198bd1c733e7db840b473dbf1078ff33c2",
+      "license": "MIT"
+    },
+    "emil": {
+      "url": "https://github.com/emilkowalski/skills",
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "license": "MIT"
+    },
+    "remotion-skills": {
+      "url": "https://github.com/remotion-dev/skills",
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "license": "none in repo (Open)"
+    },
+    "simplicio": {
+      "url": "https://github.com/simpletibr/simplicio-remotion",
+      "commit": "1951b80432e2003a4ed5321062f241daf3c79c9a",
+      "license": "Apache-2.0"
+    }
+  },
+  "skills": {
+    "product-launch-motion": {
+      "repo": "motion-tools",
+      "path": "skills/product-launch-motion",
+      "use": "Launch-film creative direction. Its HTML capture pipeline is not used: render in Remotion."
+    },
+    "video-shotcraft": {
+      "repo": "motion-tools",
+      "path": "skills/video-shotcraft",
+      "use": "Shot recipe cards, 2.5D camera moves, beat-synced cuts (Remotion). English port of simplicio-remotion."
+    },
+    "motion-design-principles": {
+      "repo": "motion-tools",
+      "path": "skills/motion-design-principles",
+      "use": "Timing, easing and choreography principles."
+    },
+    "cinetic": {
+      "repo": "motion-tools",
+      "path": "skills/cinetic",
+      "use": "Premium motion-film direction, look audit, delivery QA. Remotion path only; never its HyperFrames path."
+    },
+    "scriptwriting": {
+      "repo": "media-production",
+      "path": "skills/scriptwriting",
+      "use": "Brand-film structure and copy."
+    },
+    "sound-design": {
+      "repo": "media-production",
+      "path": "skills/sound-design",
+      "use": "Music edit, SFX placement, loudness QA."
+    },
+    "video-design": {
+      "repo": "video-toolkit",
+      "path": ".claude/skills/video-design",
+      "use": "Type scale, colour by act, contact-sheet critique (adapt to 9:16)."
+    },
+    "choreograph": {
+      "repo": "emil",
+      "path": "skills/choreograph",
+      "use": "Staggering and overlap of grouped motion."
+    },
+    "animation-vocabulary": {
+      "repo": "emil",
+      "path": "skills/animation-vocabulary",
+      "use": "Precise motion terminology."
+    }
+  },
+  "references": {
+    "simplicio": {
+      "repo": "simplicio",
+      "paths": [
+        "SKILL.md",
+        "references",
+        "README.md"
+      ],
+      "use": "Original shot recipes (334 MB repo; fetch narrowly)."
+    },
+    "video-director": {
+      "repo": "media-production",
+      "paths": [
+        "skills/video-director"
+      ],
+      "use": "Director workflow; overlaps cinetic, so reference only."
+    },
+    "remotion-license": {
+      "repo": "remotion-skills",
+      "paths": [
+        "skills/remotion-license"
+      ],
+      "use": "Remotion licence terms (open question from EverStaff)."
+    }
+  }
+}

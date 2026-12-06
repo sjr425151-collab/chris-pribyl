@@ -1,0 +1,11 @@
+node_modules
+out
+.DS_Store
+.env
+
+# Third-party skills install from production/resources.json (npm run skills); references on demand (npm run ref -- <name>).
+.claude/skills/
+references/
+
+# Audio is regenerated from code (npm run score; npm run mix once the voiceover exists).
+public/audio/
