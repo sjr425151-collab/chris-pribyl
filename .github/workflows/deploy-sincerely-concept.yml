@@ -1,0 +1,61 @@
+# Deploys the Sincerely Productions site (sincerely-productions/) to the Cloudflare Pages project
+# "sincerely-concept" as its production deployment. Manual only: Actions → this workflow → Run workflow.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   token with Account → Cloudflare Pages → Edit
+#   CLOUDFLARE_ACCOUNT_ID  the account that owns sincerely-concept
+#
+# The project's environment variables (LEAD_GATEWAY_URL, LEAD_GATEWAY_SECRET) are kept in Cloudflare
+# and are not touched by a deployment.
+
+name: Deploy sincerely-concept
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit to deploy (default is the verified Lead Gateway integration build)
+        required: true
+        default: cd7fe04db45b15cba236f880cc6da99580162fdc
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sincerely-concept
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sincerely-productions
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sincerely-productions/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - name: Deploy to Cloudflare Pages (production)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.171.0 pages deploy dist \
+            --project-name sincerely-concept \
+            --branch main \
+            --commit-hash "$(git rev-parse HEAD)" \
+            --commit-message "$(git log -1 --format=%s)" \
+            --commit-dirty=false
