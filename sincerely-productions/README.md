@@ -3,9 +3,16 @@
 A single-page, scroll-driven photography site for Sincerely Productions, built by Spotlight Marketing.
 Self-contained in this folder; it does not touch the repository's other project.
 
-**Private concept.** The page carries `noindex, nofollow` and uses photographs from
-sincerely.productions. Confirm asset permissions before any public release, then remove the
-robots meta in `src/layouts/Base.astro`.
+**Private concept until release is authorised.** One switch controls publication
+(`src/data/release.ts`):
+
+| | Concept (default build) | Release (`PUBLIC_RELEASE=true npm run build`) |
+|---|---|---|
+| Indexing | `noindex` meta, `X-Robots-Tag`, `robots.txt` disallows all | indexable, `robots.txt` allows, sitemap linked |
+| Labels | "Unofficial design concept" in hero and footer | removed |
+| Canonical, OG, JSON-LD | `https://sincerely-concept.pages.dev` | `https://www.sincerely.productions` (override with `SITE_URL`) |
+
+Build for release only once the client has approved publication and photo usage.
 
 ## Stack
 
@@ -28,15 +35,78 @@ npm run preview
 
 - `src/pages/index.astro` — the six scenes: Opening, Philosophy, Selected Work, Portfolio, Behind the Lens, Inquiries
 - `src/scripts/main.ts` — motion (hero, Flip scenes, reveals), portfolio filters, lightbox
+- `src/components/Inquiry.astro`, `src/scripts/inquiry.ts` — the guided project inquiry
+- `src/data/inquiry.ts` — its choices (categories, artist settings, timeframes, investment bands),
+  shared by the page and the backend
+- `functions/api/inquiry.ts` — Cloudflare Pages Function that validates and delivers inquiries
+- `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`; `_headers` is written per build by
+  `astro.config.mjs`
 - `src/styles/global.css` — art direction
 - `src/data/site.ts` — verified business copy and links (quoted from the existing site)
 - `src/data/photos.ts` — photo manifest: alt text and portfolio categories (Artists, Travel, Fashion)
 - `src/assets/photos/` — curated originals (resized; Astro generates the delivery sizes)
 
+## Guided project inquiry
+
+Every inquiry CTA (nav *Inquire*, *Begin an inquiry*, the footer link, and any `/#inquire` link)
+opens a full-screen conversation, one question at a time:
+
+1. What would you like to create? Artists, Travel, Fashion, Something else.
+   - *Artists only:* where does the story happen? On stage, In studio, On the street, A mix.
+2. Your vision. Free text, at least 20 characters.
+3. When. Choices, or a specific date (no past dates).
+4. Where. Optional.
+5. Investment. Budget bands or "I'd rather talk it through". The page says it isn't a quote.
+6. Name and email (required), phone or Instagram (optional), a review of every answer with Edit
+   links, then send.
+
+How it behaves:
+
+- **Answering.** Choices advance on their own, and keys 1–9 pick a choice. Enter continues;
+  Ctrl/⌘+Enter continues from the vision field. Back keeps every answer.
+- **Saving.** Answers are kept in `sessionStorage` until the inquiry is sent, so closing or
+  reloading loses nothing.
+- **Accessibility.** The conversation is a native `<dialog>`, with focus moved to each question,
+  a progress bar with values, inline errors tied to fields, and a live region.
+- **Reduced motion.** Under reduced motion the transitions are removed.
+- **Without JavaScript,** the CTAs fall back to the official contact page.
+
+**Delivery: honest by design.** The page shows "Thank you" only after `/api/inquiry` returns 200,
+which it does only once the email provider has accepted the email.
+
+- **Errors:** a provider outage, a dropped connection, rate limiting or unconfigured delivery is
+  shown plainly, with the answers kept and the chance to retry. Unconfigured delivery also offers
+  *Copy my inquiry*, the contact page and Instagram.
+- **Spam:** a honeypot field and a minimum completion time, enforced on the server.
+- **Duplicates:**
+  - one UUID per set of answers, reused on retry;
+  - Resend `Idempotency-Key`;
+  - KV dedupe when bound.
+- **Validation:** same-origin check, 16 KB body limit, and server-side validation against the same
+  choice lists as the page.
+- **Privacy:** no visitor data is logged.
+
+**To switch on live delivery** (Cloudflare Pages → `sincerely-concept` → Settings → Variables and
+secrets, then redeploy):
+
+| Name | Type | Value |
+|---|---|---|
+| `RESEND_API_KEY` | Secret | Resend API key for a domain verified in Resend |
+| `INQUIRY_TO` | Text | The studio's inbox (comma-separated for several) |
+| `INQUIRY_FROM` | Text | Sender on the verified domain, e.g. `Sincerely Inquiries <inquiries@yourdomain>` |
+| `INQUIRIES` | KV binding (optional) | Archive (180-day expiry), duplicate protection, 6 per hour per visitor |
+
+The sending domain needs Resend's DNS records. Use a domain the studio controls. The live
+sincerely.productions DNS is not touched by this project. Until those values are set, the
+endpoint answers `503 not_configured` and the page offers the fallbacks above.
+
+Each email has the subject `New inquiry — <Category> · <Name>`, every answer in the order asked,
+and the visitor as reply-to, so Gerardo can answer with one click.
+
 ## Open items
 
-- No business email or phone is published on the existing site, so inquiries go to the existing
-  contact form at sincerely.productions/contact and to Instagram / TikTok / YouTube.
-  A native form needs a destination address (and a form service) from the client.
+- **Live inquiry delivery** needs the destination inbox and a Resend key (above). No business email
+  is published on the existing site.
+- **Investment bands** in `src/data/inquiry.ts` should be confirmed by Gerardo.
 - The live site's Fashion gallery holds only template placeholders; its one real photograph
   (the category cover) is used here.

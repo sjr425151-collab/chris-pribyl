@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
+import { initInquiry } from './inquiry';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
@@ -360,6 +361,10 @@ function initPortfolio() {
 }
 
 /* ——————————————————— Boot ——————————————————— */
+
+// The inquiry is ready at once (a #inquire link may open it on arrival); motion waits for fonts.
+initInquiry();
+document.addEventListener('sp:modal', (e) => ((e as CustomEvent<boolean>).detail ? lenis?.stop() : lenis?.start()));
 
 const boot = () => {
   initPortfolio();

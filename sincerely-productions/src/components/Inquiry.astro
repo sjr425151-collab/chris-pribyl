@@ -1,0 +1,188 @@
+---
+// The guided project inquiry: one question at a time, in Gerardo's voice.
+// Behaviour lives in src/scripts/inquiry.ts; the choices in src/data/inquiry.ts.
+import Photo from './Photo.astro';
+import { site } from '../data/site';
+import { ARTIST_SETTINGS, BUDGETS, INQUIRY_CATEGORIES, LIMITS, TIMEFRAMES } from '../data/inquiry';
+import { getImage } from 'astro:assets';
+import signatureSrc from '../assets/signature.png';
+
+const sig = await getImage({ src: signatureSrc, width: 240, format: 'webp', quality: 90 });
+const instagram = site.socials.find((s) => s.label === 'Instagram')!;
+const n = (i: number) => String(i + 1).padStart(2, '0');
+const mediaSizes = '(min-width: 900px) 42vw, 100vw';
+const mediaWidths = [640, 960, 1280, 1600];
+---
+<dialog class="inq" aria-labelledby="inq-title" data-inquiry>
+  <div class="inq__media" aria-hidden="true">
+    <Photo id="dusk-horizon" alt="" sizes={mediaSizes} widths={mediaWidths} class="is-active" data-for="default" />
+    <Photo id="live-06" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="artists" />
+    <Photo id="travel-terrace" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="travel" />
+    <Photo id="fashion-01" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="fashion" />
+    <Photo id="lighthouse" alt="" sizes={mediaSizes} widths={mediaWidths} data-for="other" />
+  </div>
+
+  <div class="inq__panel">
+    <header class="inq__top">
+      <p class="eyebrow" id="inq-title">Project inquiry</p>
+      <p class="inq__count" data-inq-count aria-hidden="true"></p>
+      <button type="button" class="inq__close" data-inq-close>Close<span class="visually-hidden"> the inquiry</span></button>
+    </header>
+    <div class="inq__progress" role="progressbar" aria-label="Inquiry progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-inq-progress><i></i></div>
+
+    <form class="inq__form" novalidate data-inq-form>
+      <div class="inq__trap" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="inq__stage" data-inq-stage>
+        <!-- 1 · Category -->
+        <section class="inq__step" data-step="category" hidden>
+          <p class="inq__lead">Every project is chosen with intention. Let’s start with yours.</p>
+          <h2 class="inq__q" id="inq-q-category" tabindex="-1">What would you like to <em>create?</em></h2>
+          <div class="inq__choices" role="group" aria-labelledby="inq-q-category">
+            {INQUIRY_CATEGORIES.map((o, i) => (
+              <button type="button" class="choice" data-name="category" data-value={o.id} aria-pressed="false">
+                <span class="choice__n" aria-hidden="true">{n(i)}</span>
+                <span class="choice__label">{o.label}</span>
+                <span class="choice__note">{o.note}</span>
+                <span class="choice__arrow" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <!-- 1b · Artists only -->
+        <section class="inq__step" data-step="setting" hidden>
+          <p class="inq__lead">On stage, in studio and on the street.</p>
+          <h2 class="inq__q" id="inq-q-setting" tabindex="-1">Where does the story <em>happen?</em></h2>
+          <div class="inq__choices" role="group" aria-labelledby="inq-q-setting">
+            {ARTIST_SETTINGS.map((o, i) => (
+              <button type="button" class="choice" data-name="setting" data-value={o.id} aria-pressed="false">
+                <span class="choice__n" aria-hidden="true">{n(i)}</span>
+                <span class="choice__label">{o.label}</span>
+                {o.note && <span class="choice__note">{o.note}</span>}
+                <span class="choice__arrow" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <!-- 2 · Vision -->
+        <section class="inq__step" data-step="vision" hidden>
+          <p class="inq__lead">The story behind it, the feeling you’re after, anything that inspires you.</p>
+          <h2 class="inq__q" tabindex="-1"><label for="inq-vision">Tell me about your <em>vision.</em></label></h2>
+          <div class="field">
+            <textarea id="inq-vision" name="vision" rows="4" maxlength={LIMITS.vision.max} placeholder="A few lines is plenty…" aria-describedby="inq-vision-hint inq-vision-err"></textarea>
+            <p class="field__hint" id="inq-vision-hint">A few sentences is perfect.</p>
+            <p class="field__err" id="inq-vision-err" data-err-for="vision"></p>
+          </div>
+        </section>
+
+        <!-- 3 · Timeframe -->
+        <section class="inq__step" data-step="timeframe" hidden>
+          <p class="inq__lead">A date, a season, or still open: all of them work.</p>
+          <h2 class="inq__q" id="inq-q-timeframe" tabindex="-1">When is it <em>happening?</em></h2>
+          <div class="inq__choices" role="group" aria-labelledby="inq-q-timeframe">
+            {TIMEFRAMES.map((o, i) => (
+              <button type="button" class="choice" data-name="timeframe" data-value={o.id} aria-pressed="false">
+                <span class="choice__n" aria-hidden="true">{n(i)}</span>
+                <span class="choice__label">{o.label}</span>
+                <span class="choice__arrow" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+          <div class="field field--date" data-date-field hidden>
+            <label class="field__label" for="inq-date">The date</label>
+            <input type="date" id="inq-date" name="date" aria-describedby="inq-date-err" />
+            <p class="field__err" id="inq-date-err" data-err-for="date"></p>
+          </div>
+        </section>
+
+        <!-- 4 · Location -->
+        <section class="inq__step" data-step="location" hidden>
+          <p class="inq__lead">A city, a venue — or “not sure yet” is a perfectly good answer.</p>
+          <h2 class="inq__q" tabindex="-1"><label for="inq-location">Where will we be <em>shooting?</em></label></h2>
+          <div class="field">
+            <input type="text" id="inq-location" name="location" maxlength={LIMITS.location.max} autocomplete="address-level2" placeholder="City, venue or region" aria-describedby="inq-location-hint" />
+            <p class="field__hint" id="inq-location-hint">Optional — you can skip this one.</p>
+          </div>
+        </section>
+
+        <!-- 5 · Investment -->
+        <section class="inq__step" data-step="budget" hidden>
+          <p class="inq__lead">It only helps me prepare our conversation — it isn’t a quote.</p>
+          <h2 class="inq__q" id="inq-q-budget" tabindex="-1">What investment do you have <em>in mind?</em></h2>
+          <div class="inq__choices" role="group" aria-labelledby="inq-q-budget">
+            {BUDGETS.map((o, i) => (
+              <button type="button" class="choice" data-name="budget" data-value={o.id} aria-pressed="false">
+                <span class="choice__n" aria-hidden="true">{n(i)}</span>
+                <span class="choice__label">{o.label}</span>
+                {o.note && <span class="choice__note">{o.note}</span>}
+                <span class="choice__arrow" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <!-- 6 · Contact + send -->
+        <section class="inq__step" data-step="contact" hidden>
+          <p class="inq__lead">Last one. I’ll reach back as soon as possible.</p>
+          <h2 class="inq__q" tabindex="-1">How do I <em>reach you?</em></h2>
+          <div class="fields">
+            <div class="field">
+              <label class="field__label" for="inq-name">Your name</label>
+              <input type="text" id="inq-name" name="name" autocomplete="name" maxlength={LIMITS.name.max} required aria-describedby="inq-name-err" />
+              <p class="field__err" id="inq-name-err" data-err-for="name"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="inq-email">Email</label>
+              <input type="email" id="inq-email" name="email" autocomplete="email" inputmode="email" maxlength={LIMITS.email.max} required aria-describedby="inq-email-err" />
+              <p class="field__err" id="inq-email-err" data-err-for="email"></p>
+            </div>
+            <div class="field field--wide">
+              <label class="field__label" for="inq-reach">Phone or Instagram <span>(optional)</span></label>
+              <input type="text" id="inq-reach" name="reach" autocomplete="tel" maxlength={LIMITS.reach.max} />
+            </div>
+          </div>
+
+          <details class="summary" data-inq-summary>
+            <summary>Review your answers</summary>
+            <dl data-inq-summary-list></dl>
+          </details>
+
+          <p class="inq__privacy">Your details are used only to answer this inquiry. No account, no mailing list.</p>
+
+          <div class="notice" role="alert" data-inq-notice hidden>
+            <p class="notice__msg" data-inq-notice-msg></p>
+            <div class="notice__actions" data-inq-fallback hidden>
+              <button type="button" class="notice__btn" data-inq-copy>Copy my inquiry</button>
+              <a class="notice__btn" href={site.inquiryUrl} target="_blank" rel="noopener">Contact page<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="notice__btn" href={instagram.href} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sent -->
+        <section class="inq__step inq__done" data-step="done" hidden>
+          <img class="inq__sig" src={sig.src} width="240" height="222" alt="" />
+          <h2 class="inq__q" tabindex="-1" data-inq-thanks>Thank you.</h2>
+          <p class="inq__done-copy">Your inquiry has been received. Every project is read personally, and I’ll reach back as soon as possible.</p>
+          <p class="inq__signoff">{site.story.signoff}</p>
+          <button type="button" class="cta cta--inline" data-inq-close>
+            <span>Back to the work</span><span class="cta__arrow" aria-hidden="true">→</span>
+          </button>
+        </section>
+      </div>
+
+      <footer class="inq__nav" data-inq-nav>
+        <button type="button" class="inq__back" data-inq-back><span aria-hidden="true">←</span> Back</button>
+        <p class="inq__hint" data-inq-hint aria-hidden="true"></p>
+        <button type="submit" class="inq__next" data-inq-next>
+          <span data-inq-next-label>Continue</span><span class="cta__arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+      <p class="visually-hidden" aria-live="polite" data-inq-status></p>
+    </form>
+  </div>
+</dialog>

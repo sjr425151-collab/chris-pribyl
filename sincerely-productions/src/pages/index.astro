@@ -2,6 +2,8 @@
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import Inquiry from '../components/Inquiry.astro';
+import { release } from '../data/release';
 import { site } from '../data/site';
 import { categories, portfolio, src } from '../data/photos';
 import signatureSrc from '../assets/signature.png';
@@ -41,7 +43,7 @@ const INITIAL = 20;
         <li><a href="#work">Work</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#contact">Inquire</a></li>
+        <li><a href="#contact" data-inquire aria-haspopup="dialog">Inquire</a></li>
       </ul>
     </nav>
   </header>
@@ -61,7 +63,7 @@ const INITIAL = 20;
       </div>
       <div class="hero__meta" data-hero-meta>
         <span>Photography · {site.established}</span>
-        <span class="concept-tag">Unofficial design concept</span>
+        {!release && <span class="concept-tag">Unofficial design concept</span>}
       </div>
       <a class="hero__scroll" href="#philosophy" data-hero-meta>
         <span>Scroll</span><i aria-hidden="true"></i>
@@ -232,9 +234,8 @@ const INITIAL = 20;
         <p class="eyebrow">05 — Project Inquiries</p>
         <h2 class="contact__title" id="contact-title">Craft before <em>commerce.</em></h2>
         <p class="contact__copy">{site.inquiryCopy}</p>
-        <a class="cta" href={site.inquiryUrl} target="_blank" rel="noopener">
+        <a class="cta" href={site.inquiryUrl} data-inquire aria-haspopup="dialog">
           <span>Begin an inquiry</span><span class="cta__arrow" aria-hidden="true">→</span>
-          <span class="visually-hidden">(opens the inquiry form in a new tab)</span>
         </a>
         <ul class="socials">
           {site.socials.map((s) => (
@@ -254,9 +255,15 @@ const INITIAL = 20;
   <footer class="site-footer">
     <img src={signatureSmall.src} width="120" height="111" alt="" loading="lazy" />
     <p>{site.name} · {site.established}</p>
-    <p class="site-footer__concept">Unofficial design concept by Spotlight Marketing — not the official {site.name} website. Photography © {site.name}. For bookings, use the official <a href={site.inquiryUrl} target="_blank" rel="noopener">contact page</a>.</p>
+    {release ? (
+      <p class="site-footer__links"><a href={site.inquiryUrl} data-inquire aria-haspopup="dialog">Begin an inquiry</a></p>
+    ) : (
+      <p class="site-footer__concept">Unofficial design concept by Spotlight Marketing — not the official {site.name} website. Photography © {site.name}. <a href={site.inquiryUrl} data-inquire aria-haspopup="dialog">Begin an inquiry</a> or use the official <a href={site.inquiryUrl} target="_blank" rel="noopener">contact page</a>.</p>
+    )}
     <p>© {year} {site.name}</p>
   </footer>
+
+  <Inquiry />
 </Base>
 
 <script>
