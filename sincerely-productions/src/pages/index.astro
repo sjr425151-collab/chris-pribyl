@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Inquiry from '../components/Inquiry.astro';
+import Signature from '../components/Signature.astro';
 import { release } from '../data/release';
 import { site } from '../data/site';
 import { categories, portfolio, src } from '../data/photos';
@@ -224,6 +225,9 @@ const INITIAL = 20;
         <p>“{site.dedication}”</p>
       </blockquote>
     </section>
+
+    <!-- Signature — the artist steps out of the frame, into the inquiry -->
+    <Signature />
 
     <!-- Scene 06 — Project inquiries -->
     <section class="contact" id="contact" aria-labelledby="contact-title">

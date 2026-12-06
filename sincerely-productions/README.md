@@ -46,6 +46,28 @@ npm run preview
 - `src/data/photos.ts` — photo manifest: alt text and portfolio categories (Artists, Travel, Fashion)
 - `src/assets/photos/` — curated originals (resized; Astro generates the delivery sizes)
 
+## Signature scene
+
+The signature scene sits between Behind the Lens and the inquiry section (`src/components/Signature.astro`,
+`buildSignature` in `src/scripts/main.ts`). It is built from the studio photograph `silhouette-01`
+and runs as one pinned, scrubbed timeline:
+
+1. The photograph sits in an editorial frame on ink.
+2. The lights come up on the studio.
+3. The artist steps out of the frame: his hands and hair break its edges while the motto,
+   *Made to be felt, / not just seen.*, passes behind him.
+4. The lights go down on *Let's create something meaningful.* and **Begin an inquiry**, which
+   opens the guided inquiry.
+
+**Layers.** Three layers move at different rates: the wall (clean plate) recedes, the type
+crosses, and the artist (transparent cutout) comes forward. The photograph is never edited.
+
+**Assets.** About 140 KB of WebP at full size. The cutout and plate are made by
+`tools/cutout/` (see its README).
+
+**Reduced motion or no JavaScript.** The finished composition shows as a still, followed by the
+invitation.
+
 ## Guided project inquiry
 
 Every inquiry CTA (nav *Inquire*, *Begin an inquiry*, the footer link, and any `/#inquire` link)

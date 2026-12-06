@@ -124,7 +124,52 @@ function buildScenes() {
       }),
     );
   }
+  const dim = $('[data-dim]');
+  if (dim) cleanups.push(buildSignature(dim));
   return () => cleanups.forEach((c) => c());
+}
+
+/* ——————————————————— Signature: the artist steps out of the frame ———————————————————
+   Wall, type and artist are separate layers moving at different rates. The artist starts clipped
+   to the frame window (indistinguishable from the photograph), then the clip opens so hands and
+   hair break out while the motto passes between him and the wall. Lights down on the invitation. */
+
+function buildSignature(dim: HTMLElement) {
+  dim.classList.add('is-live');
+  const canvas = $('[data-dim-canvas]', dim)!;
+  const back = $('[data-dim-back]', dim)!;
+  const front = $('[data-dim-front]', dim)!;
+  const cutout = $('[data-dim-cutout]', dim)!;
+  const [line1, line2] = $$('[data-dim-line]', dim);
+  const meta = $('[data-dim-meta]', dim)!;
+  const close = $$('[data-dim-close] > *', dim);
+  const narrow = window.innerWidth < 700;
+  const window0 = narrow ? 'inset(24% 12% 0% 12%)' : 'inset(25% 13% 0% 13%)';
+
+  gsap
+    .timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: dim, start: 'top top', end: '+=340%', pin: true, scrub: 0.6 },
+    })
+    // the lights come up on the studio
+    .fromTo(canvas, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'power1.inOut' }, 0.02)
+    // the wall recedes, the artist comes forward and out of the frame
+    .fromTo(back, { scale: 1.03, yPercent: 0 }, { scale: 0.95, yPercent: 1.5, duration: 0.7 }, 0.08)
+    .fromTo(front, { scale: 1, yPercent: 0 }, { scale: narrow ? 1.06 : 1.09, yPercent: -2, duration: 0.62, ease: 'power1.inOut' }, 0.14)
+    .fromTo(cutout, { clipPath: window0 }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.34, ease: 'power2.inOut' }, 0.16)
+    // the motto passes behind him, the two lines at different speeds
+    .fromTo([line1, line2], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 0.14)
+    .fromTo(line1, { xPercent: 34 }, { xPercent: -40, duration: 0.7 }, 0.12)
+    .fromTo(line2, { xPercent: -46 }, { xPercent: 22, duration: 0.7 }, 0.12)
+    // lights down: the invitation remains
+    .to([line1, line2, meta], { autoAlpha: 0, duration: 0.08 }, 0.78)
+    .to(canvas, { autoAlpha: 0, duration: 0.12, ease: 'power1.inOut' }, 0.8)
+    .to(back, { autoAlpha: 0, duration: 0.1 }, 0.8)
+    .to(front, { autoAlpha: 0, duration: 0.14 }, 0.8)
+    .fromTo(close, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.1, stagger: 0.03, ease: 'power2.out' }, 0.87)
+    .to({}, { duration: 0.06 });
+
+  return () => dim.classList.remove('is-live');
 }
 
 /* ——————————————————— Cinematic opening ——————————————————— */

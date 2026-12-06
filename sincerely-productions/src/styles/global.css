@@ -1695,3 +1695,169 @@ html.has-modal body {
     scale: 1;
   }
 }
+
+/* ————————————————————————————————————————————————
+   Signature — the artist steps out of the frame
+   Three layers, back to front: the wall (clean plate), the type, the artist (cutout).
+   Default styles are the still composition (reduced motion, no JS); `.is-live` is the scroll scene.
+   ———————————————————————————————————————————————— */
+
+.dim {
+  --h: min(86svh, 136vw); /* the photograph's height; the frame window is its lower 75 % */
+  --t: 25%;
+  --s: 13%;
+  position: relative;
+  background: var(--ink);
+}
+.dim__stage {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dim__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, #f1f0ed, #e2e0dc);
+}
+.dim__box {
+  position: absolute;
+  left: 50%;
+  bottom: max(5svh, calc((100svh - var(--h)) / 2));
+  height: var(--h);
+  aspect-ratio: 2 / 3;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+.dim__back {
+  z-index: 1;
+}
+.dim__front {
+  z-index: 3;
+}
+.dim__plate,
+.dim__cutout {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dim__plate {
+  clip-path: inset(var(--t) var(--s) 0 var(--s));
+}
+.dim__mat {
+  position: absolute;
+  inset: var(--t) var(--s) 0 var(--s);
+  outline: 1px solid rgb(128 124 118 / 0.75);
+  outline-offset: clamp(10px, 1.3vw, 18px);
+}
+/* the photograph's own left and right edges cut the sleeves: let them fall away softly */
+.dim__cutout {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.dim__type {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 8svh;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+}
+.dim__line {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3rem, 10.5vw, 11rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.dim__line--em {
+  font-style: italic;
+  translate: 6% 0;
+}
+
+.dim__caption {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1rem, 3vh, 2rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.dim__close {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.75rem, 4vh, 2.75rem);
+  padding: clamp(5rem, 16vh, 10rem) var(--gutter);
+  text-align: center;
+}
+.dim__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 6.6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.dim__cta {
+  margin: 0;
+  min-width: min(22rem, 100%);
+}
+
+/* the scroll scene */
+.dim.is-live {
+  height: 100svh;
+}
+.dim.is-live .dim__close {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  padding-block: 0;
+}
+.dim.is-live .dim__line {
+  font-size: clamp(4.5rem, 15vw, 17rem);
+}
+.dim.is-live .dim__line--em {
+  translate: none;
+}
+
+@media (max-width: 699px) {
+  .dim {
+    --t: 24%;
+    --s: 12%;
+  }
+  .dim__caption span:first-child {
+    display: none;
+  }
+  .dim__caption {
+    justify-content: center;
+  }
+  .dim.is-live .dim__line {
+    font-size: clamp(4rem, 24vw, 8rem);
+  }
+  .dim__type {
+    padding-bottom: 14svh;
+  }
+}

@@ -1,0 +1,46 @@
+---
+// The signature scene: the studio photograph in an editorial frame; the artist steps out of it
+// while the motto passes behind him; the lights go down on an invitation to begin an inquiry.
+// Three layers: the wall (clean plate), the type, the artist (cutout). Motion in src/scripts/main.ts.
+import { getImage } from 'astro:assets';
+import { photo } from '../data/photos';
+import cutoutSrc from '../assets/signature/silhouette-01-cutout.png';
+import plateSrc from '../assets/signature/silhouette-01-plate.jpg';
+import { site } from '../data/site';
+
+const widths = [600, 900, 1200];
+const sizes = '(min-width: 700px) 60svh, 92vw';
+const cutout = await getImage({ src: cutoutSrc, widths, format: 'webp', quality: 82 });
+const plate = await getImage({ src: plateSrc, widths, format: 'webp', quality: 78 });
+const alt = photo('silhouette-01').alt;
+---
+<section class="dim" id="signature" aria-labelledby="dim-title" data-dim>
+  <div class="dim__stage" data-dim-stage>
+    <div class="dim__canvas" data-dim-canvas aria-hidden="true"></div>
+
+    <div class="dim__box dim__back" data-dim-back aria-hidden="true">
+      <div class="dim__mat" data-dim-mat></div>
+      <img class="dim__plate" src={plate.src} srcset={plate.srcSet.attribute} sizes={sizes} width="1200" height="1800" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="dim__type" data-dim-type aria-hidden="true">
+      <span class="dim__line" data-dim-line="1">Made to be felt,</span>
+      <span class="dim__line dim__line--em" data-dim-line="2">not just seen.</span>
+    </div>
+
+    <div class="dim__box dim__front" data-dim-front>
+      <img class="dim__cutout" data-dim-cutout src={cutout.src} srcset={cutout.srcSet.attribute} sizes={sizes} width="1200" height="1800" alt={alt} loading="lazy" decoding="async" />
+    </div>
+
+    <p class="dim__caption" data-dim-meta aria-hidden="true">
+      <span>{site.name}</span><span>Artists — Studio series</span>
+    </p>
+  </div>
+
+  <div class="dim__close" data-dim-close>
+    <h2 class="dim__title" id="dim-title">Let’s create <em>something meaningful.</em></h2>
+    <a class="cta dim__cta" href={site.inquiryUrl} data-inquire aria-haspopup="dialog">
+      <span>Begin an inquiry</span><span class="cta__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
