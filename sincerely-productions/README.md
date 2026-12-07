@@ -20,26 +20,32 @@ Social links keep the studio's existing handles (Instagram `@sincerelyproduction
 
 ## Production launch (founder actions, in order)
 
-Status 2026-12-07: steps 1–3 and 5 are done (domain registered and attached, gateway origin allowed,
-production build live). Still open: `www.sincerelyprod.com` has no DNS record (steps 3–4), then 6–8.
+Status 2026-12-07: done: domain registered and attached, gateway origin allowed, production build
+live, recipient confirmed as the studio inbox, deploy workflow guarded. **Open: `www` (steps 3–4)**,
+then 6–8.
 
-1. **Register `sincerelyprod.com`.** It was unregistered on 2026-12-06 (no DNS, registry RDAP 404).
-   Cloudflare Registrar in the account that hosts `sincerely-concept` is simplest: it creates the
-   zone on Cloudflare nameservers, which an apex custom domain on Pages requires. Registered
-   elsewhere, add the zone to that Cloudflare account and switch the nameservers to it.
-2. **Allow the new origins in the Lead Gateway.** In `spotlight-lead-gateway`,
-   `clients/sincerely-productions.json` → `allowed_origins`, add `https://sincerelyprod.com` and
-   `https://www.sincerelyprod.com`, then apply it in `spotlight-lead-gateway-production` with
-   `select lead_gateway.upsert_client($j$ …file… $j$::jsonb);` (recipients and delivery mode are
-   not touched by it). **Without this, every inquiry from the new domain is refused (403) and the
-   page shows "Not sent".**
-3. **Attach the domain:** Cloudflare → Workers & Pages → `sincerely-concept` → Custom domains → add
-   `sincerelyprod.com`, then `www.sincerelyprod.com`. Cloudflare adds the DNS records and issues the
-   certificates; wait for both to show **Active**.
-4. **Send `www` to the apex:** zone `sincerelyprod.com` → Rules → Redirect Rules → hostname equals
-   `www.sincerelyprod.com` → 301 to `concat("https://sincerelyprod.com", http.request.uri.path)`,
-   preserving the query string.
-5. **Cut over:** from this folder, `PUBLIC_RELEASE=true npm run build`, then
+1. **Register `sincerelyprod.com`.** Done.
+2. **Allow the domain in the Lead Gateway.** Done: `https://sincerelyprod.com` is allowed, and the
+   only recipient is the studio inbox, verified in the gateway database.
+3. **`www` DNS** (needs a Cloudflare login with DNS access; the deploy token has none): zone
+   `sincerelyprod.com` → DNS → Records → Add record: Type `CNAME`, Name `www`, Target
+   `sincerelyprod.com`, Proxy status **Proxied** (orange cloud), TTL Auto → Save. Universal SSL
+   already covers `www`. No Pages custom domain is needed, because the redirect below answers
+   before Pages.
+4. **Redirect `www` to the apex:** same zone → Rules → Overview → Create rule → Redirect Rule.
+   - Rule name: `www to apex`.
+   - When incoming requests match: Custom filter expression, Field `Hostname`, Operator `equals`,
+     Value `www.sincerelyprod.com`.
+   - Then: URL redirect, Type **Dynamic**, Expression
+     `concat("https://sincerelyprod.com", http.request.uri.path)`, Status code **301**,
+     **Preserve query string** ticked.
+   - Deploy.
+
+   Check: `curl -sI https://www.sincerelyprod.com/portfolio?x=1` answers `301` with
+   `location: https://sincerelyprod.com/portfolio?x=1`.
+5. **Cut over:** done 2026-12-07. Deploy with the GitHub workflow "Deploy sincerely-concept" (its
+   defaults are safe and it checks the build and the live domain), or from this folder
+   `PUBLIC_RELEASE=true npm run build`, then
    `npx wrangler pages deploy dist --project-name sincerely-concept --branch main`. This turns
    indexing on and removes the concept labels. The gateway secrets (`LEAD_GATEWAY_URL`,
    `LEAD_GATEWAY_SECRET`) are already set on production and are not touched by a deploy.
