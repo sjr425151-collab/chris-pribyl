@@ -1,5 +1,6 @@
 # Deploys the Sincerely Productions site (sincerely-productions/) to the Cloudflare Pages project
-# "sincerely-concept" as its production deployment. Manual only: Actions → this workflow → Run workflow.
+# "sincerely-concept", whose production domain is https://sincerelyprod.com.
+# Manual only: Actions → this workflow → Run workflow.
 #
 # Repository secrets (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN   token with Account → Cloudflare Pages → Edit
@@ -7,6 +8,14 @@
 #
 # The project's environment variables (LEAD_GATEWAY_URL, LEAD_GATEWAY_SECRET) are kept in Cloudflare
 # and are not touched by a deployment.
+#
+# Guard rails (added 2026-12-07, after a concept build reached the production domain and link
+# previews read "Design Concept"):
+#   - the default ref is the production branch, never a pinned historical commit;
+#   - the build is always the production release (PUBLIC_RELEASE=true);
+#   - the built page must carry the production title, share title, canonical, indexing, robots and
+#     sitemap before anything is uploaded: an older or concept build fails here and is not deployed;
+#   - after the upload, the same checks run against the live domain.
 
 name: Deploy sincerely-concept
 
@@ -14,9 +23,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Commit to deploy (default is the verified Lead Gateway integration build)
+        description: Branch or commit to deploy (the production branch by default). Concept-era builds are refused.
         required: true
-        default: cd7fe04db45b15cba236f880cc6da99580162fdc
+        default: claude/sincerely-productions-build-xxkw2j
 
 permissions:
   contents: read
@@ -24,6 +33,9 @@ permissions:
 concurrency:
   group: deploy-sincerely-concept
   cancel-in-progress: false
+
+env:
+  PRODUCTION_URL: https://sincerelyprod.com
 
 jobs:
   deploy:
@@ -46,7 +58,29 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      - run: npm run build
+      - name: Build the production release
+        run: npm run build
+        env:
+          PUBLIC_RELEASE: 'true'
+
+      - name: Launch checks on the build (nothing is deployed if any fails)
+        run: |
+          set -u
+          fail=0
+          need() { grep -qF -- "$2" "$1" || { echo "::error::$1 is missing: $2"; fail=1; }; }
+          never() { if grep -qiF -- "$2" "$1"; then echo "::error::$1 must not contain: $2"; fail=1; fi; }
+          need dist/index.html '<title>Sincerely Productions | Photography &amp; Visual Storytelling</title>'
+          need dist/index.html '<meta property="og:title" content="Sincerely Productions">'
+          need dist/index.html '<meta name="twitter:title" content="Sincerely Productions">'
+          need dist/index.html "<link rel=\"canonical\" href=\"$PRODUCTION_URL/\">"
+          need dist/index.html "<meta property=\"og:url\" content=\"$PRODUCTION_URL/\">"
+          need dist/index.html '<meta name="robots" content="index, follow'
+          never dist/index.html 'design concept'
+          never dist/index.html 'sincerely-concept.pages.dev'
+          need dist/robots.txt 'Allow: /'
+          need dist/robots.txt "Sitemap: $PRODUCTION_URL/sitemap.xml"
+          need dist/sitemap.xml "<loc>$PRODUCTION_URL/</loc>"
+          exit $fail
 
       - name: Deploy to Cloudflare Pages (production)
         env:
@@ -59,3 +93,22 @@ jobs:
             --commit-hash "$(git rev-parse HEAD)" \
             --commit-message "$(git log -1 --format=%s)" \
             --commit-dirty=false
+
+      - name: Launch checks on the live domain
+        run: |
+          set -u
+          bust="v=$(git rev-parse --short HEAD)"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            html=$(curl -fsS "$PRODUCTION_URL/?$bust" || true)
+            if grep -qF "<link rel=\"canonical\" href=\"$PRODUCTION_URL/\">" <<<"$html" \
+              && grep -qF '<meta property="og:title" content="Sincerely Productions">' <<<"$html" \
+              && ! grep -qi 'design concept' <<<"$html"; then
+              robots=$(curl -fsS "$PRODUCTION_URL/robots.txt?$bust")
+              grep -qF 'Allow: /' <<<"$robots" || { echo "::error::live robots.txt does not allow crawling"; exit 1; }
+              echo "Live: production metadata, canonical and robots verified on $PRODUCTION_URL"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::$PRODUCTION_URL is not serving the production metadata after deployment"
+          exit 1
