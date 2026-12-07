@@ -3,14 +3,16 @@
 A single-page, scroll-driven photography site for Sincerely Productions, built by Spotlight Marketing.
 Self-contained in this folder; it does not touch the repository's other project.
 
-**Client-approved. Production domain: `https://sincerelyprod.com`.** The preview at
-`https://sincerely-concept.pages.dev` serves the concept build until cutover. One switch controls
-publication (`src/data/release.ts`):
+**Live at `https://sincerelyprod.com`** (production build). `https://sincerely-concept.pages.dev`
+serves the same deployment and is kept out of search with `X-Robots-Tag: noindex`. One switch controls
+publication (`src/data/release.ts`). Every build is the production release unless
+`PUBLIC_RELEASE=false` is set:
 
-| | Concept (default build) | Release (`PUBLIC_RELEASE=true npm run build`) |
+| | Concept (`PUBLIC_RELEASE=false npm run build`) | Release (default; deploys use `PUBLIC_RELEASE=true npm run build`) |
 |---|---|---|
 | Indexing | `noindex` meta, `X-Robots-Tag`, `robots.txt` disallows all | indexable, `robots.txt` allows, sitemap linked; the `pages.dev` copy stays `noindex` |
 | Labels | "Unofficial design concept" in hero and footer | removed |
+| Title / share title | "Sincerely Productions — Design Concept" | "Sincerely Productions \| Photography & Visual Storytelling" / "Sincerely Productions" |
 | Canonical, OG, JSON-LD, sitemap | `https://sincerely-concept.pages.dev` | `https://sincerelyprod.com` (`astro.config.mjs`; override with `SITE_URL`) |
 
 Social links keep the studio's existing handles (Instagram `@sincerelyproductions`, TikTok
@@ -18,7 +20,8 @@ Social links keep the studio's existing handles (Instagram `@sincerelyproduction
 
 ## Production launch (founder actions, in order)
 
-Nothing below has been done: each step buys, changes DNS or switches production.
+Status 2026-12-07: steps 1–3 and 5 are done (domain registered and attached, gateway origin allowed,
+production build live). Still open: `www.sincerelyprod.com` has no DNS record (steps 3–4), then 6–8.
 
 1. **Register `sincerelyprod.com`.** It was unregistered on 2026-12-06 (no DNS, registry RDAP 404).
    Cloudflare Registrar in the account that hosts `sincerely-concept` is simplest: it creates the

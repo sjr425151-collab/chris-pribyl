@@ -16,11 +16,13 @@ interface Props {
 }
 
 const {
-  title = release ? `${site.name} — Artist, Travel & Fashion Photography` : `${site.name} — Design Concept`,
+  title = release ? site.title : `${site.name} — Design Concept`,
   description = release ? site.description : `Unofficial design concept. ${site.description}`,
   preload,
   ogImage,
 } = Astro.props;
+// Link previews (iMessage, social) show the studio's name alone.
+const shareTitle = release ? site.name : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = ogImage && Astro.site ? new URL(ogImage, Astro.site).href : undefined;
 const logo = Astro.site ? new URL('/favicon.png', Astro.site).href : undefined;
@@ -45,12 +47,12 @@ const logo = Astro.site ? new URL('/favicon.png', Astro.site).href : undefined;
     <meta name="theme-color" content="#0c0b0a" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={shareTitle} />
     <meta name="twitter:description" content={description} />
     {ogUrl && <meta property="og:image" content={ogUrl} />}
     {ogUrl && <meta property="og:image:width" content="1200" />}

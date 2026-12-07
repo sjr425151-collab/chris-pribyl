@@ -8,8 +8,10 @@ export const site = {
   dedication: 'All glory and credit to God for lending me this gift.',
   motto: 'Made to be felt, not just seen.',
   craft: 'Craft before commerce.',
+  // Client-approved search and sharing copy.
+  title: 'Sincerely Productions | Photography & Visual Storytelling',
   description:
-    'Sincerely Productions — artist, travel and fashion photography by Gerardo. Every project is chosen with intention. Every frame is created sincerely.',
+    'Independent photography and visual storytelling across artists, fashion and travel. Every frame is created sincerely.',
   // The inquiry opens in place; without JavaScript its links lead to the contact section (socials).
   inquiryUrl: '#contact',
   // The existing site's contact page: referenced only by the concept build's disclaimer.

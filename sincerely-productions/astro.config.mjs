@@ -2,8 +2,8 @@
 import { writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 
-// Publication switch (see src/data/release.ts): concept by default, PUBLIC_RELEASE=true to publish.
-const release = process.env.PUBLIC_RELEASE === 'true';
+// Publication switch (see src/data/release.ts): production by default, PUBLIC_RELEASE=false for the concept.
+const release = process.env.PUBLIC_RELEASE !== 'false';
 /** The client-approved production domain, and the Cloudflare Pages host that serves the concept. */
 const PRODUCTION_URL = 'https://sincerelyprod.com';
 const PAGES_URL = 'https://sincerely-concept.pages.dev';

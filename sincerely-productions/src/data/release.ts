@@ -1,6 +1,6 @@
-// Publication switch. The site builds as a private, clearly labelled concept until the client
-// authorises release: then build with PUBLIC_RELEASE=true (and SITE_URL if the address differs).
+// Publication switch. The client has approved publication: every build is the production release
+// (sincerelyprod.com) unless built with PUBLIC_RELEASE=false, which gives the labelled concept.
 // Concept: noindex everywhere, "Unofficial design concept" labels, canonical on the preview host.
 // Release: indexable, labels removed, canonical/sitemap on the production domain, sincerelyprod.com
 // (set in astro.config.mjs); the pages.dev copy stays noindex.
-export const release = import.meta.env.PUBLIC_RELEASE === 'true';
+export const release = import.meta.env.PUBLIC_RELEASE !== 'false';
