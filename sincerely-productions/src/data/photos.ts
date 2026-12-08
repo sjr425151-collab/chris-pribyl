@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 // All photographs are the original work of Sincerely Productions.
 // Categories mirror the site's own portfolio: Artists, Travel, Fashion.
-// The runway series (runway-01…16) is supplied by the studio; the untouched originals
+// The runway series (runway-01…18) is supplied by the studio; the untouched originals
 // live in /originals/runway and the masters here are those files with only the white
 // print mat removed (see originals/runway/README.md).
 
@@ -79,12 +79,14 @@ const list: Photo[] = [
   { id: 'runway-08', category: 'fashion', alt: 'A model holds the brim of a wide sheer hat across the face, a black ruffled coat falling to strappy heels' },
   { id: 'runway-09', category: 'fashion', alt: 'A model in a white hooded jacket and asymmetric skirt walks before seated guests, one hand at the collar' },
   { id: 'runway-10', category: 'fashion', alt: 'A model in a white hood, sleeveless top and wide trousers turns toward the camera mid-stride' },
-  { id: 'runway-11', category: 'fashion', alt: 'A model in a laced halter top and low-rise trousers with chain-trimmed seams stands facing the camera' },
+  { id: 'runway-11', category: 'fashion', alt: 'A model in a laced halter top and low-rise trousers edged with safety pins stands with weight on one leg, facing the camera' },
   { id: 'runway-12', category: 'fashion', alt: 'A model in a wide-brimmed hat and long black coat raises one hand beneath the atrium trees' },
   { id: 'runway-13', category: 'fashion', alt: 'A model in a white hooded jacket walks the runway in front of a window wall and rows of guests' },
   { id: 'runway-14', category: 'fashion', alt: 'A model in dark denim with braided hair stands feet apart on the polished floor, facing the camera' },
   { id: 'runway-15', category: 'fashion', alt: 'A model in a lace headpiece, a dark corset with a lace band and a tiered white skirt faces the camera' },
-  { id: 'runway-16', category: 'fashion', alt: 'A model in a white hooded jacket pauses before a large planter, a hand raised to the collar' },
+  { id: 'runway-16', category: 'fashion', alt: 'A model in a wide sheer hat that hides the face and a long black ruffled coat walks past in profile, light catching strappy heels' },
+  { id: 'runway-17', category: 'fashion', alt: 'A model in a white hooded jacket pauses before a large planter, a hand raised to the collar' },
+  { id: 'runway-18', category: 'fashion', alt: 'A model in a laced halter top on a chain strap and low-rise trousers edged with safety pins stands square to the camera beside a large planter' },
   { id: 'fashion-01', category: 'fashion', alt: 'Black-and-white fashion portrait of a man in sunglasses, a leather jacket and wide trousers' },
   // — Travel
   { id: 'coast-01', category: 'travel', alt: 'Cliffs of a Mediterranean coastline beneath scattered clouds' },
@@ -160,6 +162,8 @@ export const editorial: Record<string, { d: Placement; m: Placement; end?: boole
   'runway-13': { d: [10, 3], m: [2, 5] },
   'runway-14': { d: [3, 5], m: [1, 5] },
   'runway-15': { d: [9, 4, 12], m: [3, 4] },
-  'runway-16': { d: [1, 6], m: [1, 6] },
-  'fashion-01': { d: [8, 4], m: [2, 4], end: true },
+  'runway-16': { d: [4, 5], m: [1, 6] },
+  'runway-17': { d: [1, 6], m: [1, 5] },
+  'runway-18': { d: [8, 4], m: [3, 4], end: true },
+  'fashion-01': { d: [5, 4], m: [2, 4] },
 };

@@ -1,6 +1,6 @@
 # Runway series — originals
 
-Sixteen original runway photographs by Sincerely Productions, exactly as supplied
+Eighteen original runway photographs by Sincerely Productions, exactly as supplied
 (byte-identical copies). They are kept here untouched, outside the site build, as the
 reference masters.
 
@@ -12,7 +12,7 @@ the photograph is cropped. The signature watermark and red rose are untouched. A
 generates the responsive WebP derivatives from those masters at build time.
 
 The numbering is the editorial sequence of the Fashion portfolio (see `editorial` in
-`src/data/photos.ts`).
+`src/data/photos.ts`). runway-16 and runway-18 arrived in a second delivery.
 
 | File | Supplied as | Photograph area kept (x0, y0, x1, y1) | Size |
 | --- | --- | --- | --- |
@@ -31,4 +31,6 @@ The numbering is the editorial sequence of the Fashion portfolio (see `editorial
 | runway-13.jpg | 969856f9-image.jpg | 213, 212, 1915, 2363 | 1702 × 2151 |
 | runway-14.jpg | d1ef89ab-image.jpg | 184, 184, 1656, 2392 | 1472 × 2208 |
 | runway-15.jpg | c5430cd6-image.jpg | 191, 191, 1678, 2385 | 1487 × 2194 |
-| runway-16.jpg | 40ea3fc1-image.jpg | 203, 202, 1825, 2372 | 1622 × 2170 |
+| runway-16.jpg | 5e4704cb-image.jpg | 184, 184, 1655, 2391 | 1471 × 2207 |
+| runway-17.jpg | 40ea3fc1-image.jpg | 203, 202, 1825, 2372 | 1622 × 2170 |
+| runway-18.jpg | a949a833-image.jpg | 184, 184, 1656, 2392 | 1472 × 2208 |
