@@ -312,6 +312,10 @@ function initPortfolio() {
     ScrollTrigger.refresh();
   });
   const buttons = $$<HTMLButtonElement>('button[data-filter]', filterBar);
+  const intro = $('[data-editorial-intro]');
+  // Fashion frames carry the sizes their editorial spread needs; the browser upgrades the
+  // source when they are swapped in (and keeps the larger one afterwards).
+  const editorialImgs = $$<HTMLImageElement>('img[data-editorial-sizes]', list);
 
   filterBar.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
@@ -320,10 +324,21 @@ function initPortfolio() {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 
     const animate = !reducedMotion.matches;
-    const state = animate ? Flip.getState(items) : null;
+    const editorial = filter === 'fashion';
+    const viewChanges = editorial !== (list.dataset.view === 'fashion');
+    const state = animate ? Flip.getState(intro ? [...items, intro] : items) : null;
     if (filter !== 'all') {
       list.removeAttribute('data-collapsed');
       if (more) more.hidden = true;
+    }
+    if (viewChanges) {
+      if (editorial) {
+        list.dataset.view = 'fashion';
+        editorialImgs.forEach((img) => (img.sizes = img.dataset.editorialSizes!));
+      } else {
+        delete list.dataset.view;
+      }
+      if (intro) intro.hidden = !editorial;
     }
     items.forEach((li) => (li.hidden = filter !== 'all' && li.dataset.category !== filter));
     const shown = items.filter((li) => !li.hidden).length;
@@ -331,9 +346,11 @@ function initPortfolio() {
 
     if (state) {
       Flip.from(state, {
-        duration: 0.8,
+        duration: viewChanges ? 1 : 0.8,
         ease: 'power3.inOut',
         absolute: true,
+        // frames keep their proportions between views, so a transform-only move is exact
+        scale: viewChanges,
         stagger: 0.012,
         onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.2, ease: 'power2.out' }),
         onLeave: (els) => gsap.to(els, { autoAlpha: 0, duration: 0.3 }),

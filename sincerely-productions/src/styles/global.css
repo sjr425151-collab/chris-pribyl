@@ -663,6 +663,67 @@ em {
   outline-offset: 3px;
 }
 
+/* Fashion editorial — the Fashion filter turns the portfolio into a sequence of spreads.
+   Placement comes from src/data/photos.ts (editorial); frames are always shown whole. */
+.editorial-intro {
+  padding: clamp(3rem, 9vh, 6rem) var(--gutter) 0;
+}
+.editorial-intro[hidden] {
+  display: none;
+}
+.editorial-intro__title {
+  margin: 1rem 0 0;
+  max-width: 16ch;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.masonry[data-view='fashion'] {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  row-gap: clamp(2.75rem, 9vw, 5rem);
+  align-items: start;
+  counter-reset: folio;
+}
+.masonry[data-view='fashion'] .masonry__item {
+  grid-column: var(--mc, 1) / span var(--ms, 6);
+  align-self: var(--as, start);
+  position: relative;
+  margin: var(--my, 0) 0 0;
+  counter-increment: folio;
+}
+/* the folio sits outside the frame's box, so a frame keeps one proportion in every view */
+.masonry[data-view='fashion'] .masonry__item::after {
+  content: counter(folio, decimal-leading-zero);
+  content: counter(folio, decimal-leading-zero) / '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.85rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--paper-dim);
+  font-variant-numeric: tabular-nums;
+}
+.masonry[data-view='fashion'] .tile__label {
+  display: none;
+}
+@media (min-width: 900px) {
+  .masonry[data-view='fashion'] {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(4rem, 9vw, 9rem);
+  }
+  .masonry[data-view='fashion'] .masonry__item {
+    grid-column: var(--dc, 1) / span var(--ds, 4);
+    margin-top: var(--dy, 0);
+  }
+}
+
 /* lightbox */
 .lightbox {
   width: 100vw;

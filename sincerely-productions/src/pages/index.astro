@@ -6,7 +6,7 @@ import Inquiry from '../components/Inquiry.astro';
 import Signature from '../components/Signature.astro';
 import { release } from '../data/release';
 import { site } from '../data/site';
-import { categories, portfolio, src } from '../data/photos';
+import { categories, editorial, portfolio, src } from '../data/photos';
 import signatureSrc from '../assets/signature.png';
 
 const signature = await getImage({ src: signatureSrc, widths: [440, 660, 900], format: 'webp', quality: 88 });
@@ -33,6 +33,21 @@ const row = [
 ];
 const year = new Date().getFullYear();
 const INITIAL = 20;
+
+// Fashion editorial: placement custom properties and the sizes each frame needs on its spread.
+const tileSizes = '(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 50vw';
+const spread = (id: string) => {
+  const e = editorial[id];
+  if (!e) return {};
+  const [dc, ds, dy = 0] = e.d;
+  const [mc, ms, my = 0] = e.m;
+  const d = Math.ceil((ds / 12) * 92);
+  const m = Math.ceil((ms / 6) * 92);
+  return {
+    style: `--dc:${dc};--ds:${ds};--dy:${dy}vw;--mc:${mc};--ms:${ms};--my:${my}vw${e.end ? ';--as:end' : ''}`,
+    sizes: `(min-width: 1100px) ${Math.max(31, d)}vw, (min-width: 900px) ${Math.max(46, d)}vw, (min-width: 700px) ${Math.max(46, m)}vw, ${Math.max(50, m)}vw`,
+  };
+};
 ---
 <Base ogImage={ogImg.src} preload={[{ srcset: signature.srcSet.attribute, sizes: sigSizes }, { srcset: heroImg.srcSet.attribute, sizes: heroSizes }]}>
   <header class="site-header">
@@ -168,15 +183,23 @@ const INITIAL = 20;
       </header>
       <p class="visually-hidden" aria-live="polite" data-filter-status></p>
 
+      <div class="editorial-intro" data-editorial-intro hidden>
+        <p class="eyebrow">Fashion</p>
+        <p class="editorial-intro__title">Every look, <em>in monochrome.</em></p>
+      </div>
+
       <ul class="masonry" id="portfolio-grid" data-masonry data-collapsed>
-        {portfolio.map((p, i) => (
-          <li class="masonry__item" data-category={p.category} data-extra={i >= INITIAL ? '' : undefined}>
+        {portfolio.map((p, i) => {
+          const e = spread(p.id);
+          return (
+          <li class="masonry__item" data-category={p.category} data-extra={i >= INITIAL ? '' : undefined} style={e.style}>
             <button type="button" class="tile" data-open aria-label={`View larger: ${p.alt}`}>
-              <Photo id={p.id} sizes="(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 50vw" widths={[400, 700, 1000, 1600]} />
+              <Photo id={p.id} sizes={tileSizes} widths={[400, 700, 1000, 1600]} data-editorial-sizes={e.sizes} />
               <span class="tile__label" aria-hidden="true">{categories.find((c) => c.id === p.category)?.label}</span>
             </button>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <div class="more" data-more>
         <button type="button" aria-controls="portfolio-grid" aria-expanded="false">View the full archive — {portfolio.length} photographs</button>
